@@ -23,13 +23,14 @@ dependencies = []
 
 [project.optional-dependencies]
 ml = ["numpy>=1.22"]
+research = ["numpy>=1.22"]
 test = ["pytest>=7.0"]
 
 [project.scripts]
 threatpipe = "threatpipe.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["threatpipe*"]
+include = ["threatpipe*", "xpids*"]
 exclude = ["tests*", "system*"]
 
 [tool.pytest.ini_options]
