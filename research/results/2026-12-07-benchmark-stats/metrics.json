@@ -1,0 +1,1860 @@
+{
+  "note": "synthetic benchmark; no real data",
+  "settings": {
+    "all_corruptions": {
+      "all_cdm_round_trips": true,
+      "all_reproducible": true,
+      "per_seed": [
+        {
+          "cdm_round_trip": true,
+          "fingerprint": "af09f4273180d6f2df66abf3c43c6997c0f4e7d35034d111e5fcd8669521f12b",
+          "generation_seconds": 0.0206,
+          "reproducible": true,
+          "seed": 0,
+          "stats": {
+            "corruption": {
+              "contaminated_processes": 10,
+              "contamination_fraction": 0.05025125628140704,
+              "flipped_labels": 24,
+              "label_flip_fraction": 0.05052631578947368,
+              "poison_fraction": 0.05025125628140704,
+              "poisoned_processes": 10
+            },
+            "difficulty": {
+              "benign_unseen_exec_fraction": 0.0,
+              "benign_unseen_token_fraction": 0.23809523809523808,
+              "malicious_unseen_exec_fraction": 0.1,
+              "malicious_unseen_token_fraction": 0.8
+            },
+            "test": {
+              "attack_chains": 4,
+              "attack_step_events": 42,
+              "events": 582,
+              "files": 94,
+              "malicious_nodes": 20,
+              "malicious_processes": 10,
+              "mean_tokens_per_node": 14.579150579150578,
+              "netflows": 71,
+              "nodes": 259,
+              "noise_events": 7,
+              "processes": 94,
+              "vocabulary": 157
+            },
+            "train": {
+              "attack_chains": 4,
+              "attack_step_events": 42,
+              "events": 1271,
+              "files": 121,
+              "malicious_nodes": 20,
+              "malicious_processes": 10,
+              "mean_tokens_per_node": 17.36,
+              "netflows": 155,
+              "nodes": 475,
+              "noise_events": 18,
+              "processes": 199,
+              "vocabulary": 191
+            }
+          }
+        },
+        {
+          "cdm_round_trip": true,
+          "fingerprint": "eb35ae123e3691ca96b9fcee986524ff5dc7770b868876a95784d11265de5cfd",
+          "generation_seconds": 0.0191,
+          "reproducible": true,
+          "seed": 1,
+          "stats": {
+            "corruption": {
+              "contaminated_processes": 10,
+              "contamination_fraction": 0.04784688995215311,
+              "flipped_labels": 23,
+              "label_flip_fraction": 0.05077262693156733,
+              "poison_fraction": 0.04784688995215311,
+              "poisoned_processes": 10
+            },
+            "difficulty": {
+              "benign_unseen_exec_fraction": 0.0,
+              "benign_unseen_token_fraction": 0.14705882352941177,
+              "malicious_unseen_exec_fraction": 0.1,
+              "malicious_unseen_token_fraction": 0.9
+            },
+            "test": {
+              "attack_chains": 4,
+              "attack_step_events": 42,
+              "events": 521,
+              "files": 69,
+              "malicious_nodes": 20,
+              "malicious_processes": 10,
+              "mean_tokens_per_node": 15.695852534562212,
+              "netflows": 70,
+              "nodes": 217,
+              "noise_events": 3,
+              "processes": 78,
+              "vocabulary": 133
+            },
+            "train": {
+              "attack_chains": 4,
+              "attack_step_events": 42,
+              "events": 1216,
+              "files": 119,
+              "malicious_nodes": 20,
+              "malicious_processes": 10,
+              "mean_tokens_per_node": 17.20971302428256,
+              "netflows": 125,
+              "nodes": 453,
+              "noise_events": 13,
+              "processes": 209,
+              "vocabulary": 187
+            }
+          }
+        },
+        {
+          "cdm_round_trip": true,
+          "fingerprint": "1600bb5bf9b5b9982f1efc956a0084f7538caddfd13eedbc2c74dca8b447f373",
+          "generation_seconds": 0.0188,
+          "reproducible": true,
+          "seed": 2,
+          "stats": {
+            "corruption": {
+              "contaminated_processes": 10,
+              "contamination_fraction": 0.049019607843137254,
+              "flipped_labels": 24,
+              "label_flip_fraction": 0.0502092050209205,
+              "poison_fraction": 0.049019607843137254,
+              "poisoned_processes": 10
+            },
+            "difficulty": {
+              "benign_unseen_exec_fraction": 0.0,
+              "benign_unseen_token_fraction": 0.25,
+              "malicious_unseen_exec_fraction": 0.1,
+              "malicious_unseen_token_fraction": 0.8
+            },
+            "test": {
+              "attack_chains": 4,
+              "attack_step_events": 42,
+              "events": 519,
+              "files": 80,
+              "malicious_nodes": 20,
+              "malicious_processes": 10,
+              "mean_tokens_per_node": 14.863436123348018,
+              "netflows": 65,
+              "nodes": 227,
+              "noise_events": 1,
+              "processes": 82,
+              "vocabulary": 138
+            },
+            "train": {
+              "attack_chains": 4,
+              "attack_step_events": 42,
+              "events": 1260,
+              "files": 127,
+              "malicious_nodes": 20,
+              "malicious_processes": 10,
+              "mean_tokens_per_node": 17.04602510460251,
+              "netflows": 147,
+              "nodes": 478,
+              "noise_events": 23,
+              "processes": 204,
+              "vocabulary": 195
+            }
+          }
+        }
+      ],
+      "summary": {
+        "corruption.contaminated_processes": {
+          "max": 10,
+          "mean": 10.0,
+          "min": 10,
+          "std": 0.0
+        },
+        "corruption.contamination_fraction": {
+          "max": 0.05025125628140704,
+          "mean": 0.04903925135889914,
+          "min": 0.04784688995215311,
+          "std": 0.0012023035232819196
+        },
+        "corruption.flipped_labels": {
+          "max": 24,
+          "mean": 23.666666666666668,
+          "min": 23,
+          "std": 0.5773502691896257
+        },
+        "corruption.label_flip_fraction": {
+          "max": 0.05077262693156733,
+          "mean": 0.050502715913987174,
+          "min": 0.0502092050209205,
+          "std": 0.00028245137270239154
+        },
+        "corruption.poison_fraction": {
+          "max": 0.05025125628140704,
+          "mean": 0.04903925135889914,
+          "min": 0.04784688995215311,
+          "std": 0.0012023035232819196
+        },
+        "corruption.poisoned_processes": {
+          "max": 10,
+          "mean": 10.0,
+          "min": 10,
+          "std": 0.0
+        },
+        "difficulty.benign_unseen_exec_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "std": 0.0
+        },
+        "difficulty.benign_unseen_token_fraction": {
+          "max": 0.25,
+          "mean": 0.21171802054154995,
+          "min": 0.14705882352941177,
+          "std": 0.056311985027107166
+        },
+        "difficulty.malicious_unseen_exec_fraction": {
+          "max": 0.1,
+          "mean": 0.10000000000000002,
+          "min": 0.1,
+          "std": 0.0
+        },
+        "difficulty.malicious_unseen_token_fraction": {
+          "max": 0.9,
+          "mean": 0.8333333333333334,
+          "min": 0.8,
+          "std": 0.05773502691896256
+        },
+        "generation_seconds": {
+          "max": 0.0206,
+          "mean": 0.0195,
+          "min": 0.0188,
+          "std": 0.0009643650760992956
+        },
+        "test.attack_chains": {
+          "max": 4,
+          "mean": 4.0,
+          "min": 4,
+          "std": 0.0
+        },
+        "test.attack_step_events": {
+          "max": 42,
+          "mean": 42.0,
+          "min": 42,
+          "std": 0.0
+        },
+        "test.events": {
+          "max": 582,
+          "mean": 540.6666666666666,
+          "min": 519,
+          "std": 35.809682117177935
+        },
+        "test.files": {
+          "max": 94,
+          "mean": 81.0,
+          "min": 69,
+          "std": 12.529964086141668
+        },
+        "test.malicious_nodes": {
+          "max": 20,
+          "mean": 20.0,
+          "min": 20,
+          "std": 0.0
+        },
+        "test.malicious_processes": {
+          "max": 10,
+          "mean": 10.0,
+          "min": 10,
+          "std": 0.0
+        },
+        "test.mean_tokens_per_node": {
+          "max": 15.695852534562212,
+          "mean": 15.046146412353602,
+          "min": 14.579150579150578,
+          "std": 0.580338781735651
+        },
+        "test.netflows": {
+          "max": 71,
+          "mean": 68.66666666666667,
+          "min": 65,
+          "std": 3.2145502536643185
+        },
+        "test.nodes": {
+          "max": 259,
+          "mean": 234.33333333333334,
+          "min": 217,
+          "std": 21.93931022920578
+        },
+        "test.noise_events": {
+          "max": 7,
+          "mean": 3.6666666666666665,
+          "min": 1,
+          "std": 3.0550504633038935
+        },
+        "test.processes": {
+          "max": 94,
+          "mean": 84.66666666666667,
+          "min": 78,
+          "std": 8.32666399786453
+        },
+        "test.vocabulary": {
+          "max": 157,
+          "mean": 142.66666666666666,
+          "min": 133,
+          "std": 12.662279942148386
+        },
+        "train.attack_chains": {
+          "max": 4,
+          "mean": 4.0,
+          "min": 4,
+          "std": 0.0
+        },
+        "train.attack_step_events": {
+          "max": 42,
+          "mean": 42.0,
+          "min": 42,
+          "std": 0.0
+        },
+        "train.events": {
+          "max": 1271,
+          "mean": 1249.0,
+          "min": 1216,
+          "std": 29.103264421710495
+        },
+        "train.files": {
+          "max": 127,
+          "mean": 122.33333333333333,
+          "min": 119,
+          "std": 4.163331998932265
+        },
+        "train.malicious_nodes": {
+          "max": 20,
+          "mean": 20.0,
+          "min": 20,
+          "std": 0.0
+        },
+        "train.malicious_processes": {
+          "max": 10,
+          "mean": 10.0,
+          "min": 10,
+          "std": 0.0
+        },
+        "train.mean_tokens_per_node": {
+          "max": 17.36,
+          "mean": 17.20524604296169,
+          "min": 17.04602510460251,
+          "std": 0.15703510491783954
+        },
+        "train.netflows": {
+          "max": 155,
+          "mean": 142.33333333333334,
+          "min": 125,
+          "std": 15.534906930308058
+        },
+        "train.nodes": {
+          "max": 478,
+          "mean": 468.6666666666667,
+          "min": 453,
+          "std": 13.650396819628847
+        },
+        "train.noise_events": {
+          "max": 23,
+          "mean": 18.0,
+          "min": 13,
+          "std": 5.0
+        },
+        "train.processes": {
+          "max": 209,
+          "mean": 204.0,
+          "min": 199,
+          "std": 5.0
+        },
+        "train.vocabulary": {
+          "max": 195,
+          "mean": 191.0,
+          "min": 187,
+          "std": 4.0
+        }
+      }
+    },
+    "clean": {
+      "all_cdm_round_trips": true,
+      "all_reproducible": true,
+      "per_seed": [
+        {
+          "cdm_round_trip": true,
+          "fingerprint": "82e23818f711273e1448354c3bd341d77eb912f139b65b20059ade0872a2467c",
+          "generation_seconds": 0.0169,
+          "reproducible": true,
+          "seed": 0,
+          "stats": {
+            "corruption": {
+              "contaminated_processes": 0,
+              "contamination_fraction": 0.0,
+              "flipped_labels": 0,
+              "label_flip_fraction": 0.0,
+              "poison_fraction": 0.0,
+              "poisoned_processes": 0
+            },
+            "difficulty": {
+              "benign_unseen_exec_fraction": 0.0,
+              "benign_unseen_token_fraction": 0.23809523809523808,
+              "malicious_unseen_exec_fraction": 0.4,
+              "malicious_unseen_token_fraction": 0.9
+            },
+            "test": {
+              "attack_chains": 4,
+              "attack_step_events": 42,
+              "events": 580,
+              "files": 94,
+              "malicious_nodes": 20,
+              "malicious_processes": 10,
+              "mean_tokens_per_node": 14.532818532818533,
+              "netflows": 71,
+              "nodes": 259,
+              "noise_events": 7,
+              "processes": 94,
+              "vocabulary": 156
+            },
+            "train": {
+              "attack_chains": 0,
+              "attack_step_events": 0,
+              "events": 1156,
+              "files": 97,
+              "malicious_nodes": 0,
+              "malicious_processes": 0,
+              "mean_tokens_per_node": 18.155339805825243,
+              "netflows": 136,
+              "nodes": 412,
+              "noise_events": 18,
+              "processes": 179,
+              "vocabulary": 150
+            }
+          }
+        },
+        {
+          "cdm_round_trip": true,
+          "fingerprint": "b3f4459543029e4adf36a3f41504ad3b7fabf486a1dafaeaa368434b624076fe",
+          "generation_seconds": 0.011,
+          "reproducible": true,
+          "seed": 1,
+          "stats": {
+            "corruption": {
+              "contaminated_processes": 0,
+              "contamination_fraction": 0.0,
+              "flipped_labels": 0,
+              "label_flip_fraction": 0.0,
+              "poison_fraction": 0.0,
+              "poisoned_processes": 0
+            },
+            "difficulty": {
+              "benign_unseen_exec_fraction": 0.0,
+              "benign_unseen_token_fraction": 0.14705882352941177,
+              "malicious_unseen_exec_fraction": 0.4,
+              "malicious_unseen_token_fraction": 0.9
+            },
+            "test": {
+              "attack_chains": 4,
+              "attack_step_events": 42,
+              "events": 524,
+              "files": 69,
+              "malicious_nodes": 20,
+              "malicious_processes": 10,
+              "mean_tokens_per_node": 15.67123287671233,
+              "netflows": 72,
+              "nodes": 219,
+              "noise_events": 3,
+              "processes": 78,
+              "vocabulary": 133
+            },
+            "train": {
+              "attack_chains": 0,
+              "attack_step_events": 0,
+              "events": 1097,
+              "files": 96,
+              "malicious_nodes": 0,
+              "malicious_processes": 0,
+              "mean_tokens_per_node": 17.882653061224488,
+              "netflows": 107,
+              "nodes": 392,
+              "noise_events": 13,
+              "processes": 189,
+              "vocabulary": 147
+            }
+          }
+        },
+        {
+          "cdm_round_trip": true,
+          "fingerprint": "76eb371c74086e08d5a66f0d99d60343d8a14a2106aa9312c88c95f0cc6ed5f0",
+          "generation_seconds": 0.0169,
+          "reproducible": true,
+          "seed": 2,
+          "stats": {
+            "corruption": {
+              "contaminated_processes": 0,
+              "contamination_fraction": 0.0,
+              "flipped_labels": 0,
+              "label_flip_fraction": 0.0,
+              "poison_fraction": 0.0,
+              "poisoned_processes": 0
+            },
+            "difficulty": {
+              "benign_unseen_exec_fraction": 0.0,
+              "benign_unseen_token_fraction": 0.25,
+              "malicious_unseen_exec_fraction": 0.4,
+              "malicious_unseen_token_fraction": 0.9
+            },
+            "test": {
+              "attack_chains": 4,
+              "attack_step_events": 42,
+              "events": 521,
+              "files": 82,
+              "malicious_nodes": 20,
+              "malicious_processes": 10,
+              "mean_tokens_per_node": 14.881057268722467,
+              "netflows": 63,
+              "nodes": 227,
+              "noise_events": 1,
+              "processes": 82,
+              "vocabulary": 142
+            },
+            "train": {
+              "attack_chains": 0,
+              "attack_step_events": 0,
+              "events": 1140,
+              "files": 105,
+              "malicious_nodes": 0,
+              "malicious_processes": 0,
+              "mean_tokens_per_node": 17.696385542168674,
+              "netflows": 126,
+              "nodes": 415,
+              "noise_events": 23,
+              "processes": 184,
+              "vocabulary": 156
+            }
+          }
+        }
+      ],
+      "summary": {
+        "corruption.contaminated_processes": {
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "std": 0.0
+        },
+        "corruption.contamination_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "std": 0.0
+        },
+        "corruption.flipped_labels": {
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "std": 0.0
+        },
+        "corruption.label_flip_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "std": 0.0
+        },
+        "corruption.poison_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "std": 0.0
+        },
+        "corruption.poisoned_processes": {
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "std": 0.0
+        },
+        "difficulty.benign_unseen_exec_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "std": 0.0
+        },
+        "difficulty.benign_unseen_token_fraction": {
+          "max": 0.25,
+          "mean": 0.21171802054154995,
+          "min": 0.14705882352941177,
+          "std": 0.056311985027107166
+        },
+        "difficulty.malicious_unseen_exec_fraction": {
+          "max": 0.4,
+          "mean": 0.4000000000000001,
+          "min": 0.4,
+          "std": 0.0
+        },
+        "difficulty.malicious_unseen_token_fraction": {
+          "max": 0.9,
+          "mean": 0.9,
+          "min": 0.9,
+          "std": 0.0
+        },
+        "generation_seconds": {
+          "max": 0.0169,
+          "mean": 0.014933333333333331,
+          "min": 0.011,
+          "std": 0.0034063665882187915
+        },
+        "test.attack_chains": {
+          "max": 4,
+          "mean": 4.0,
+          "min": 4,
+          "std": 0.0
+        },
+        "test.attack_step_events": {
+          "max": 42,
+          "mean": 42.0,
+          "min": 42,
+          "std": 0.0
+        },
+        "test.events": {
+          "max": 580,
+          "mean": 541.6666666666666,
+          "min": 521,
+          "std": 33.231511150312336
+        },
+        "test.files": {
+          "max": 94,
+          "mean": 81.66666666666667,
+          "min": 69,
+          "std": 12.503332889007368
+        },
+        "test.malicious_nodes": {
+          "max": 20,
+          "mean": 20.0,
+          "min": 20,
+          "std": 0.0
+        },
+        "test.malicious_processes": {
+          "max": 10,
+          "mean": 10.0,
+          "min": 10,
+          "std": 0.0
+        },
+        "test.mean_tokens_per_node": {
+          "max": 15.67123287671233,
+          "mean": 15.028369559417776,
+          "min": 14.532818532818533,
+          "std": 0.5833287990817958
+        },
+        "test.netflows": {
+          "max": 72,
+          "mean": 68.66666666666667,
+          "min": 63,
+          "std": 4.932882862316247
+        },
+        "test.nodes": {
+          "max": 259,
+          "mean": 235.0,
+          "min": 219,
+          "std": 21.166010488516726
+        },
+        "test.noise_events": {
+          "max": 7,
+          "mean": 3.6666666666666665,
+          "min": 1,
+          "std": 3.0550504633038935
+        },
+        "test.processes": {
+          "max": 94,
+          "mean": 84.66666666666667,
+          "min": 78,
+          "std": 8.32666399786453
+        },
+        "test.vocabulary": {
+          "max": 156,
+          "mean": 143.66666666666666,
+          "min": 133,
+          "std": 11.590225767142472
+        },
+        "train.attack_chains": {
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "std": 0.0
+        },
+        "train.attack_step_events": {
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "std": 0.0
+        },
+        "train.events": {
+          "max": 1156,
+          "mean": 1131.0,
+          "min": 1097,
+          "std": 30.512292604784715
+        },
+        "train.files": {
+          "max": 105,
+          "mean": 99.33333333333333,
+          "min": 96,
+          "std": 4.932882862316247
+        },
+        "train.malicious_nodes": {
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "std": 0.0
+        },
+        "train.malicious_processes": {
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "std": 0.0
+        },
+        "train.mean_tokens_per_node": {
+          "max": 18.155339805825243,
+          "mean": 17.91145946973947,
+          "min": 17.696385542168674,
+          "std": 0.230829181237522
+        },
+        "train.netflows": {
+          "max": 136,
+          "mean": 123.0,
+          "min": 107,
+          "std": 14.730919862656235
+        },
+        "train.nodes": {
+          "max": 415,
+          "mean": 406.3333333333333,
+          "min": 392,
+          "std": 12.503332889007368
+        },
+        "train.noise_events": {
+          "max": 23,
+          "mean": 18.0,
+          "min": 13,
+          "std": 5.0
+        },
+        "train.processes": {
+          "max": 189,
+          "mean": 184.0,
+          "min": 179,
+          "std": 5.0
+        },
+        "train.vocabulary": {
+          "max": 156,
+          "mean": 151.0,
+          "min": 147,
+          "std": 4.58257569495584
+        }
+      }
+    },
+    "contaminated": {
+      "all_cdm_round_trips": true,
+      "all_reproducible": true,
+      "per_seed": [
+        {
+          "cdm_round_trip": true,
+          "fingerprint": "26879086645164d19c9a35580e3ca4f6fb180845d333a9d1cb20010e8c6a8462",
+          "generation_seconds": 0.0181,
+          "reproducible": true,
+          "seed": 0,
+          "stats": {
+            "corruption": {
+              "contaminated_processes": 10,
+              "contamination_fraction": 0.05291005291005291,
+              "flipped_labels": 0,
+              "label_flip_fraction": 0.0,
+              "poison_fraction": 0.0,
+              "poisoned_processes": 0
+            },
+            "difficulty": {
+              "benign_unseen_exec_fraction": 0.0,
+              "benign_unseen_token_fraction": 0.23809523809523808,
+              "malicious_unseen_exec_fraction": 0.1,
+              "malicious_unseen_token_fraction": 0.8
+            },
+            "test": {
+              "attack_chains": 4,
+              "attack_step_events": 42,
+              "events": 584,
+              "files": 91,
+              "malicious_nodes": 20,
+              "malicious_processes": 10,
+              "mean_tokens_per_node": 14.754863813229573,
+              "netflows": 72,
+              "nodes": 257,
+              "noise_events": 7,
+              "processes": 94,
+              "vocabulary": 153
+            },
+            "train": {
+              "attack_chains": 4,
+              "attack_step_events": 42,
+              "events": 1225,
+              "files": 111,
+              "malicious_nodes": 20,
+              "malicious_processes": 10,
+              "mean_tokens_per_node": 17.758389261744966,
+              "netflows": 147,
+              "nodes": 447,
+              "noise_events": 18,
+              "processes": 189,
+              "vocabulary": 179
+            }
+          }
+        },
+        {
+          "cdm_round_trip": true,
+          "fingerprint": "684cc54c0b662786934970781e0eddebb0b5d2512f8092642433d805d5542aed",
+          "generation_seconds": 0.0198,
+          "reproducible": true,
+          "seed": 1,
+          "stats": {
+            "corruption": {
+              "contaminated_processes": 10,
+              "contamination_fraction": 0.05025125628140704,
+              "flipped_labels": 0,
+              "label_flip_fraction": 0.0,
+              "poison_fraction": 0.0,
+              "poisoned_processes": 0
+            },
+            "difficulty": {
+              "benign_unseen_exec_fraction": 0.0,
+              "benign_unseen_token_fraction": 0.14705882352941177,
+              "malicious_unseen_exec_fraction": 0.1,
+              "malicious_unseen_token_fraction": 0.8
+            },
+            "test": {
+              "attack_chains": 4,
+              "attack_step_events": 42,
+              "events": 518,
+              "files": 66,
+              "malicious_nodes": 20,
+              "malicious_processes": 10,
+              "mean_tokens_per_node": 15.943396226415095,
+              "netflows": 68,
+              "nodes": 212,
+              "noise_events": 3,
+              "processes": 78,
+              "vocabulary": 130
+            },
+            "train": {
+              "attack_chains": 4,
+              "attack_step_events": 42,
+              "events": 1170,
+              "files": 109,
+              "malicious_nodes": 20,
+              "malicious_processes": 10,
+              "mean_tokens_per_node": 17.618823529411763,
+              "netflows": 117,
+              "nodes": 425,
+              "noise_events": 13,
+              "processes": 199,
+              "vocabulary": 175
+            }
+          }
+        },
+        {
+          "cdm_round_trip": true,
+          "fingerprint": "bc22ad8a64879b8c12af7c73f5cbeefa257da8e2dd160d3947b6a8c90ead0413",
+          "generation_seconds": 0.0166,
+          "reproducible": true,
+          "seed": 2,
+          "stats": {
+            "corruption": {
+              "contaminated_processes": 10,
+              "contamination_fraction": 0.05154639175257732,
+              "flipped_labels": 0,
+              "label_flip_fraction": 0.0,
+              "poison_fraction": 0.0,
+              "poisoned_processes": 0
+            },
+            "difficulty": {
+              "benign_unseen_exec_fraction": 0.0,
+              "benign_unseen_token_fraction": 0.25,
+              "malicious_unseen_exec_fraction": 0.1,
+              "malicious_unseen_token_fraction": 0.8
+            },
+            "test": {
+              "attack_chains": 4,
+              "attack_step_events": 42,
+              "events": 525,
+              "files": 82,
+              "malicious_nodes": 20,
+              "malicious_processes": 10,
+              "mean_tokens_per_node": 14.93859649122807,
+              "netflows": 64,
+              "nodes": 228,
+              "noise_events": 1,
+              "processes": 82,
+              "vocabulary": 143
+            },
+            "train": {
+              "attack_chains": 4,
+              "attack_step_events": 42,
+              "events": 1214,
+              "files": 117,
+              "malicious_nodes": 20,
+              "malicious_processes": 10,
+              "mean_tokens_per_node": 17.42222222222222,
+              "netflows": 139,
+              "nodes": 450,
+              "noise_events": 23,
+              "processes": 194,
+              "vocabulary": 183
+            }
+          }
+        }
+      ],
+      "summary": {
+        "corruption.contaminated_processes": {
+          "max": 10,
+          "mean": 10.0,
+          "min": 10,
+          "std": 0.0
+        },
+        "corruption.contamination_fraction": {
+          "max": 0.05291005291005291,
+          "mean": 0.05156923364801242,
+          "min": 0.05025125628140704,
+          "std": 0.0013295454833381825
+        },
+        "corruption.flipped_labels": {
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "std": 0.0
+        },
+        "corruption.label_flip_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "std": 0.0
+        },
+        "corruption.poison_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "std": 0.0
+        },
+        "corruption.poisoned_processes": {
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "std": 0.0
+        },
+        "difficulty.benign_unseen_exec_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "std": 0.0
+        },
+        "difficulty.benign_unseen_token_fraction": {
+          "max": 0.25,
+          "mean": 0.21171802054154995,
+          "min": 0.14705882352941177,
+          "std": 0.056311985027107166
+        },
+        "difficulty.malicious_unseen_exec_fraction": {
+          "max": 0.1,
+          "mean": 0.10000000000000002,
+          "min": 0.1,
+          "std": 0.0
+        },
+        "difficulty.malicious_unseen_token_fraction": {
+          "max": 0.8,
+          "mean": 0.8000000000000002,
+          "min": 0.8,
+          "std": 0.0
+        },
+        "generation_seconds": {
+          "max": 0.0198,
+          "mean": 0.018166666666666668,
+          "min": 0.0166,
+          "std": 0.0016010413278030444
+        },
+        "test.attack_chains": {
+          "max": 4,
+          "mean": 4.0,
+          "min": 4,
+          "std": 0.0
+        },
+        "test.attack_step_events": {
+          "max": 42,
+          "mean": 42.0,
+          "min": 42,
+          "std": 0.0
+        },
+        "test.events": {
+          "max": 584,
+          "mean": 542.3333333333334,
+          "min": 518,
+          "std": 36.2537354397217
+        },
+        "test.files": {
+          "max": 91,
+          "mean": 79.66666666666667,
+          "min": 66,
+          "std": 12.662279942148386
+        },
+        "test.malicious_nodes": {
+          "max": 20,
+          "mean": 20.0,
+          "min": 20,
+          "std": 0.0
+        },
+        "test.malicious_processes": {
+          "max": 10,
+          "mean": 10.0,
+          "min": 10,
+          "std": 0.0
+        },
+        "test.mean_tokens_per_node": {
+          "max": 15.943396226415095,
+          "mean": 15.212285510290911,
+          "min": 14.754863813229573,
+          "std": 0.639790265372048
+        },
+        "test.netflows": {
+          "max": 72,
+          "mean": 68.0,
+          "min": 64,
+          "std": 4.0
+        },
+        "test.nodes": {
+          "max": 257,
+          "mean": 232.33333333333334,
+          "min": 212,
+          "std": 22.81081614790083
+        },
+        "test.noise_events": {
+          "max": 7,
+          "mean": 3.6666666666666665,
+          "min": 1,
+          "std": 3.0550504633038935
+        },
+        "test.processes": {
+          "max": 94,
+          "mean": 84.66666666666667,
+          "min": 78,
+          "std": 8.32666399786453
+        },
+        "test.vocabulary": {
+          "max": 153,
+          "mean": 142.0,
+          "min": 130,
+          "std": 11.532562594670797
+        },
+        "train.attack_chains": {
+          "max": 4,
+          "mean": 4.0,
+          "min": 4,
+          "std": 0.0
+        },
+        "train.attack_step_events": {
+          "max": 42,
+          "mean": 42.0,
+          "min": 42,
+          "std": 0.0
+        },
+        "train.events": {
+          "max": 1225,
+          "mean": 1203.0,
+          "min": 1170,
+          "std": 29.103264421710495
+        },
+        "train.files": {
+          "max": 117,
+          "mean": 112.33333333333333,
+          "min": 109,
+          "std": 4.163331998932265
+        },
+        "train.malicious_nodes": {
+          "max": 20,
+          "mean": 20.0,
+          "min": 20,
+          "std": 0.0
+        },
+        "train.malicious_processes": {
+          "max": 10,
+          "mean": 10.0,
+          "min": 10,
+          "std": 0.0
+        },
+        "train.mean_tokens_per_node": {
+          "max": 17.758389261744966,
+          "mean": 17.599811671126318,
+          "min": 17.42222222222222,
+          "std": 0.16888800336901147
+        },
+        "train.netflows": {
+          "max": 147,
+          "mean": 134.33333333333334,
+          "min": 117,
+          "std": 15.534906930308058
+        },
+        "train.nodes": {
+          "max": 450,
+          "mean": 440.6666666666667,
+          "min": 425,
+          "std": 13.650396819628847
+        },
+        "train.noise_events": {
+          "max": 23,
+          "mean": 18.0,
+          "min": 13,
+          "std": 5.0
+        },
+        "train.processes": {
+          "max": 199,
+          "mean": 194.0,
+          "min": 189,
+          "std": 5.0
+        },
+        "train.vocabulary": {
+          "max": 183,
+          "mean": 179.0,
+          "min": 175,
+          "std": 4.0
+        }
+      }
+    },
+    "label_noise": {
+      "all_cdm_round_trips": true,
+      "all_reproducible": true,
+      "per_seed": [
+        {
+          "cdm_round_trip": true,
+          "fingerprint": "04daa3fbd07f39d90939f180ffb3781bede1347b73c14384aff5994af3977e70",
+          "generation_seconds": 0.0182,
+          "reproducible": true,
+          "seed": 0,
+          "stats": {
+            "corruption": {
+              "contaminated_processes": 0,
+              "contamination_fraction": 0.0,
+              "flipped_labels": 21,
+              "label_flip_fraction": 0.050970873786407765,
+              "poison_fraction": 0.0,
+              "poisoned_processes": 0
+            },
+            "difficulty": {
+              "benign_unseen_exec_fraction": 0.0,
+              "benign_unseen_token_fraction": 0.23809523809523808,
+              "malicious_unseen_exec_fraction": 0.4,
+              "malicious_unseen_token_fraction": 0.9
+            },
+            "test": {
+              "attack_chains": 4,
+              "attack_step_events": 42,
+              "events": 580,
+              "files": 94,
+              "malicious_nodes": 20,
+              "malicious_processes": 10,
+              "mean_tokens_per_node": 14.532818532818533,
+              "netflows": 71,
+              "nodes": 259,
+              "noise_events": 7,
+              "processes": 94,
+              "vocabulary": 156
+            },
+            "train": {
+              "attack_chains": 0,
+              "attack_step_events": 0,
+              "events": 1156,
+              "files": 97,
+              "malicious_nodes": 0,
+              "malicious_processes": 0,
+              "mean_tokens_per_node": 18.155339805825243,
+              "netflows": 136,
+              "nodes": 412,
+              "noise_events": 18,
+              "processes": 179,
+              "vocabulary": 150
+            }
+          }
+        },
+        {
+          "cdm_round_trip": true,
+          "fingerprint": "6b542558853b5b8c9a7cde95187dc1e237e574b978a7b593597869c555dd3bb6",
+          "generation_seconds": 0.0104,
+          "reproducible": true,
+          "seed": 1,
+          "stats": {
+            "corruption": {
+              "contaminated_processes": 0,
+              "contamination_fraction": 0.0,
+              "flipped_labels": 20,
+              "label_flip_fraction": 0.05102040816326531,
+              "poison_fraction": 0.0,
+              "poisoned_processes": 0
+            },
+            "difficulty": {
+              "benign_unseen_exec_fraction": 0.0,
+              "benign_unseen_token_fraction": 0.14705882352941177,
+              "malicious_unseen_exec_fraction": 0.4,
+              "malicious_unseen_token_fraction": 0.9
+            },
+            "test": {
+              "attack_chains": 4,
+              "attack_step_events": 42,
+              "events": 524,
+              "files": 69,
+              "malicious_nodes": 20,
+              "malicious_processes": 10,
+              "mean_tokens_per_node": 15.67123287671233,
+              "netflows": 72,
+              "nodes": 219,
+              "noise_events": 3,
+              "processes": 78,
+              "vocabulary": 133
+            },
+            "train": {
+              "attack_chains": 0,
+              "attack_step_events": 0,
+              "events": 1097,
+              "files": 96,
+              "malicious_nodes": 0,
+              "malicious_processes": 0,
+              "mean_tokens_per_node": 17.882653061224488,
+              "netflows": 107,
+              "nodes": 392,
+              "noise_events": 13,
+              "processes": 189,
+              "vocabulary": 147
+            }
+          }
+        },
+        {
+          "cdm_round_trip": true,
+          "fingerprint": "38d4395907487bfc3caa36f90be771a6c5995c0c281cf2a0991f5a074c7d382b",
+          "generation_seconds": 0.0198,
+          "reproducible": true,
+          "seed": 2,
+          "stats": {
+            "corruption": {
+              "contaminated_processes": 0,
+              "contamination_fraction": 0.0,
+              "flipped_labels": 21,
+              "label_flip_fraction": 0.05060240963855422,
+              "poison_fraction": 0.0,
+              "poisoned_processes": 0
+            },
+            "difficulty": {
+              "benign_unseen_exec_fraction": 0.0,
+              "benign_unseen_token_fraction": 0.25,
+              "malicious_unseen_exec_fraction": 0.4,
+              "malicious_unseen_token_fraction": 0.9
+            },
+            "test": {
+              "attack_chains": 4,
+              "attack_step_events": 42,
+              "events": 521,
+              "files": 82,
+              "malicious_nodes": 20,
+              "malicious_processes": 10,
+              "mean_tokens_per_node": 14.881057268722467,
+              "netflows": 63,
+              "nodes": 227,
+              "noise_events": 1,
+              "processes": 82,
+              "vocabulary": 142
+            },
+            "train": {
+              "attack_chains": 0,
+              "attack_step_events": 0,
+              "events": 1140,
+              "files": 105,
+              "malicious_nodes": 0,
+              "malicious_processes": 0,
+              "mean_tokens_per_node": 17.696385542168674,
+              "netflows": 126,
+              "nodes": 415,
+              "noise_events": 23,
+              "processes": 184,
+              "vocabulary": 156
+            }
+          }
+        }
+      ],
+      "summary": {
+        "corruption.contaminated_processes": {
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "std": 0.0
+        },
+        "corruption.contamination_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "std": 0.0
+        },
+        "corruption.flipped_labels": {
+          "max": 21,
+          "mean": 20.666666666666668,
+          "min": 20,
+          "std": 0.5773502691896257
+        },
+        "corruption.label_flip_fraction": {
+          "max": 0.05102040816326531,
+          "mean": 0.05086456386274243,
+          "min": 0.05060240963855422,
+          "std": 0.00022837916185032938
+        },
+        "corruption.poison_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "std": 0.0
+        },
+        "corruption.poisoned_processes": {
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "std": 0.0
+        },
+        "difficulty.benign_unseen_exec_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "std": 0.0
+        },
+        "difficulty.benign_unseen_token_fraction": {
+          "max": 0.25,
+          "mean": 0.21171802054154995,
+          "min": 0.14705882352941177,
+          "std": 0.056311985027107166
+        },
+        "difficulty.malicious_unseen_exec_fraction": {
+          "max": 0.4,
+          "mean": 0.4000000000000001,
+          "min": 0.4,
+          "std": 0.0
+        },
+        "difficulty.malicious_unseen_token_fraction": {
+          "max": 0.9,
+          "mean": 0.9,
+          "min": 0.9,
+          "std": 0.0
+        },
+        "generation_seconds": {
+          "max": 0.0198,
+          "mean": 0.016133333333333333,
+          "min": 0.0104,
+          "std": 0.00502924779001128
+        },
+        "test.attack_chains": {
+          "max": 4,
+          "mean": 4.0,
+          "min": 4,
+          "std": 0.0
+        },
+        "test.attack_step_events": {
+          "max": 42,
+          "mean": 42.0,
+          "min": 42,
+          "std": 0.0
+        },
+        "test.events": {
+          "max": 580,
+          "mean": 541.6666666666666,
+          "min": 521,
+          "std": 33.231511150312336
+        },
+        "test.files": {
+          "max": 94,
+          "mean": 81.66666666666667,
+          "min": 69,
+          "std": 12.503332889007368
+        },
+        "test.malicious_nodes": {
+          "max": 20,
+          "mean": 20.0,
+          "min": 20,
+          "std": 0.0
+        },
+        "test.malicious_processes": {
+          "max": 10,
+          "mean": 10.0,
+          "min": 10,
+          "std": 0.0
+        },
+        "test.mean_tokens_per_node": {
+          "max": 15.67123287671233,
+          "mean": 15.028369559417776,
+          "min": 14.532818532818533,
+          "std": 0.5833287990817958
+        },
+        "test.netflows": {
+          "max": 72,
+          "mean": 68.66666666666667,
+          "min": 63,
+          "std": 4.932882862316247
+        },
+        "test.nodes": {
+          "max": 259,
+          "mean": 235.0,
+          "min": 219,
+          "std": 21.166010488516726
+        },
+        "test.noise_events": {
+          "max": 7,
+          "mean": 3.6666666666666665,
+          "min": 1,
+          "std": 3.0550504633038935
+        },
+        "test.processes": {
+          "max": 94,
+          "mean": 84.66666666666667,
+          "min": 78,
+          "std": 8.32666399786453
+        },
+        "test.vocabulary": {
+          "max": 156,
+          "mean": 143.66666666666666,
+          "min": 133,
+          "std": 11.590225767142472
+        },
+        "train.attack_chains": {
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "std": 0.0
+        },
+        "train.attack_step_events": {
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "std": 0.0
+        },
+        "train.events": {
+          "max": 1156,
+          "mean": 1131.0,
+          "min": 1097,
+          "std": 30.512292604784715
+        },
+        "train.files": {
+          "max": 105,
+          "mean": 99.33333333333333,
+          "min": 96,
+          "std": 4.932882862316247
+        },
+        "train.malicious_nodes": {
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "std": 0.0
+        },
+        "train.malicious_processes": {
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "std": 0.0
+        },
+        "train.mean_tokens_per_node": {
+          "max": 18.155339805825243,
+          "mean": 17.91145946973947,
+          "min": 17.696385542168674,
+          "std": 0.230829181237522
+        },
+        "train.netflows": {
+          "max": 136,
+          "mean": 123.0,
+          "min": 107,
+          "std": 14.730919862656235
+        },
+        "train.nodes": {
+          "max": 415,
+          "mean": 406.3333333333333,
+          "min": 392,
+          "std": 12.503332889007368
+        },
+        "train.noise_events": {
+          "max": 23,
+          "mean": 18.0,
+          "min": 13,
+          "std": 5.0
+        },
+        "train.processes": {
+          "max": 189,
+          "mean": 184.0,
+          "min": 179,
+          "std": 5.0
+        },
+        "train.vocabulary": {
+          "max": 156,
+          "mean": 151.0,
+          "min": 147,
+          "std": 4.58257569495584
+        }
+      }
+    },
+    "poisoned": {
+      "all_cdm_round_trips": true,
+      "all_reproducible": true,
+      "per_seed": [
+        {
+          "cdm_round_trip": true,
+          "fingerprint": "495822ed1473cb3bff2e63ff9d9d116971c09f5cb3eba5fc77cbca0b253376ff",
+          "generation_seconds": 0.0188,
+          "reproducible": true,
+          "seed": 0,
+          "stats": {
+            "corruption": {
+              "contaminated_processes": 0,
+              "contamination_fraction": 0.0,
+              "flipped_labels": 0,
+              "label_flip_fraction": 0.0,
+              "poison_fraction": 0.05291005291005291,
+              "poisoned_processes": 10
+            },
+            "difficulty": {
+              "benign_unseen_exec_fraction": 0.0,
+              "benign_unseen_token_fraction": 0.23809523809523808,
+              "malicious_unseen_exec_fraction": 0.2,
+              "malicious_unseen_token_fraction": 0.9
+            },
+            "test": {
+              "attack_chains": 4,
+              "attack_step_events": 42,
+              "events": 572,
+              "files": 91,
+              "malicious_nodes": 20,
+              "malicious_processes": 10,
+              "mean_tokens_per_node": 14.682539682539682,
+              "netflows": 67,
+              "nodes": 252,
+              "noise_events": 7,
+              "processes": 94,
+              "vocabulary": 153
+            },
+            "train": {
+              "attack_chains": 0,
+              "attack_step_events": 0,
+              "events": 1202,
+              "files": 111,
+              "malicious_nodes": 0,
+              "malicious_processes": 0,
+              "mean_tokens_per_node": 17.54054054054054,
+              "netflows": 144,
+              "nodes": 444,
+              "noise_events": 18,
+              "processes": 189,
+              "vocabulary": 174
+            }
+          }
+        },
+        {
+          "cdm_round_trip": true,
+          "fingerprint": "96e95812a3c313cca9f63b6a4bbe6f9fafe9b2ccf9c9c0edb6bdbf6354b78005",
+          "generation_seconds": 0.0201,
+          "reproducible": true,
+          "seed": 1,
+          "stats": {
+            "corruption": {
+              "contaminated_processes": 0,
+              "contamination_fraction": 0.0,
+              "flipped_labels": 0,
+              "label_flip_fraction": 0.0,
+              "poison_fraction": 0.05025125628140704,
+              "poisoned_processes": 10
+            },
+            "difficulty": {
+              "benign_unseen_exec_fraction": 0.0,
+              "benign_unseen_token_fraction": 0.14705882352941177,
+              "malicious_unseen_exec_fraction": 0.2,
+              "malicious_unseen_token_fraction": 0.9
+            },
+            "test": {
+              "attack_chains": 4,
+              "attack_step_events": 42,
+              "events": 512,
+              "files": 67,
+              "malicious_nodes": 20,
+              "malicious_processes": 10,
+              "mean_tokens_per_node": 15.699530516431924,
+              "netflows": 68,
+              "nodes": 213,
+              "noise_events": 3,
+              "processes": 78,
+              "vocabulary": 131
+            },
+            "train": {
+              "attack_chains": 0,
+              "attack_step_events": 0,
+              "events": 1143,
+              "files": 110,
+              "malicious_nodes": 0,
+              "malicious_processes": 0,
+              "mean_tokens_per_node": 17.25943396226415,
+              "netflows": 115,
+              "nodes": 424,
+              "noise_events": 13,
+              "processes": 199,
+              "vocabulary": 171
+            }
+          }
+        },
+        {
+          "cdm_round_trip": true,
+          "fingerprint": "2f4f34859ccfe985249457b4eddb4293afc8a0e30f101acd427938b51a3953c8",
+          "generation_seconds": 0.0144,
+          "reproducible": true,
+          "seed": 2,
+          "stats": {
+            "corruption": {
+              "contaminated_processes": 0,
+              "contamination_fraction": 0.0,
+              "flipped_labels": 0,
+              "label_flip_fraction": 0.0,
+              "poison_fraction": 0.05154639175257732,
+              "poisoned_processes": 10
+            },
+            "difficulty": {
+              "benign_unseen_exec_fraction": 0.0,
+              "benign_unseen_token_fraction": 0.25,
+              "malicious_unseen_exec_fraction": 0.2,
+              "malicious_unseen_token_fraction": 0.9
+            },
+            "test": {
+              "attack_chains": 4,
+              "attack_step_events": 42,
+              "events": 522,
+              "files": 80,
+              "malicious_nodes": 20,
+              "malicious_processes": 10,
+              "mean_tokens_per_node": 14.894736842105264,
+              "netflows": 66,
+              "nodes": 228,
+              "noise_events": 1,
+              "processes": 82,
+              "vocabulary": 139
+            },
+            "train": {
+              "attack_chains": 0,
+              "attack_step_events": 0,
+              "events": 1186,
+              "files": 119,
+              "malicious_nodes": 0,
+              "malicious_processes": 0,
+              "mean_tokens_per_node": 17.11856823266219,
+              "netflows": 134,
+              "nodes": 447,
+              "noise_events": 23,
+              "processes": 194,
+              "vocabulary": 180
+            }
+          }
+        }
+      ],
+      "summary": {
+        "corruption.contaminated_processes": {
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "std": 0.0
+        },
+        "corruption.contamination_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "std": 0.0
+        },
+        "corruption.flipped_labels": {
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "std": 0.0
+        },
+        "corruption.label_flip_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "std": 0.0
+        },
+        "corruption.poison_fraction": {
+          "max": 0.05291005291005291,
+          "mean": 0.05156923364801242,
+          "min": 0.05025125628140704,
+          "std": 0.0013295454833381825
+        },
+        "corruption.poisoned_processes": {
+          "max": 10,
+          "mean": 10.0,
+          "min": 10,
+          "std": 0.0
+        },
+        "difficulty.benign_unseen_exec_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "std": 0.0
+        },
+        "difficulty.benign_unseen_token_fraction": {
+          "max": 0.25,
+          "mean": 0.21171802054154995,
+          "min": 0.14705882352941177,
+          "std": 0.056311985027107166
+        },
+        "difficulty.malicious_unseen_exec_fraction": {
+          "max": 0.2,
+          "mean": 0.20000000000000004,
+          "min": 0.2,
+          "std": 0.0
+        },
+        "difficulty.malicious_unseen_token_fraction": {
+          "max": 0.9,
+          "mean": 0.9,
+          "min": 0.9,
+          "std": 0.0
+        },
+        "generation_seconds": {
+          "max": 0.0201,
+          "mean": 0.017766666666666667,
+          "min": 0.0144,
+          "std": 0.002987194893764606
+        },
+        "test.attack_chains": {
+          "max": 4,
+          "mean": 4.0,
+          "min": 4,
+          "std": 0.0
+        },
+        "test.attack_step_events": {
+          "max": 42,
+          "mean": 42.0,
+          "min": 42,
+          "std": 0.0
+        },
+        "test.events": {
+          "max": 572,
+          "mean": 535.3333333333334,
+          "min": 512,
+          "std": 32.145502536643185
+        },
+        "test.files": {
+          "max": 91,
+          "mean": 79.33333333333333,
+          "min": 67,
+          "std": 12.013880860626733
+        },
+        "test.malicious_nodes": {
+          "max": 20,
+          "mean": 20.0,
+          "min": 20,
+          "std": 0.0
+        },
+        "test.malicious_processes": {
+          "max": 10,
+          "mean": 10.0,
+          "min": 10,
+          "std": 0.0
+        },
+        "test.mean_tokens_per_node": {
+          "max": 15.699530516431924,
+          "mean": 15.09226901369229,
+          "min": 14.682539682539682,
+          "std": 0.5364995882236298
+        },
+        "test.netflows": {
+          "max": 68,
+          "mean": 67.0,
+          "min": 66,
+          "std": 1.0
+        },
+        "test.nodes": {
+          "max": 252,
+          "mean": 231.0,
+          "min": 213,
+          "std": 19.672315572906
+        },
+        "test.noise_events": {
+          "max": 7,
+          "mean": 3.6666666666666665,
+          "min": 1,
+          "std": 3.0550504633038935
+        },
+        "test.processes": {
+          "max": 94,
+          "mean": 84.66666666666667,
+          "min": 78,
+          "std": 8.32666399786453
+        },
+        "test.vocabulary": {
+          "max": 153,
+          "mean": 141.0,
+          "min": 131,
+          "std": 11.135528725660043
+        },
+        "train.attack_chains": {
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "std": 0.0
+        },
+        "train.attack_step_events": {
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "std": 0.0
+        },
+        "train.events": {
+          "max": 1202,
+          "mean": 1177.0,
+          "min": 1143,
+          "std": 30.512292604784715
+        },
+        "train.files": {
+          "max": 119,
+          "mean": 113.33333333333333,
+          "min": 110,
+          "std": 4.932882862316247
+        },
+        "train.malicious_nodes": {
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "std": 0.0
+        },
+        "train.malicious_processes": {
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "std": 0.0
+        },
+        "train.mean_tokens_per_node": {
+          "max": 17.54054054054054,
+          "mean": 17.306180911822295,
+          "min": 17.11856823266219,
+          "std": 0.2148350882043916
+        },
+        "train.netflows": {
+          "max": 144,
+          "mean": 131.0,
+          "min": 115,
+          "std": 14.730919862656235
+        },
+        "train.nodes": {
+          "max": 447,
+          "mean": 438.3333333333333,
+          "min": 424,
+          "std": 12.503332889007368
+        },
+        "train.noise_events": {
+          "max": 23,
+          "mean": 18.0,
+          "min": 13,
+          "std": 5.0
+        },
+        "train.processes": {
+          "max": 199,
+          "mean": 194.0,
+          "min": 189,
+          "std": 5.0
+        },
+        "train.vocabulary": {
+          "max": 180,
+          "mean": 175.0,
+          "min": 171,
+          "std": 4.58257569495584
+        }
+      }
+    }
+  }
+}

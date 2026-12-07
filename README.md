@@ -14,6 +14,20 @@
 
 ---
 
+## Research program
+
+This repository is being extended into a reproducible research artifact on explaining and debugging provenance-graph intrusion detectors in the style of FLASH (Rehman, Ahmadi and Hassan, IEEE S&P 2024, [doi:10.1109/sp54263.2024.00139](https://doi.org/10.1109/sp54263.2024.00139)). The `xpids/` package holds the research library: a provenance data model, a synthetic benchmark with planted attacks, contamination, poisoning and exact ground truth, and a DARPA TC CDM loader tested on hand-made fixtures.
+
+- [Roadmap](research/ROADMAP.md) — milestones and their status
+- [Lab notebook](research/LAB_NOTEBOOK.md) — dated record of what was built, run and found
+- [Results](research/results/) — raw outputs with configs, seeds and environment
+- [Data](research/DATA.md) — dataset sources and the synthetic-only policy
+- [Paper draft](paper/)
+
+All results reported in the research program so far are measured on the synthetic benchmark. Experiments on DARPA TC, DARPA OpTC or Kellect data have not been run as part of it.
+
+---
+
 ## 🌟 Overview
 
 This project represents a breakthrough in cybersecurity AI, combining state-of-the-art graph neural networks with comprehensive explainability to solve the critical "black box" problem in security operations. Built with enterprise-grade technologies and validated on real-world DARPA datasets.

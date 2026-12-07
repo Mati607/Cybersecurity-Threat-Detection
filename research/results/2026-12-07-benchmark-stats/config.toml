@@ -1,0 +1,28 @@
+# Characterisation of the synthetic provenance benchmark (milestone M1).
+# Each setting is generated once per seed; all values are synthetic.
+
+seeds = [0, 1, 2]
+output_root = "research/results"
+slug = "benchmark-stats"
+
+[base]
+train_sessions = 150
+test_sessions = 60
+test_attacks = 4
+benign_noise_rate = 0.05
+
+[settings.clean]
+
+[settings.contaminated]
+contamination_rate = 0.05
+
+[settings.poisoned]
+poison_rate = 0.05
+
+[settings.label_noise]
+label_noise_rate = 0.05
+
+[settings.all_corruptions]
+contamination_rate = 0.05
+poison_rate = 0.05
+label_noise_rate = 0.05
