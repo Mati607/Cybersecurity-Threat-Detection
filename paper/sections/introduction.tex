@@ -1,0 +1,8 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Provenance-graph intrusion detectors learn a model of normal system behaviour from audit logs and flag processes whose behaviour departs from it. FLASH~\cite{rehman2024flash} represents each node by Word2Vec~\cite{mikolov2013word2vec} embeddings of the tokens in its event history, adds positional encoding, and trains a GraphSAGE~\cite{hamilton2017graphsage} classifier to predict node types; a node whose predicted type disagrees with its true type is reported as anomalous.
+
+Two questions remain open for such detectors. First, why was a particular process flagged? Post-hoc explainers such as GNNExplainer~\cite{ying2019gnnexplainer} return a subgraph that supports a prediction. Second, which training data shaped the decision? Training-data attribution methods, from leave-one-out retraining to influence functions~\cite{koh2017influence} and gradient tracing~\cite{pruthi2020tracin}, assign each training example a contribution to a prediction. The second question matters because the training windows of provenance benchmarks are assumed benign but may contain attack activity or mislabelled data, and a detector that learned from such data will miss the corresponding attacks.
+
+Evaluating answers to either question needs ground truth that real provenance datasets do not provide: which nodes form each attack path, and which training samples are contaminated or poisoned. This work therefore builds a synthetic provenance benchmark in which attacks, contamination, poisoning and label noise are planted with exact labels (Section~\ref{sec:benchmark}), and provides loaders and a protocol so that the same pipeline can be run on real data. Experiments on real data have not been run as part of this work.

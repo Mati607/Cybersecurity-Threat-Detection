@@ -1,0 +1,29 @@
+\section{Synthetic Provenance Benchmark}
+\label{sec:benchmark}
+
+\paragraph{Event model.} A benchmark consists of a training window and a test window, each a sequence of timestamped events from an acting process to an object (a process, a file or a network flow), in the event format of the DARPA Transparent Computing CDM records parsed by the FLASH notebooks. Every node receives a token list: each event contributes the actor's executable name, the event type, and the object's path or remote address and port to both of its endpoints. A writer serialises the benchmark as CDM JSON lines, and the real-data loader reads it back unchanged.
+
+\paragraph{Benign activity.} Thirteen benign program profiles (for example a web server, a database, a mail client, a shell and its utilities) each define the files a program reads and writes, its network peers and the child programs it may start. A session starts one program instance at a random time; the instance performs a random number of activities and may fork children up to a fixed depth. With a configurable probability an instance also performs one rare but harmless event, which serves as a source of false alarms.
+
+\paragraph{Attacks.} Four attack templates describe multi-step chains over named process roles: a web-shell implant that reads credentials and contacts a command-and-control address, a phishing attachment that stages a persistent beacon, a privilege escalation that tampers with system files, and a single-process credential harvest. Each chain enters through a new instance of a benign program, which first performs normal activity. The ground truth records every step event, every process of the chain, and every file or flow the chain creates; shared system files that a chain touches are not labelled malicious.
+
+\paragraph{Corruption of the training window.} Contamination plants complete attack chains in the training window, where a detector would treat them as benign. Poisoning plants lone benign-labelled processes that repeat the steps of one template's malicious role. Label noise flips the node-type label of a fraction of training nodes. Benign noise, contamination and poisoning rates are set independently and the achieved rates are recorded.
+
+\paragraph{Characterisation.} With default sizes the training window holds about 400 nodes and the test window about 230, of which 20 nodes and 10 processes are malicious (three seeds; Table~\ref{tab:benchmark-stats}). Every benchmark is reproducible from its seed. The current setting is easy for a vocabulary lookup: most malicious test processes carry a token that never occurs in training, because attack-created paths contain random per-chain tags. A harder variant is planned before detector experiments.
+
+\begin{table}[t]
+\centering
+\caption{Benchmark statistics, mean $\pm$ sample standard deviation over three seeds (synthetic benchmark; \texttt{research/results/2026-12-07-benchmark-stats}). ``Unseen token'' is the fraction of test processes with at least one token absent from the training window.}
+\label{tab:benchmark-stats}
+\begin{tabular}{lrrrr}
+\toprule
+Setting & Train nodes & Test nodes & Malicious unseen token & Benign unseen token \\
+\midrule
+Clean & $406.3 \pm 12.5$ & $235.0 \pm 21.2$ & $0.900 \pm 0.000$ & $0.212 \pm 0.056$ \\
+Contamination 0.05 & $440.7 \pm 13.7$ & $232.3 \pm 22.8$ & $0.800 \pm 0.000$ & $0.212 \pm 0.056$ \\
+Poisoning 0.05 & $438.3 \pm 12.5$ & $231.0 \pm 19.7$ & $0.900 \pm 0.000$ & $0.212 \pm 0.056$ \\
+Label noise 0.05 & $406.3 \pm 12.5$ & $235.0 \pm 21.2$ & $0.900 \pm 0.000$ & $0.212 \pm 0.056$ \\
+All three at 0.05 & $468.7 \pm 13.7$ & $234.3 \pm 21.9$ & $0.833 \pm 0.058$ & $0.212 \pm 0.056$ \\
+\bottomrule
+\end{tabular}
+\end{table}
