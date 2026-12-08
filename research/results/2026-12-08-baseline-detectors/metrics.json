@@ -1,0 +1,2543 @@
+{
+  "note": "synthetic benchmark; no real data",
+  "settings": {
+    "fully_camouflaged": {
+      "difficulty": {
+        "benign_unseen_exec_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 5,
+          "std": 0.0
+        },
+        "benign_unseen_token_fraction": {
+          "max": 0.25,
+          "mean": 0.20143488926065248,
+          "min": 0.14705882352941177,
+          "n": 5,
+          "std": 0.04269032199804643
+        },
+        "malicious_unseen_exec_fraction": {
+          "max": 0.1,
+          "mean": 0.1,
+          "min": 0.1,
+          "n": 5,
+          "std": 0.0
+        },
+        "malicious_unseen_token_fraction": {
+          "max": 0.9,
+          "mean": 0.9,
+          "min": 0.9,
+          "n": 5,
+          "std": 0.0
+        }
+      },
+      "overrides": {
+        "camouflage": "full"
+      },
+      "per_seed": [
+        {
+          "detectors": {
+            "naive_bayes_type": {
+              "chain_detection_rate": 0.0,
+              "chains_detected": 0,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 0.0,
+                "phishing_dropper": 0.0,
+                "privesc_tamper": 0.0,
+                "webshell_exfil": 0.0
+              },
+              "detector": "naive_bayes_type",
+              "false_alarm_rate": 0.03571428571428571,
+              "false_alarms": 3,
+              "node_average_precision": 0.12257965059713963,
+              "node_roc_auc": 0.3907407407407407,
+              "process_average_precision": 0.1358421074526236,
+              "process_f1": 0.0,
+              "process_precision": 0.0,
+              "process_recall": 0.0,
+              "process_roc_auc": 0.25952380952380955,
+              "seconds": 0.0457,
+              "threshold": 0.9954129676993173
+            },
+            "token_rarity": {
+              "chain_detection_rate": 1.0,
+              "chains_detected": 8,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 1.0,
+                "phishing_dropper": 1.0,
+                "privesc_tamper": 1.0,
+                "webshell_exfil": 1.0
+              },
+              "detector": "token_rarity",
+              "false_alarm_rate": 0.10714285714285714,
+              "false_alarms": 9,
+              "node_average_precision": 0.3121856848896388,
+              "node_roc_auc": 0.6552469135802469,
+              "process_average_precision": 0.6585541508551944,
+              "process_f1": 0.5128205128205129,
+              "process_precision": 0.5263157894736842,
+              "process_recall": 0.5,
+              "process_roc_auc": 0.8279761904761904,
+              "seconds": 0.0257,
+              "threshold": 2.3805200241825077
+            },
+            "vocabulary": {
+              "chain_detection_rate": 0.75,
+              "chains_detected": 6,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 1.0,
+                "phishing_dropper": 0.0,
+                "privesc_tamper": 1.0,
+                "webshell_exfil": 1.0
+              },
+              "detector": "vocabulary",
+              "false_alarm_rate": 0.05952380952380952,
+              "false_alarms": 5,
+              "node_average_precision": 0.366356952229177,
+              "node_roc_auc": 0.7188271604938271,
+              "process_average_precision": 0.6549345187766239,
+              "process_f1": 0.4848484848484849,
+              "process_precision": 0.6153846153846154,
+              "process_recall": 0.4,
+              "process_roc_auc": 0.8476190476190476,
+              "seconds": 0.025,
+              "threshold": 0.18181818181818182
+            }
+          },
+          "difficulty": {
+            "benign_unseen_exec_fraction": 0.0,
+            "benign_unseen_token_fraction": 0.23809523809523808,
+            "malicious_unseen_exec_fraction": 0.1,
+            "malicious_unseen_token_fraction": 0.9
+          },
+          "seed": 0
+        },
+        {
+          "detectors": {
+            "naive_bayes_type": {
+              "chain_detection_rate": 0.0,
+              "chains_detected": 0,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 0.0,
+                "phishing_dropper": 0.0,
+                "privesc_tamper": 0.0,
+                "webshell_exfil": 0.0
+              },
+              "detector": "naive_bayes_type",
+              "false_alarm_rate": 0.04411764705882353,
+              "false_alarms": 3,
+              "node_average_precision": 0.16668204604803077,
+              "node_roc_auc": 0.4877439024390244,
+              "process_average_precision": 0.18743082835272276,
+              "process_f1": 0.0,
+              "process_precision": 0.0,
+              "process_recall": 0.0,
+              "process_roc_auc": 0.37683823529411764,
+              "seconds": 0.0463,
+              "threshold": 0.99026448483216
+            },
+            "token_rarity": {
+              "chain_detection_rate": 1.0,
+              "chains_detected": 8,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 1.0,
+                "phishing_dropper": 1.0,
+                "privesc_tamper": 1.0,
+                "webshell_exfil": 1.0
+              },
+              "detector": "token_rarity",
+              "false_alarm_rate": 0.04411764705882353,
+              "false_alarms": 3,
+              "node_average_precision": 0.3170959933519711,
+              "node_roc_auc": 0.6464634146341464,
+              "process_average_precision": 0.7528230102934976,
+              "process_f1": 0.6060606060606061,
+              "process_precision": 0.7692307692307693,
+              "process_recall": 0.5,
+              "process_roc_auc": 0.8375,
+              "seconds": 0.0368,
+              "threshold": 2.326803850830452
+            },
+            "vocabulary": {
+              "chain_detection_rate": 1.0,
+              "chains_detected": 8,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 1.0,
+                "phishing_dropper": 1.0,
+                "privesc_tamper": 1.0,
+                "webshell_exfil": 1.0
+              },
+              "detector": "vocabulary",
+              "false_alarm_rate": 0.029411764705882353,
+              "false_alarms": 2,
+              "node_average_precision": 0.4367330850338371,
+              "node_roc_auc": 0.7643292682926829,
+              "process_average_precision": 0.7791014784435837,
+              "process_f1": 0.625,
+              "process_precision": 0.8333333333333334,
+              "process_recall": 0.5,
+              "process_roc_auc": 0.9036764705882353,
+              "seconds": 0.0223,
+              "threshold": 0.14285714285714285
+            }
+          },
+          "difficulty": {
+            "benign_unseen_exec_fraction": 0.0,
+            "benign_unseen_token_fraction": 0.14705882352941177,
+            "malicious_unseen_exec_fraction": 0.1,
+            "malicious_unseen_token_fraction": 0.9
+          },
+          "seed": 1
+        },
+        {
+          "detectors": {
+            "naive_bayes_type": {
+              "chain_detection_rate": 0.0,
+              "chains_detected": 0,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 0.0,
+                "phishing_dropper": 0.0,
+                "privesc_tamper": 0.0,
+                "webshell_exfil": 0.0
+              },
+              "detector": "naive_bayes_type",
+              "false_alarm_rate": 0.041666666666666664,
+              "false_alarms": 3,
+              "node_average_precision": 0.12865418992029962,
+              "node_roc_auc": 0.39406392694063924,
+              "process_average_precision": 0.15350483363026357,
+              "process_f1": 0.0,
+              "process_precision": 0.0,
+              "process_recall": 0.0,
+              "process_roc_auc": 0.2548611111111111,
+              "seconds": 0.0422,
+              "threshold": 0.9933992066536839
+            },
+            "token_rarity": {
+              "chain_detection_rate": 0.75,
+              "chains_detected": 6,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 1.0,
+                "phishing_dropper": 0.0,
+                "privesc_tamper": 1.0,
+                "webshell_exfil": 1.0
+              },
+              "detector": "token_rarity",
+              "false_alarm_rate": 0.041666666666666664,
+              "false_alarms": 3,
+              "node_average_precision": 0.27923305405291454,
+              "node_roc_auc": 0.6410958904109589,
+              "process_average_precision": 0.7005064331271228,
+              "process_f1": 0.5161290322580645,
+              "process_precision": 0.7272727272727273,
+              "process_recall": 0.4,
+              "process_roc_auc": 0.8784722222222222,
+              "seconds": 0.0333,
+              "threshold": 2.4714512543054945
+            },
+            "vocabulary": {
+              "chain_detection_rate": 0.75,
+              "chains_detected": 6,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 1.0,
+                "phishing_dropper": 0.0,
+                "privesc_tamper": 1.0,
+                "webshell_exfil": 1.0
+              },
+              "detector": "vocabulary",
+              "false_alarm_rate": 0.05555555555555555,
+              "false_alarms": 4,
+              "node_average_precision": 0.3794980155747318,
+              "node_roc_auc": 0.7184931506849315,
+              "process_average_precision": 0.6601324240917679,
+              "process_f1": 0.5,
+              "process_precision": 0.6666666666666666,
+              "process_recall": 0.4,
+              "process_roc_auc": 0.8340277777777778,
+              "seconds": 0.0242,
+              "threshold": 0.2
+            }
+          },
+          "difficulty": {
+            "benign_unseen_exec_fraction": 0.0,
+            "benign_unseen_token_fraction": 0.25,
+            "malicious_unseen_exec_fraction": 0.1,
+            "malicious_unseen_token_fraction": 0.9
+          },
+          "seed": 2
+        },
+        {
+          "detectors": {
+            "naive_bayes_type": {
+              "chain_detection_rate": 0.0,
+              "chains_detected": 0,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 0.0,
+                "phishing_dropper": 0.0,
+                "privesc_tamper": 0.0,
+                "webshell_exfil": 0.0
+              },
+              "detector": "naive_bayes_type",
+              "false_alarm_rate": 0.0379746835443038,
+              "false_alarms": 3,
+              "node_average_precision": 0.13953325281133322,
+              "node_roc_auc": 0.4184331797235023,
+              "process_average_precision": 0.14126339711171898,
+              "process_f1": 0.0,
+              "process_precision": 0.0,
+              "process_recall": 0.0,
+              "process_roc_auc": 0.25,
+              "seconds": 0.0486,
+              "threshold": 0.99534983712803
+            },
+            "token_rarity": {
+              "chain_detection_rate": 0.75,
+              "chains_detected": 6,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 1.0,
+                "phishing_dropper": 0.0,
+                "privesc_tamper": 1.0,
+                "webshell_exfil": 1.0
+              },
+              "detector": "token_rarity",
+              "false_alarm_rate": 0.012658227848101266,
+              "false_alarms": 1,
+              "node_average_precision": 0.31872985453974295,
+              "node_roc_auc": 0.6679723502304148,
+              "process_average_precision": 0.8032705650147884,
+              "process_f1": 0.5517241379310346,
+              "process_precision": 0.8888888888888888,
+              "process_recall": 0.4,
+              "process_roc_auc": 0.9145569620253164,
+              "seconds": 0.0391,
+              "threshold": 2.4819558584734263
+            },
+            "vocabulary": {
+              "chain_detection_rate": 0.75,
+              "chains_detected": 6,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 1.0,
+                "phishing_dropper": 0.0,
+                "privesc_tamper": 1.0,
+                "webshell_exfil": 1.0
+              },
+              "detector": "vocabulary",
+              "false_alarm_rate": 0.02531645569620253,
+              "false_alarms": 2,
+              "node_average_precision": 0.426459831665895,
+              "node_roc_auc": 0.7521889400921659,
+              "process_average_precision": 0.7287963075643468,
+              "process_f1": 0.5333333333333333,
+              "process_precision": 0.8,
+              "process_recall": 0.4,
+              "process_roc_auc": 0.8879746835443038,
+              "seconds": 0.0271,
+              "threshold": 0.18181818181818182
+            }
+          },
+          "difficulty": {
+            "benign_unseen_exec_fraction": 0.0,
+            "benign_unseen_token_fraction": 0.17721518987341772,
+            "malicious_unseen_exec_fraction": 0.1,
+            "malicious_unseen_token_fraction": 0.9
+          },
+          "seed": 3
+        },
+        {
+          "detectors": {
+            "naive_bayes_type": {
+              "chain_detection_rate": 0.0,
+              "chains_detected": 0,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 0.0,
+                "phishing_dropper": 0.0,
+                "privesc_tamper": 0.0,
+                "webshell_exfil": 0.0
+              },
+              "detector": "naive_bayes_type",
+              "false_alarm_rate": 0.012987012987012988,
+              "false_alarms": 1,
+              "node_average_precision": 0.12956548402391446,
+              "node_roc_auc": 0.4091111111111111,
+              "process_average_precision": 0.13909689444159012,
+              "process_f1": 0.0,
+              "process_precision": 0.0,
+              "process_recall": 0.0,
+              "process_roc_auc": 0.21428571428571427,
+              "seconds": 0.0471,
+              "threshold": 0.9970566922395903
+            },
+            "token_rarity": {
+              "chain_detection_rate": 1.0,
+              "chains_detected": 8,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 1.0,
+                "phishing_dropper": 1.0,
+                "privesc_tamper": 1.0,
+                "webshell_exfil": 1.0
+              },
+              "detector": "token_rarity",
+              "false_alarm_rate": 0.07792207792207792,
+              "false_alarms": 6,
+              "node_average_precision": 0.24059382827254872,
+              "node_roc_auc": 0.6246666666666667,
+              "process_average_precision": 0.6584403353690951,
+              "process_f1": 0.5555555555555556,
+              "process_precision": 0.625,
+              "process_recall": 0.5,
+              "process_roc_auc": 0.8532467532467533,
+              "seconds": 0.0293,
+              "threshold": 2.444314469565938
+            },
+            "vocabulary": {
+              "chain_detection_rate": 0.75,
+              "chains_detected": 6,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 1.0,
+                "phishing_dropper": 0.0,
+                "privesc_tamper": 1.0,
+                "webshell_exfil": 1.0
+              },
+              "detector": "vocabulary",
+              "false_alarm_rate": 0.06493506493506493,
+              "false_alarms": 5,
+              "node_average_precision": 0.34658737998302774,
+              "node_roc_auc": 0.7077777777777777,
+              "process_average_precision": 0.643938790586374,
+              "process_f1": 0.4848484848484849,
+              "process_precision": 0.6153846153846154,
+              "process_recall": 0.4,
+              "process_roc_auc": 0.8603896103896104,
+              "seconds": 0.0181,
+              "threshold": 0.2222222222222222
+            }
+          },
+          "difficulty": {
+            "benign_unseen_exec_fraction": 0.0,
+            "benign_unseen_token_fraction": 0.19480519480519481,
+            "malicious_unseen_exec_fraction": 0.1,
+            "malicious_unseen_token_fraction": 0.9
+          },
+          "seed": 4
+        }
+      ],
+      "summary": {
+        "naive_bayes_type": {
+          "chain_detection_rate": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "std": 0.0
+          },
+          "false_alarms": {
+            "max": 3,
+            "mean": 2.6,
+            "min": 1,
+            "n": 5,
+            "std": 0.8944271909999159
+          },
+          "node_average_precision": {
+            "max": 0.16668204604803077,
+            "mean": 0.13740292468014353,
+            "min": 0.12257965059713963,
+            "n": 5,
+            "std": 0.01746067393100763
+          },
+          "node_roc_auc": {
+            "max": 0.4877439024390244,
+            "mean": 0.4200185721910035,
+            "min": 0.3907407407407407,
+            "n": 5,
+            "std": 0.039493801913056945
+          },
+          "process_average_precision": {
+            "max": 0.18743082835272276,
+            "mean": 0.1514276121977838,
+            "min": 0.1358421074526236,
+            "n": 5,
+            "std": 0.021206203392161692
+          },
+          "process_f1": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "std": 0.0
+          },
+          "process_precision": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "std": 0.0
+          },
+          "process_recall": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "std": 0.0
+          },
+          "process_roc_auc": {
+            "max": 0.37683823529411764,
+            "mean": 0.27110177404295055,
+            "min": 0.21428571428571427,
+            "n": 5,
+            "std": 0.06174819257858739
+          }
+        },
+        "token_rarity": {
+          "chain_detection_rate": {
+            "max": 1.0,
+            "mean": 0.9,
+            "min": 0.75,
+            "n": 5,
+            "std": 0.13693063937629152
+          },
+          "false_alarms": {
+            "max": 9,
+            "mean": 4.4,
+            "min": 1,
+            "n": 5,
+            "std": 3.1304951684997055
+          },
+          "node_average_precision": {
+            "max": 0.31872985453974295,
+            "mean": 0.2935676830213632,
+            "min": 0.24059382827254872,
+            "n": 5,
+            "std": 0.033708519437645315
+          },
+          "node_roc_auc": {
+            "max": 0.6679723502304148,
+            "mean": 0.6470890471044868,
+            "min": 0.6246666666666667,
+            "n": 5,
+            "std": 0.016137964730141653
+          },
+          "process_average_precision": {
+            "max": 0.8032705650147884,
+            "mean": 0.7147188989319397,
+            "min": 0.6584403353690951,
+            "n": 5,
+            "std": 0.06288296807597596
+          },
+          "process_f1": {
+            "max": 0.6060606060606061,
+            "mean": 0.5484579689251547,
+            "min": 0.5128205128205129,
+            "n": 5,
+            "std": 0.03773027903602258
+          },
+          "process_precision": {
+            "max": 0.8888888888888888,
+            "mean": 0.7073416349732139,
+            "min": 0.5263157894736842,
+            "n": 5,
+            "std": 0.13850759940577773
+          },
+          "process_recall": {
+            "max": 0.5,
+            "mean": 0.45999999999999996,
+            "min": 0.4,
+            "n": 5,
+            "std": 0.0547722557505166
+          },
+          "process_roc_auc": {
+            "max": 0.9145569620253164,
+            "mean": 0.8623504255940965,
+            "min": 0.8279761904761904,
+            "n": 5,
+            "std": 0.03488353234342652
+          }
+        },
+        "vocabulary": {
+          "chain_detection_rate": {
+            "max": 1.0,
+            "mean": 0.8,
+            "min": 0.75,
+            "n": 5,
+            "std": 0.11180339887498948
+          },
+          "false_alarms": {
+            "max": 5,
+            "mean": 3.6,
+            "min": 2,
+            "n": 5,
+            "std": 1.51657508881031
+          },
+          "node_average_precision": {
+            "max": 0.4367330850338371,
+            "mean": 0.39112705289733374,
+            "min": 0.34658737998302774,
+            "n": 5,
+            "std": 0.038925859920553856
+          },
+          "node_roc_auc": {
+            "max": 0.7643292682926829,
+            "mean": 0.7323232594682769,
+            "min": 0.7077777777777777,
+            "n": 5,
+            "std": 0.024468996380237248
+          },
+          "process_average_precision": {
+            "max": 0.7791014784435837,
+            "mean": 0.6933807038925393,
+            "min": 0.643938790586374,
+            "n": 5,
+            "std": 0.05837460112095307
+          },
+          "process_f1": {
+            "max": 0.625,
+            "mean": 0.5256060606060606,
+            "min": 0.4848484848484849,
+            "n": 5,
+            "std": 0.0589849477304974
+          },
+          "process_precision": {
+            "max": 0.8333333333333334,
+            "mean": 0.7061538461538461,
+            "min": 0.6153846153846154,
+            "n": 5,
+            "std": 0.10370519080991293
+          },
+          "process_recall": {
+            "max": 0.5,
+            "mean": 0.42000000000000004,
+            "min": 0.4,
+            "n": 5,
+            "std": 0.04472135954999579
+          },
+          "process_roc_auc": {
+            "max": 0.9036764705882353,
+            "mean": 0.8667375179837951,
+            "min": 0.8340277777777778,
+            "n": 5,
+            "std": 0.028684675197806906
+          }
+        }
+      }
+    },
+    "fully_camouflaged_corrupted": {
+      "difficulty": {
+        "benign_unseen_exec_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 5,
+          "std": 0.0
+        },
+        "benign_unseen_token_fraction": {
+          "max": 0.25,
+          "mean": 0.20143488926065248,
+          "min": 0.14705882352941177,
+          "n": 5,
+          "std": 0.04269032199804643
+        },
+        "malicious_unseen_exec_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 5,
+          "std": 0.0
+        },
+        "malicious_unseen_token_fraction": {
+          "max": 0.85,
+          "mean": 0.8099999999999999,
+          "min": 0.8,
+          "n": 5,
+          "std": 0.022360679774997866
+        }
+      },
+      "overrides": {
+        "camouflage": "full",
+        "contamination_rate": 0.05,
+        "poison_rate": 0.05
+      },
+      "per_seed": [
+        {
+          "detectors": {
+            "naive_bayes_type": {
+              "chain_detection_rate": 0.0,
+              "chains_detected": 0,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 0.0,
+                "phishing_dropper": 0.0,
+                "privesc_tamper": 0.0,
+                "webshell_exfil": 0.0
+              },
+              "detector": "naive_bayes_type",
+              "false_alarm_rate": 0.03571428571428571,
+              "false_alarms": 3,
+              "node_average_precision": 0.1189626318336289,
+              "node_roc_auc": 0.3860655737704918,
+              "process_average_precision": 0.13302105170437753,
+              "process_f1": 0.0,
+              "process_precision": 0.0,
+              "process_recall": 0.0,
+              "process_roc_auc": 0.2363095238095238,
+              "seconds": 0.0549,
+              "threshold": 0.996063984407559
+            },
+            "token_rarity": {
+              "chain_detection_rate": 0.5,
+              "chains_detected": 4,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 1.0,
+                "phishing_dropper": 0.0,
+                "privesc_tamper": 0.0,
+                "webshell_exfil": 1.0
+              },
+              "detector": "token_rarity",
+              "false_alarm_rate": 0.05952380952380952,
+              "false_alarms": 5,
+              "node_average_precision": 0.1590739804350876,
+              "node_roc_auc": 0.5448770491803279,
+              "process_average_precision": 0.4507727508850774,
+              "process_f1": 0.2758620689655173,
+              "process_precision": 0.4444444444444444,
+              "process_recall": 0.2,
+              "process_roc_auc": 0.7333333333333333,
+              "seconds": 0.0434,
+              "threshold": 2.4646661992447334
+            },
+            "vocabulary": {
+              "chain_detection_rate": 0.25,
+              "chains_detected": 2,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 1.0,
+                "phishing_dropper": 0.0,
+                "privesc_tamper": 0.0,
+                "webshell_exfil": 0.0
+              },
+              "detector": "vocabulary",
+              "false_alarm_rate": 0.05952380952380952,
+              "false_alarms": 5,
+              "node_average_precision": 0.1959626858014388,
+              "node_roc_auc": 0.6638831967213115,
+              "process_average_precision": 0.3552334501247545,
+              "process_f1": 0.14814814814814817,
+              "process_precision": 0.2857142857142857,
+              "process_recall": 0.1,
+              "process_roc_auc": 0.7514880952380952,
+              "seconds": 0.0271,
+              "threshold": 0.18181818181818182
+            }
+          },
+          "difficulty": {
+            "benign_unseen_exec_fraction": 0.0,
+            "benign_unseen_token_fraction": 0.23809523809523808,
+            "malicious_unseen_exec_fraction": 0.0,
+            "malicious_unseen_token_fraction": 0.8
+          },
+          "seed": 0
+        },
+        {
+          "detectors": {
+            "naive_bayes_type": {
+              "chain_detection_rate": 0.0,
+              "chains_detected": 0,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 0.0,
+                "phishing_dropper": 0.0,
+                "privesc_tamper": 0.0,
+                "webshell_exfil": 0.0
+              },
+              "detector": "naive_bayes_type",
+              "false_alarm_rate": 0.04411764705882353,
+              "false_alarms": 3,
+              "node_average_precision": 0.15700033320072093,
+              "node_roc_auc": 0.43970588235294117,
+              "process_average_precision": 0.168128505117491,
+              "process_f1": 0.0,
+              "process_precision": 0.0,
+              "process_recall": 0.0,
+              "process_roc_auc": 0.2823529411764706,
+              "seconds": 0.0522,
+              "threshold": 0.9946605801910997
+            },
+            "token_rarity": {
+              "chain_detection_rate": 0.5,
+              "chains_detected": 4,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 1.0,
+                "phishing_dropper": 0.0,
+                "privesc_tamper": 0.0,
+                "webshell_exfil": 1.0
+              },
+              "detector": "token_rarity",
+              "false_alarm_rate": 0.014705882352941176,
+              "false_alarms": 1,
+              "node_average_precision": 0.18095981005273082,
+              "node_roc_auc": 0.5488970588235295,
+              "process_average_precision": 0.6098818158523055,
+              "process_f1": 0.32000000000000006,
+              "process_precision": 0.8,
+              "process_recall": 0.2,
+              "process_roc_auc": 0.7794117647058824,
+              "seconds": 0.0454,
+              "threshold": 2.4557868833574967
+            },
+            "vocabulary": {
+              "chain_detection_rate": 0.375,
+              "chains_detected": 3,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 1.0,
+                "phishing_dropper": 0.5,
+                "privesc_tamper": 0.0,
+                "webshell_exfil": 0.0
+              },
+              "detector": "vocabulary",
+              "false_alarm_rate": 0.029411764705882353,
+              "false_alarms": 2,
+              "node_average_precision": 0.30807390401220325,
+              "node_roc_auc": 0.7425245098039216,
+              "process_average_precision": 0.6028272925331749,
+              "process_f1": 0.24,
+              "process_precision": 0.6,
+              "process_recall": 0.15,
+              "process_roc_auc": 0.856985294117647,
+              "seconds": 0.0291,
+              "threshold": 0.14285714285714285
+            }
+          },
+          "difficulty": {
+            "benign_unseen_exec_fraction": 0.0,
+            "benign_unseen_token_fraction": 0.14705882352941177,
+            "malicious_unseen_exec_fraction": 0.0,
+            "malicious_unseen_token_fraction": 0.85
+          },
+          "seed": 1
+        },
+        {
+          "detectors": {
+            "naive_bayes_type": {
+              "chain_detection_rate": 0.0,
+              "chains_detected": 0,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 0.0,
+                "phishing_dropper": 0.0,
+                "privesc_tamper": 0.0,
+                "webshell_exfil": 0.0
+              },
+              "detector": "naive_bayes_type",
+              "false_alarm_rate": 0.041666666666666664,
+              "false_alarms": 3,
+              "node_average_precision": 0.13452273016565228,
+              "node_roc_auc": 0.40483490566037733,
+              "process_average_precision": 0.15742088916790695,
+              "process_f1": 0.0,
+              "process_precision": 0.0,
+              "process_recall": 0.0,
+              "process_roc_auc": 0.27152777777777776,
+              "seconds": 0.0389,
+              "threshold": 0.9950732506090277
+            },
+            "token_rarity": {
+              "chain_detection_rate": 0.25,
+              "chains_detected": 2,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 0.0,
+                "phishing_dropper": 0.0,
+                "privesc_tamper": 0.0,
+                "webshell_exfil": 1.0
+              },
+              "detector": "token_rarity",
+              "false_alarm_rate": 0.041666666666666664,
+              "false_alarms": 3,
+              "node_average_precision": 0.1598411243037274,
+              "node_roc_auc": 0.5095518867924528,
+              "process_average_precision": 0.42270306866909435,
+              "process_f1": 0.16000000000000003,
+              "process_precision": 0.4,
+              "process_recall": 0.1,
+              "process_roc_auc": 0.7673611111111112,
+              "seconds": 0.0369,
+              "threshold": 2.531863528937224
+            },
+            "vocabulary": {
+              "chain_detection_rate": 0.0,
+              "chains_detected": 0,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 0.0,
+                "phishing_dropper": 0.0,
+                "privesc_tamper": 0.0,
+                "webshell_exfil": 0.0
+              },
+              "detector": "vocabulary",
+              "false_alarm_rate": 0.05555555555555555,
+              "false_alarms": 4,
+              "node_average_precision": 0.22756229687909926,
+              "node_roc_auc": 0.6743514150943396,
+              "process_average_precision": 0.35472416949947483,
+              "process_f1": 0.0,
+              "process_precision": 0.0,
+              "process_recall": 0.0,
+              "process_roc_auc": 0.7239583333333334,
+              "seconds": 0.0298,
+              "threshold": 0.2
+            }
+          },
+          "difficulty": {
+            "benign_unseen_exec_fraction": 0.0,
+            "benign_unseen_token_fraction": 0.25,
+            "malicious_unseen_exec_fraction": 0.0,
+            "malicious_unseen_token_fraction": 0.8
+          },
+          "seed": 2
+        },
+        {
+          "detectors": {
+            "naive_bayes_type": {
+              "chain_detection_rate": 0.0,
+              "chains_detected": 0,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 0.0,
+                "phishing_dropper": 0.0,
+                "privesc_tamper": 0.0,
+                "webshell_exfil": 0.0
+              },
+              "detector": "naive_bayes_type",
+              "false_alarm_rate": 0.02531645569620253,
+              "false_alarms": 2,
+              "node_average_precision": 0.1519801262111298,
+              "node_roc_auc": 0.4597355769230769,
+              "process_average_precision": 0.15485236767023686,
+              "process_f1": 0.0,
+              "process_precision": 0.0,
+              "process_recall": 0.0,
+              "process_roc_auc": 0.31645569620253167,
+              "seconds": 0.0398,
+              "threshold": 0.9972892291068666
+            },
+            "token_rarity": {
+              "chain_detection_rate": 0.25,
+              "chains_detected": 2,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 0.0,
+                "phishing_dropper": 0.0,
+                "privesc_tamper": 0.0,
+                "webshell_exfil": 1.0
+              },
+              "detector": "token_rarity",
+              "false_alarm_rate": 0.0,
+              "false_alarms": 0,
+              "node_average_precision": 0.17405867089847465,
+              "node_roc_auc": 0.5478365384615385,
+              "process_average_precision": 0.6321252609403526,
+              "process_f1": 0.18181818181818182,
+              "process_precision": 1.0,
+              "process_recall": 0.1,
+              "process_roc_auc": 0.830379746835443,
+              "seconds": 0.0241,
+              "threshold": 2.649616508442663
+            },
+            "vocabulary": {
+              "chain_detection_rate": 0.0,
+              "chains_detected": 0,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 0.0,
+                "phishing_dropper": 0.0,
+                "privesc_tamper": 0.0,
+                "webshell_exfil": 0.0
+              },
+              "detector": "vocabulary",
+              "false_alarm_rate": 0.02531645569620253,
+              "false_alarms": 2,
+              "node_average_precision": 0.2727161336344847,
+              "node_roc_auc": 0.7140024038461539,
+              "process_average_precision": 0.4534118994180914,
+              "process_f1": 0.0,
+              "process_precision": 0.0,
+              "process_recall": 0.0,
+              "process_roc_auc": 0.8091772151898734,
+              "seconds": 0.0154,
+              "threshold": 0.18181818181818182
+            }
+          },
+          "difficulty": {
+            "benign_unseen_exec_fraction": 0.0,
+            "benign_unseen_token_fraction": 0.17721518987341772,
+            "malicious_unseen_exec_fraction": 0.0,
+            "malicious_unseen_token_fraction": 0.8
+          },
+          "seed": 3
+        },
+        {
+          "detectors": {
+            "naive_bayes_type": {
+              "chain_detection_rate": 0.0,
+              "chains_detected": 0,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 0.0,
+                "phishing_dropper": 0.0,
+                "privesc_tamper": 0.0,
+                "webshell_exfil": 0.0
+              },
+              "detector": "naive_bayes_type",
+              "false_alarm_rate": 0.03896103896103896,
+              "false_alarms": 3,
+              "node_average_precision": 0.13287000969108576,
+              "node_roc_auc": 0.40725806451612906,
+              "process_average_precision": 0.1467949378341967,
+              "process_f1": 0.0,
+              "process_precision": 0.0,
+              "process_recall": 0.0,
+              "process_roc_auc": 0.261038961038961,
+              "seconds": 0.0295,
+              "threshold": 0.9959075257613785
+            },
+            "token_rarity": {
+              "chain_detection_rate": 0.375,
+              "chains_detected": 3,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 0.5,
+                "phishing_dropper": 0.0,
+                "privesc_tamper": 0.0,
+                "webshell_exfil": 1.0
+              },
+              "detector": "token_rarity",
+              "false_alarm_rate": 0.06493506493506493,
+              "false_alarms": 5,
+              "node_average_precision": 0.15500999778284155,
+              "node_roc_auc": 0.5076036866359447,
+              "process_average_precision": 0.42333850102837445,
+              "process_f1": 0.21428571428571425,
+              "process_precision": 0.375,
+              "process_recall": 0.15,
+              "process_roc_auc": 0.7461038961038962,
+              "seconds": 0.0357,
+              "threshold": 2.4778113581321484
+            },
+            "vocabulary": {
+              "chain_detection_rate": 0.0,
+              "chains_detected": 0,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 0.0,
+                "phishing_dropper": 0.0,
+                "privesc_tamper": 0.0,
+                "webshell_exfil": 0.0
+              },
+              "detector": "vocabulary",
+              "false_alarm_rate": 0.06493506493506493,
+              "false_alarms": 5,
+              "node_average_precision": 0.20813355206459153,
+              "node_roc_auc": 0.6519585253456222,
+              "process_average_precision": 0.37213174660200254,
+              "process_f1": 0.0,
+              "process_precision": 0.0,
+              "process_recall": 0.0,
+              "process_roc_auc": 0.7649350649350649,
+              "seconds": 0.0122,
+              "threshold": 0.2222222222222222
+            }
+          },
+          "difficulty": {
+            "benign_unseen_exec_fraction": 0.0,
+            "benign_unseen_token_fraction": 0.19480519480519481,
+            "malicious_unseen_exec_fraction": 0.0,
+            "malicious_unseen_token_fraction": 0.8
+          },
+          "seed": 4
+        }
+      ],
+      "summary": {
+        "naive_bayes_type": {
+          "chain_detection_rate": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "std": 0.0
+          },
+          "false_alarms": {
+            "max": 3,
+            "mean": 2.8,
+            "min": 2,
+            "n": 5,
+            "std": 0.4472135954999579
+          },
+          "node_average_precision": {
+            "max": 0.15700033320072093,
+            "mean": 0.13906716622044352,
+            "min": 0.1189626318336289,
+            "n": 5,
+            "std": 0.015423942141032205
+          },
+          "node_roc_auc": {
+            "max": 0.4597355769230769,
+            "mean": 0.41952000064460326,
+            "min": 0.3860655737704918,
+            "n": 5,
+            "std": 0.029622492153524728
+          },
+          "process_average_precision": {
+            "max": 0.168128505117491,
+            "mean": 0.1520435502988418,
+            "min": 0.13302105170437753,
+            "n": 5,
+            "std": 0.01308562556239688
+          },
+          "process_f1": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "std": 0.0
+          },
+          "process_precision": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "std": 0.0
+          },
+          "process_recall": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "std": 0.0
+          },
+          "process_roc_auc": {
+            "max": 0.31645569620253167,
+            "mean": 0.273536980001053,
+            "min": 0.2363095238095238,
+            "n": 5,
+            "std": 0.029435770067524087
+          }
+        },
+        "token_rarity": {
+          "chain_detection_rate": {
+            "max": 0.5,
+            "mean": 0.375,
+            "min": 0.25,
+            "n": 5,
+            "std": 0.125
+          },
+          "false_alarms": {
+            "max": 5,
+            "mean": 2.8,
+            "min": 0,
+            "n": 5,
+            "std": 2.280350850198276
+          },
+          "node_average_precision": {
+            "max": 0.18095981005273082,
+            "mean": 0.1657887166945724,
+            "min": 0.15500999778284155,
+            "n": 5,
+            "std": 0.01112650591916416
+          },
+          "node_roc_auc": {
+            "max": 0.5488970588235295,
+            "mean": 0.5317532439787587,
+            "min": 0.5076036866359447,
+            "n": 5,
+            "std": 0.02121861442571198
+          },
+          "process_average_precision": {
+            "max": 0.6321252609403526,
+            "mean": 0.5077642794750409,
+            "min": 0.42270306866909435,
+            "n": 5,
+            "std": 0.10428902258614935
+          },
+          "process_f1": {
+            "max": 0.32000000000000006,
+            "mean": 0.23039319301388267,
+            "min": 0.16000000000000003,
+            "n": 5,
+            "std": 0.06646612435083572
+          },
+          "process_precision": {
+            "max": 1.0,
+            "mean": 0.6038888888888889,
+            "min": 0.375,
+            "n": 5,
+            "std": 0.28051154770358694
+          },
+          "process_recall": {
+            "max": 0.2,
+            "mean": 0.15,
+            "min": 0.1,
+            "n": 5,
+            "std": 0.05
+          },
+          "process_roc_auc": {
+            "max": 0.830379746835443,
+            "mean": 0.7713179704179332,
+            "min": 0.7333333333333333,
+            "n": 5,
+            "std": 0.037576727748382
+          }
+        },
+        "vocabulary": {
+          "chain_detection_rate": {
+            "max": 0.375,
+            "mean": 0.125,
+            "min": 0.0,
+            "n": 5,
+            "std": 0.1767766952966369
+          },
+          "false_alarms": {
+            "max": 5,
+            "mean": 3.6,
+            "min": 2,
+            "n": 5,
+            "std": 1.51657508881031
+          },
+          "node_average_precision": {
+            "max": 0.30807390401220325,
+            "mean": 0.24248971447836348,
+            "min": 0.1959626858014388,
+            "n": 5,
+            "std": 0.04685845820473562
+          },
+          "node_roc_auc": {
+            "max": 0.7425245098039216,
+            "mean": 0.6893440101622698,
+            "min": 0.6519585253456222,
+            "n": 5,
+            "std": 0.03777203768704815
+          },
+          "process_average_precision": {
+            "max": 0.6028272925331749,
+            "mean": 0.4276657116354996,
+            "min": 0.35472416949947483,
+            "n": 5,
+            "std": 0.10606055812246305
+          },
+          "process_f1": {
+            "max": 0.24,
+            "mean": 0.07762962962962963,
+            "min": 0.0,
+            "n": 5,
+            "std": 0.1111486356389028
+          },
+          "process_precision": {
+            "max": 0.6,
+            "mean": 0.17714285714285713,
+            "min": 0.0,
+            "n": 5,
+            "std": 0.26680268639837146
+          },
+          "process_recall": {
+            "max": 0.15,
+            "mean": 0.05,
+            "min": 0.0,
+            "n": 5,
+            "std": 0.07071067811865475
+          },
+          "process_roc_auc": {
+            "max": 0.856985294117647,
+            "mean": 0.7813088005628028,
+            "min": 0.7239583333333334,
+            "n": 5,
+            "std": 0.05232119548159054
+          }
+        }
+      }
+    },
+    "names_camouflaged": {
+      "difficulty": {
+        "benign_unseen_exec_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 5,
+          "std": 0.0
+        },
+        "benign_unseen_token_fraction": {
+          "max": 0.25,
+          "mean": 0.20143488926065248,
+          "min": 0.14705882352941177,
+          "n": 5,
+          "std": 0.04269032199804643
+        },
+        "malicious_unseen_exec_fraction": {
+          "max": 0.1,
+          "mean": 0.1,
+          "min": 0.1,
+          "n": 5,
+          "std": 0.0
+        },
+        "malicious_unseen_token_fraction": {
+          "max": 0.9,
+          "mean": 0.9,
+          "min": 0.9,
+          "n": 5,
+          "std": 0.0
+        }
+      },
+      "overrides": {
+        "camouflage": "names"
+      },
+      "per_seed": [
+        {
+          "detectors": {
+            "naive_bayes_type": {
+              "chain_detection_rate": 0.0,
+              "chains_detected": 0,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 0.0,
+                "phishing_dropper": 0.0,
+                "privesc_tamper": 0.0,
+                "webshell_exfil": 0.0
+              },
+              "detector": "naive_bayes_type",
+              "false_alarm_rate": 0.03571428571428571,
+              "false_alarms": 3,
+              "node_average_precision": 0.14939037931319535,
+              "node_roc_auc": 0.48148148148148145,
+              "process_average_precision": 0.13831612756638764,
+              "process_f1": 0.0,
+              "process_precision": 0.0,
+              "process_recall": 0.0,
+              "process_roc_auc": 0.2767857142857143,
+              "seconds": 0.0359,
+              "threshold": 0.9954129676993173
+            },
+            "token_rarity": {
+              "chain_detection_rate": 1.0,
+              "chains_detected": 8,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 1.0,
+                "phishing_dropper": 1.0,
+                "privesc_tamper": 1.0,
+                "webshell_exfil": 1.0
+              },
+              "detector": "token_rarity",
+              "false_alarm_rate": 0.10714285714285714,
+              "false_alarms": 9,
+              "node_average_precision": 0.534509646705519,
+              "node_roc_auc": 0.812962962962963,
+              "process_average_precision": 0.7464965640921124,
+              "process_f1": 0.5853658536585366,
+              "process_precision": 0.5714285714285714,
+              "process_recall": 0.6,
+              "process_roc_auc": 0.8708333333333333,
+              "seconds": 0.0395,
+              "threshold": 2.3805200241825077
+            },
+            "vocabulary": {
+              "chain_detection_rate": 1.0,
+              "chains_detected": 8,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 1.0,
+                "phishing_dropper": 1.0,
+                "privesc_tamper": 1.0,
+                "webshell_exfil": 1.0
+              },
+              "detector": "vocabulary",
+              "false_alarm_rate": 0.05952380952380952,
+              "false_alarms": 5,
+              "node_average_precision": 0.6455053918820959,
+              "node_roc_auc": 0.8819958847736625,
+              "process_average_precision": 0.7863634232055285,
+              "process_f1": 0.717948717948718,
+              "process_precision": 0.7368421052631579,
+              "process_recall": 0.7,
+              "process_roc_auc": 0.8904761904761904,
+              "seconds": 0.0276,
+              "threshold": 0.18181818181818182
+            }
+          },
+          "difficulty": {
+            "benign_unseen_exec_fraction": 0.0,
+            "benign_unseen_token_fraction": 0.23809523809523808,
+            "malicious_unseen_exec_fraction": 0.1,
+            "malicious_unseen_token_fraction": 0.9
+          },
+          "seed": 0
+        },
+        {
+          "detectors": {
+            "naive_bayes_type": {
+              "chain_detection_rate": 0.0,
+              "chains_detected": 0,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 0.0,
+                "phishing_dropper": 0.0,
+                "privesc_tamper": 0.0,
+                "webshell_exfil": 0.0
+              },
+              "detector": "naive_bayes_type",
+              "false_alarm_rate": 0.04411764705882353,
+              "false_alarms": 3,
+              "node_average_precision": 0.19607503028670104,
+              "node_roc_auc": 0.5357926829268292,
+              "process_average_precision": 0.18834605690442507,
+              "process_f1": 0.0,
+              "process_precision": 0.0,
+              "process_recall": 0.0,
+              "process_roc_auc": 0.3863970588235294,
+              "seconds": 0.0389,
+              "threshold": 0.99026448483216
+            },
+            "token_rarity": {
+              "chain_detection_rate": 1.0,
+              "chains_detected": 8,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 1.0,
+                "phishing_dropper": 1.0,
+                "privesc_tamper": 1.0,
+                "webshell_exfil": 1.0
+              },
+              "detector": "token_rarity",
+              "false_alarm_rate": 0.04411764705882353,
+              "false_alarms": 3,
+              "node_average_precision": 0.4997283063206337,
+              "node_roc_auc": 0.8184146341463414,
+              "process_average_precision": 0.8420232077908186,
+              "process_f1": 0.7567567567567567,
+              "process_precision": 0.8235294117647058,
+              "process_recall": 0.7,
+              "process_roc_auc": 0.8845588235294117,
+              "seconds": 0.0278,
+              "threshold": 2.326803850830452
+            },
+            "vocabulary": {
+              "chain_detection_rate": 1.0,
+              "chains_detected": 8,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 1.0,
+                "phishing_dropper": 1.0,
+                "privesc_tamper": 1.0,
+                "webshell_exfil": 1.0
+              },
+              "detector": "vocabulary",
+              "false_alarm_rate": 0.029411764705882353,
+              "false_alarms": 2,
+              "node_average_precision": 0.7157549701391963,
+              "node_roc_auc": 0.9148170731707317,
+              "process_average_precision": 0.8573552400758283,
+              "process_f1": 0.8421052631578948,
+              "process_precision": 0.8888888888888888,
+              "process_recall": 0.8,
+              "process_roc_auc": 0.9220588235294118,
+              "seconds": 0.023,
+              "threshold": 0.14285714285714285
+            }
+          },
+          "difficulty": {
+            "benign_unseen_exec_fraction": 0.0,
+            "benign_unseen_token_fraction": 0.14705882352941177,
+            "malicious_unseen_exec_fraction": 0.1,
+            "malicious_unseen_token_fraction": 0.9
+          },
+          "seed": 1
+        },
+        {
+          "detectors": {
+            "naive_bayes_type": {
+              "chain_detection_rate": 0.0,
+              "chains_detected": 0,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 0.0,
+                "phishing_dropper": 0.0,
+                "privesc_tamper": 0.0,
+                "webshell_exfil": 0.0
+              },
+              "detector": "naive_bayes_type",
+              "false_alarm_rate": 0.041666666666666664,
+              "false_alarms": 3,
+              "node_average_precision": 0.14622869368173202,
+              "node_roc_auc": 0.4583333333333333,
+              "process_average_precision": 0.15862747859292778,
+              "process_f1": 0.0,
+              "process_precision": 0.0,
+              "process_recall": 0.0,
+              "process_roc_auc": 0.2798611111111111,
+              "seconds": 0.0488,
+              "threshold": 0.9933992066536839
+            },
+            "token_rarity": {
+              "chain_detection_rate": 1.0,
+              "chains_detected": 8,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 1.0,
+                "phishing_dropper": 1.0,
+                "privesc_tamper": 1.0,
+                "webshell_exfil": 1.0
+              },
+              "detector": "token_rarity",
+              "false_alarm_rate": 0.041666666666666664,
+              "false_alarms": 3,
+              "node_average_precision": 0.4261341178038336,
+              "node_roc_auc": 0.8057077625570777,
+              "process_average_precision": 0.7711654160438629,
+              "process_f1": 0.6060606060606061,
+              "process_precision": 0.7692307692307693,
+              "process_recall": 0.5,
+              "process_roc_auc": 0.9138888888888889,
+              "seconds": 0.0353,
+              "threshold": 2.4714512543054945
+            },
+            "vocabulary": {
+              "chain_detection_rate": 1.0,
+              "chains_detected": 8,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 1.0,
+                "phishing_dropper": 1.0,
+                "privesc_tamper": 1.0,
+                "webshell_exfil": 1.0
+              },
+              "detector": "vocabulary",
+              "false_alarm_rate": 0.05555555555555555,
+              "false_alarms": 4,
+              "node_average_precision": 0.655112861970898,
+              "node_roc_auc": 0.8800228310502283,
+              "process_average_precision": 0.7667705369367774,
+              "process_f1": 0.7368421052631577,
+              "process_precision": 0.7777777777777778,
+              "process_recall": 0.7,
+              "process_roc_auc": 0.8791666666666667,
+              "seconds": 0.0267,
+              "threshold": 0.2
+            }
+          },
+          "difficulty": {
+            "benign_unseen_exec_fraction": 0.0,
+            "benign_unseen_token_fraction": 0.25,
+            "malicious_unseen_exec_fraction": 0.1,
+            "malicious_unseen_token_fraction": 0.9
+          },
+          "seed": 2
+        },
+        {
+          "detectors": {
+            "naive_bayes_type": {
+              "chain_detection_rate": 0.0,
+              "chains_detected": 0,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 0.0,
+                "phishing_dropper": 0.0,
+                "privesc_tamper": 0.0,
+                "webshell_exfil": 0.0
+              },
+              "detector": "naive_bayes_type",
+              "false_alarm_rate": 0.0379746835443038,
+              "false_alarms": 3,
+              "node_average_precision": 0.1727309717910207,
+              "node_roc_auc": 0.4788018433179724,
+              "process_average_precision": 0.14571171696378746,
+              "process_f1": 0.0,
+              "process_precision": 0.0,
+              "process_recall": 0.0,
+              "process_roc_auc": 0.27658227848101263,
+              "seconds": 0.0432,
+              "threshold": 0.99534983712803
+            },
+            "token_rarity": {
+              "chain_detection_rate": 1.0,
+              "chains_detected": 8,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 1.0,
+                "phishing_dropper": 1.0,
+                "privesc_tamper": 1.0,
+                "webshell_exfil": 1.0
+              },
+              "detector": "token_rarity",
+              "false_alarm_rate": 0.012658227848101266,
+              "false_alarms": 1,
+              "node_average_precision": 0.49505525341662704,
+              "node_roc_auc": 0.8288018433179724,
+              "process_average_precision": 0.8894085913107652,
+              "process_f1": 0.6451612903225806,
+              "process_precision": 0.9090909090909091,
+              "process_recall": 0.5,
+              "process_roc_auc": 0.9474683544303798,
+              "seconds": 0.0341,
+              "threshold": 2.4819558584734263
+            },
+            "vocabulary": {
+              "chain_detection_rate": 1.0,
+              "chains_detected": 8,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 1.0,
+                "phishing_dropper": 1.0,
+                "privesc_tamper": 1.0,
+                "webshell_exfil": 1.0
+              },
+              "detector": "vocabulary",
+              "false_alarm_rate": 0.02531645569620253,
+              "false_alarms": 2,
+              "node_average_precision": 0.6866302505215921,
+              "node_roc_auc": 0.9034562211981567,
+              "process_average_precision": 0.832457634795468,
+              "process_f1": 0.7777777777777777,
+              "process_precision": 0.875,
+              "process_recall": 0.7,
+              "process_roc_auc": 0.9139240506329114,
+              "seconds": 0.0267,
+              "threshold": 0.18181818181818182
+            }
+          },
+          "difficulty": {
+            "benign_unseen_exec_fraction": 0.0,
+            "benign_unseen_token_fraction": 0.17721518987341772,
+            "malicious_unseen_exec_fraction": 0.1,
+            "malicious_unseen_token_fraction": 0.9
+          },
+          "seed": 3
+        },
+        {
+          "detectors": {
+            "naive_bayes_type": {
+              "chain_detection_rate": 0.0,
+              "chains_detected": 0,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 0.0,
+                "phishing_dropper": 0.0,
+                "privesc_tamper": 0.0,
+                "webshell_exfil": 0.0
+              },
+              "detector": "naive_bayes_type",
+              "false_alarm_rate": 0.012987012987012988,
+              "false_alarms": 1,
+              "node_average_precision": 0.165421891859537,
+              "node_roc_auc": 0.44255555555555554,
+              "process_average_precision": 0.14088552831062717,
+              "process_f1": 0.0,
+              "process_precision": 0.0,
+              "process_recall": 0.0,
+              "process_roc_auc": 0.21948051948051947,
+              "seconds": 0.0465,
+              "threshold": 0.9970566922395903
+            },
+            "token_rarity": {
+              "chain_detection_rate": 1.0,
+              "chains_detected": 8,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 1.0,
+                "phishing_dropper": 1.0,
+                "privesc_tamper": 1.0,
+                "webshell_exfil": 1.0
+              },
+              "detector": "token_rarity",
+              "false_alarm_rate": 0.07792207792207792,
+              "false_alarms": 6,
+              "node_average_precision": 0.4410672518182394,
+              "node_roc_auc": 0.8032222222222222,
+              "process_average_precision": 0.7556413193993189,
+              "process_f1": 0.631578947368421,
+              "process_precision": 0.6666666666666666,
+              "process_recall": 0.6,
+              "process_roc_auc": 0.9019480519480519,
+              "seconds": 0.0399,
+              "threshold": 2.444314469565938
+            },
+            "vocabulary": {
+              "chain_detection_rate": 1.0,
+              "chains_detected": 8,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 1.0,
+                "phishing_dropper": 1.0,
+                "privesc_tamper": 1.0,
+                "webshell_exfil": 1.0
+              },
+              "detector": "vocabulary",
+              "false_alarm_rate": 0.06493506493506493,
+              "false_alarms": 5,
+              "node_average_precision": 0.6265769680620201,
+              "node_roc_auc": 0.8703888888888889,
+              "process_average_precision": 0.7418594881729407,
+              "process_f1": 0.6486486486486486,
+              "process_precision": 0.7058823529411765,
+              "process_recall": 0.6,
+              "process_roc_auc": 0.8938311688311689,
+              "seconds": 0.0279,
+              "threshold": 0.2222222222222222
+            }
+          },
+          "difficulty": {
+            "benign_unseen_exec_fraction": 0.0,
+            "benign_unseen_token_fraction": 0.19480519480519481,
+            "malicious_unseen_exec_fraction": 0.1,
+            "malicious_unseen_token_fraction": 0.9
+          },
+          "seed": 4
+        }
+      ],
+      "summary": {
+        "naive_bayes_type": {
+          "chain_detection_rate": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "std": 0.0
+          },
+          "false_alarms": {
+            "max": 3,
+            "mean": 2.6,
+            "min": 1,
+            "n": 5,
+            "std": 0.8944271909999159
+          },
+          "node_average_precision": {
+            "max": 0.19607503028670104,
+            "mean": 0.16596939338643724,
+            "min": 0.14622869368173202,
+            "n": 5,
+            "std": 0.02010551545028076
+          },
+          "node_roc_auc": {
+            "max": 0.5357926829268292,
+            "mean": 0.4793929793230344,
+            "min": 0.44255555555555554,
+            "n": 5,
+            "std": 0.035306310798052014
+          },
+          "process_average_precision": {
+            "max": 0.18834605690442507,
+            "mean": 0.15437738166763101,
+            "min": 0.13831612756638764,
+            "n": 5,
+            "std": 0.02053668641899324
+          },
+          "process_f1": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "std": 0.0
+          },
+          "process_precision": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "std": 0.0
+          },
+          "process_recall": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "std": 0.0
+          },
+          "process_roc_auc": {
+            "max": 0.3863970588235294,
+            "mean": 0.2878213364363774,
+            "min": 0.21948051948051947,
+            "n": 5,
+            "std": 0.06061993664123258
+          }
+        },
+        "token_rarity": {
+          "chain_detection_rate": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "n": 5,
+            "std": 0.0
+          },
+          "false_alarms": {
+            "max": 9,
+            "mean": 4.4,
+            "min": 1,
+            "n": 5,
+            "std": 3.1304951684997055
+          },
+          "node_average_precision": {
+            "max": 0.534509646705519,
+            "mean": 0.4792989152129706,
+            "min": 0.4261341178038336,
+            "n": 5,
+            "std": 0.04472695735248139
+          },
+          "node_roc_auc": {
+            "max": 0.8288018433179724,
+            "mean": 0.8138218850413154,
+            "min": 0.8032222222222222,
+            "n": 5,
+            "std": 0.010300753334301107
+          },
+          "process_average_precision": {
+            "max": 0.8894085913107652,
+            "mean": 0.8009470197273757,
+            "min": 0.7464965640921124,
+            "n": 5,
+            "std": 0.06208281846028691
+          },
+          "process_f1": {
+            "max": 0.7567567567567567,
+            "mean": 0.6449846908333802,
+            "min": 0.5853658536585366,
+            "n": 5,
+            "std": 0.06659998120774158
+          },
+          "process_precision": {
+            "max": 0.9090909090909091,
+            "mean": 0.7479892656363244,
+            "min": 0.5714285714285714,
+            "n": 5,
+            "std": 0.13219143175535394
+          },
+          "process_recall": {
+            "max": 0.7,
+            "mean": 0.58,
+            "min": 0.5,
+            "n": 5,
+            "std": 0.08366600265340754
+          },
+          "process_roc_auc": {
+            "max": 0.9474683544303798,
+            "mean": 0.9037394904260131,
+            "min": 0.8708333333333333,
+            "n": 5,
+            "std": 0.029449729393058267
+          }
+        },
+        "vocabulary": {
+          "chain_detection_rate": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "n": 5,
+            "std": 0.0
+          },
+          "false_alarms": {
+            "max": 5,
+            "mean": 3.6,
+            "min": 2,
+            "n": 5,
+            "std": 1.51657508881031
+          },
+          "node_average_precision": {
+            "max": 0.7157549701391963,
+            "mean": 0.6659160885151605,
+            "min": 0.6265769680620201,
+            "n": 5,
+            "std": 0.035333635773875896
+          },
+          "node_roc_auc": {
+            "max": 0.9148170731707317,
+            "mean": 0.8901361798163336,
+            "min": 0.8703888888888889,
+            "n": 5,
+            "std": 0.018337596112934295
+          },
+          "process_average_precision": {
+            "max": 0.8573552400758283,
+            "mean": 0.7969612646373087,
+            "min": 0.7418594881729407,
+            "n": 5,
+            "std": 0.04734824340802817
+          },
+          "process_f1": {
+            "max": 0.8421052631578948,
+            "mean": 0.7446645025592393,
+            "min": 0.6486486486486486,
+            "n": 5,
+            "std": 0.07173764365857123
+          },
+          "process_precision": {
+            "max": 0.8888888888888888,
+            "mean": 0.7968782249742002,
+            "min": 0.7058823529411765,
+            "n": 5,
+            "std": 0.08188159971464257
+          },
+          "process_recall": {
+            "max": 0.8,
+            "mean": 0.7,
+            "min": 0.6,
+            "n": 5,
+            "std": 0.07071067811865478
+          },
+          "process_roc_auc": {
+            "max": 0.9220588235294118,
+            "mean": 0.8998913800272698,
+            "min": 0.8791666666666667,
+            "n": 5,
+            "std": 0.017629500089695962
+          }
+        }
+      }
+    },
+    "tagged": {
+      "difficulty": {
+        "benign_unseen_exec_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 5,
+          "std": 0.0
+        },
+        "benign_unseen_token_fraction": {
+          "max": 0.25,
+          "mean": 0.20143488926065248,
+          "min": 0.14705882352941177,
+          "n": 5,
+          "std": 0.04269032199804643
+        },
+        "malicious_unseen_exec_fraction": {
+          "max": 0.4,
+          "mean": 0.4,
+          "min": 0.4,
+          "n": 5,
+          "std": 0.0
+        },
+        "malicious_unseen_token_fraction": {
+          "max": 0.9,
+          "mean": 0.9,
+          "min": 0.9,
+          "n": 5,
+          "std": 0.0
+        }
+      },
+      "overrides": {
+        "camouflage": "none"
+      },
+      "per_seed": [
+        {
+          "detectors": {
+            "naive_bayes_type": {
+              "chain_detection_rate": 0.0,
+              "chains_detected": 0,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 0.0,
+                "phishing_dropper": 0.0,
+                "privesc_tamper": 0.0,
+                "webshell_exfil": 0.0
+              },
+              "detector": "naive_bayes_type",
+              "false_alarm_rate": 0.03571428571428571,
+              "false_alarms": 3,
+              "node_average_precision": 0.14733386994559833,
+              "node_roc_auc": 0.47602880658436214,
+              "process_average_precision": 0.13700750002371753,
+              "process_f1": 0.0,
+              "process_precision": 0.0,
+              "process_recall": 0.0,
+              "process_roc_auc": 0.26726190476190476,
+              "seconds": 0.0505,
+              "threshold": 0.9954129676993173
+            },
+            "token_rarity": {
+              "chain_detection_rate": 1.0,
+              "chains_detected": 8,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 1.0,
+                "phishing_dropper": 1.0,
+                "privesc_tamper": 1.0,
+                "webshell_exfil": 1.0
+              },
+              "detector": "token_rarity",
+              "false_alarm_rate": 0.10714285714285714,
+              "false_alarms": 9,
+              "node_average_precision": 0.5440292427022642,
+              "node_roc_auc": 0.8574074074074074,
+              "process_average_precision": 0.8019526521217297,
+              "process_f1": 0.6511627906976744,
+              "process_precision": 0.6086956521739131,
+              "process_recall": 0.7,
+              "process_roc_auc": 0.8851190476190476,
+              "seconds": 0.0399,
+              "threshold": 2.3805200241825077
+            },
+            "vocabulary": {
+              "chain_detection_rate": 1.0,
+              "chains_detected": 8,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 1.0,
+                "phishing_dropper": 1.0,
+                "privesc_tamper": 1.0,
+                "webshell_exfil": 1.0
+              },
+              "detector": "vocabulary",
+              "false_alarm_rate": 0.05952380952380952,
+              "false_alarms": 5,
+              "node_average_precision": 0.610955665660808,
+              "node_roc_auc": 0.910082304526749,
+              "process_average_precision": 0.8156466399887452,
+              "process_f1": 0.717948717948718,
+              "process_precision": 0.7368421052631579,
+              "process_recall": 0.7,
+              "process_roc_auc": 0.8952380952380953,
+              "seconds": 0.028,
+              "threshold": 0.18181818181818182
+            }
+          },
+          "difficulty": {
+            "benign_unseen_exec_fraction": 0.0,
+            "benign_unseen_token_fraction": 0.23809523809523808,
+            "malicious_unseen_exec_fraction": 0.4,
+            "malicious_unseen_token_fraction": 0.9
+          },
+          "seed": 0
+        },
+        {
+          "detectors": {
+            "naive_bayes_type": {
+              "chain_detection_rate": 0.0,
+              "chains_detected": 0,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 0.0,
+                "phishing_dropper": 0.0,
+                "privesc_tamper": 0.0,
+                "webshell_exfil": 0.0
+              },
+              "detector": "naive_bayes_type",
+              "false_alarm_rate": 0.04411764705882353,
+              "false_alarms": 3,
+              "node_average_precision": 0.19567086351090238,
+              "node_roc_auc": 0.5365243902439024,
+              "process_average_precision": 0.18866047344525672,
+              "process_f1": 0.0,
+              "process_precision": 0.0,
+              "process_recall": 0.0,
+              "process_roc_auc": 0.38786764705882354,
+              "seconds": 0.0316,
+              "threshold": 0.99026448483216
+            },
+            "token_rarity": {
+              "chain_detection_rate": 1.0,
+              "chains_detected": 8,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 1.0,
+                "phishing_dropper": 1.0,
+                "privesc_tamper": 1.0,
+                "webshell_exfil": 1.0
+              },
+              "detector": "token_rarity",
+              "false_alarm_rate": 0.04411764705882353,
+              "false_alarms": 3,
+              "node_average_precision": 0.5392595734705332,
+              "node_roc_auc": 0.8654878048780488,
+              "process_average_precision": 0.8718404592528068,
+              "process_f1": 0.8205128205128205,
+              "process_precision": 0.8421052631578947,
+              "process_recall": 0.8,
+              "process_roc_auc": 0.8919117647058824,
+              "seconds": 0.0338,
+              "threshold": 2.326803850830452
+            },
+            "vocabulary": {
+              "chain_detection_rate": 1.0,
+              "chains_detected": 8,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 1.0,
+                "phishing_dropper": 1.0,
+                "privesc_tamper": 1.0,
+                "webshell_exfil": 1.0
+              },
+              "detector": "vocabulary",
+              "false_alarm_rate": 0.029411764705882353,
+              "false_alarms": 2,
+              "node_average_precision": 0.6569307276873756,
+              "node_roc_auc": 0.9263414634146342,
+              "process_average_precision": 0.860285434881023,
+              "process_f1": 0.8421052631578948,
+              "process_precision": 0.8888888888888888,
+              "process_recall": 0.8,
+              "process_roc_auc": 0.924264705882353,
+              "seconds": 0.0265,
+              "threshold": 0.14285714285714285
+            }
+          },
+          "difficulty": {
+            "benign_unseen_exec_fraction": 0.0,
+            "benign_unseen_token_fraction": 0.14705882352941177,
+            "malicious_unseen_exec_fraction": 0.4,
+            "malicious_unseen_token_fraction": 0.9
+          },
+          "seed": 1
+        },
+        {
+          "detectors": {
+            "naive_bayes_type": {
+              "chain_detection_rate": 0.0,
+              "chains_detected": 0,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 0.0,
+                "phishing_dropper": 0.0,
+                "privesc_tamper": 0.0,
+                "webshell_exfil": 0.0
+              },
+              "detector": "naive_bayes_type",
+              "false_alarm_rate": 0.041666666666666664,
+              "false_alarms": 3,
+              "node_average_precision": 0.14613518301635126,
+              "node_roc_auc": 0.45764840182648403,
+              "process_average_precision": 0.15855982109514605,
+              "process_f1": 0.0,
+              "process_precision": 0.0,
+              "process_recall": 0.0,
+              "process_roc_auc": 0.2798611111111111,
+              "seconds": 0.036,
+              "threshold": 0.9933992066536839
+            },
+            "token_rarity": {
+              "chain_detection_rate": 1.0,
+              "chains_detected": 8,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 1.0,
+                "phishing_dropper": 1.0,
+                "privesc_tamper": 1.0,
+                "webshell_exfil": 1.0
+              },
+              "detector": "token_rarity",
+              "false_alarm_rate": 0.041666666666666664,
+              "false_alarms": 3,
+              "node_average_precision": 0.4551139623691109,
+              "node_roc_auc": 0.8382420091324201,
+              "process_average_precision": 0.833017805140834,
+              "process_f1": 0.7567567567567567,
+              "process_precision": 0.8235294117647058,
+              "process_recall": 0.7,
+              "process_roc_auc": 0.9319444444444445,
+              "seconds": 0.0284,
+              "threshold": 2.4714512543054945
+            },
+            "vocabulary": {
+              "chain_detection_rate": 1.0,
+              "chains_detected": 8,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 1.0,
+                "phishing_dropper": 1.0,
+                "privesc_tamper": 1.0,
+                "webshell_exfil": 1.0
+              },
+              "detector": "vocabulary",
+              "false_alarm_rate": 0.05555555555555555,
+              "false_alarms": 4,
+              "node_average_precision": 0.6190179183673564,
+              "node_roc_auc": 0.9079908675799087,
+              "process_average_precision": 0.8180836682499086,
+              "process_f1": 0.7368421052631577,
+              "process_precision": 0.7777777777777778,
+              "process_recall": 0.7,
+              "process_roc_auc": 0.8881944444444444,
+              "seconds": 0.0193,
+              "threshold": 0.2
+            }
+          },
+          "difficulty": {
+            "benign_unseen_exec_fraction": 0.0,
+            "benign_unseen_token_fraction": 0.25,
+            "malicious_unseen_exec_fraction": 0.4,
+            "malicious_unseen_token_fraction": 0.9
+          },
+          "seed": 2
+        },
+        {
+          "detectors": {
+            "naive_bayes_type": {
+              "chain_detection_rate": 0.0,
+              "chains_detected": 0,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 0.0,
+                "phishing_dropper": 0.0,
+                "privesc_tamper": 0.0,
+                "webshell_exfil": 0.0
+              },
+              "detector": "naive_bayes_type",
+              "false_alarm_rate": 0.0379746835443038,
+              "false_alarms": 3,
+              "node_average_precision": 0.1713183486660526,
+              "node_roc_auc": 0.47580645161290325,
+              "process_average_precision": 0.14547141896665433,
+              "process_f1": 0.0,
+              "process_precision": 0.0,
+              "process_recall": 0.0,
+              "process_roc_auc": 0.2740506329113924,
+              "seconds": 0.0462,
+              "threshold": 0.99534983712803
+            },
+            "token_rarity": {
+              "chain_detection_rate": 1.0,
+              "chains_detected": 8,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 1.0,
+                "phishing_dropper": 1.0,
+                "privesc_tamper": 1.0,
+                "webshell_exfil": 1.0
+              },
+              "detector": "token_rarity",
+              "false_alarm_rate": 0.012658227848101266,
+              "false_alarms": 1,
+              "node_average_precision": 0.5159961530952405,
+              "node_roc_auc": 0.8654377880184332,
+              "process_average_precision": 0.9037973275745015,
+              "process_f1": 0.8,
+              "process_precision": 0.9333333333333333,
+              "process_recall": 0.7,
+              "process_roc_auc": 0.95,
+              "seconds": 0.0385,
+              "threshold": 2.4819558584734263
+            },
+            "vocabulary": {
+              "chain_detection_rate": 1.0,
+              "chains_detected": 8,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 1.0,
+                "phishing_dropper": 1.0,
+                "privesc_tamper": 1.0,
+                "webshell_exfil": 1.0
+              },
+              "detector": "vocabulary",
+              "false_alarm_rate": 0.02531645569620253,
+              "false_alarms": 2,
+              "node_average_precision": 0.6370142897262884,
+              "node_roc_auc": 0.9205069124423964,
+              "process_average_precision": 0.8391243014621346,
+              "process_f1": 0.7777777777777777,
+              "process_precision": 0.875,
+              "process_recall": 0.7,
+              "process_roc_auc": 0.9145569620253164,
+              "seconds": 0.0267,
+              "threshold": 0.18181818181818182
+            }
+          },
+          "difficulty": {
+            "benign_unseen_exec_fraction": 0.0,
+            "benign_unseen_token_fraction": 0.17721518987341772,
+            "malicious_unseen_exec_fraction": 0.4,
+            "malicious_unseen_token_fraction": 0.9
+          },
+          "seed": 3
+        },
+        {
+          "detectors": {
+            "naive_bayes_type": {
+              "chain_detection_rate": 0.0,
+              "chains_detected": 0,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 0.0,
+                "phishing_dropper": 0.0,
+                "privesc_tamper": 0.0,
+                "webshell_exfil": 0.0
+              },
+              "detector": "naive_bayes_type",
+              "false_alarm_rate": 0.012987012987012988,
+              "false_alarms": 1,
+              "node_average_precision": 0.1647616233786619,
+              "node_roc_auc": 0.44077777777777777,
+              "process_average_precision": 0.14079443721601492,
+              "process_f1": 0.0,
+              "process_precision": 0.0,
+              "process_recall": 0.0,
+              "process_roc_auc": 0.21688311688311687,
+              "seconds": 0.0507,
+              "threshold": 0.9970566922395903
+            },
+            "token_rarity": {
+              "chain_detection_rate": 1.0,
+              "chains_detected": 8,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 1.0,
+                "phishing_dropper": 1.0,
+                "privesc_tamper": 1.0,
+                "webshell_exfil": 1.0
+              },
+              "detector": "token_rarity",
+              "false_alarm_rate": 0.07792207792207792,
+              "false_alarms": 6,
+              "node_average_precision": 0.49330666439707027,
+              "node_roc_auc": 0.8538888888888889,
+              "process_average_precision": 0.8276738826393124,
+              "process_f1": 0.761904761904762,
+              "process_precision": 0.7272727272727273,
+              "process_recall": 0.8,
+              "process_roc_auc": 0.9201298701298701,
+              "seconds": 0.0401,
+              "threshold": 2.444314469565938
+            },
+            "vocabulary": {
+              "chain_detection_rate": 1.0,
+              "chains_detected": 8,
+              "chains_total": 8,
+              "detected_by_template": {
+                "credential_harvest": 1.0,
+                "phishing_dropper": 1.0,
+                "privesc_tamper": 1.0,
+                "webshell_exfil": 1.0
+              },
+              "detector": "vocabulary",
+              "false_alarm_rate": 0.06493506493506493,
+              "false_alarms": 5,
+              "node_average_precision": 0.6034129887117268,
+              "node_roc_auc": 0.9046111111111111,
+              "process_average_precision": 0.8060261548396075,
+              "process_f1": 0.717948717948718,
+              "process_precision": 0.7368421052631579,
+              "process_recall": 0.7,
+              "process_roc_auc": 0.9042207792207793,
+              "seconds": 0.0282,
+              "threshold": 0.2222222222222222
+            }
+          },
+          "difficulty": {
+            "benign_unseen_exec_fraction": 0.0,
+            "benign_unseen_token_fraction": 0.19480519480519481,
+            "malicious_unseen_exec_fraction": 0.4,
+            "malicious_unseen_token_fraction": 0.9
+          },
+          "seed": 4
+        }
+      ],
+      "summary": {
+        "naive_bayes_type": {
+          "chain_detection_rate": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "std": 0.0
+          },
+          "false_alarms": {
+            "max": 3,
+            "mean": 2.6,
+            "min": 1,
+            "n": 5,
+            "std": 0.8944271909999159
+          },
+          "node_average_precision": {
+            "max": 0.19567086351090238,
+            "mean": 0.16504397770351328,
+            "min": 0.14613518301635126,
+            "n": 5,
+            "std": 0.020301748831796345
+          },
+          "node_roc_auc": {
+            "max": 0.5365243902439024,
+            "mean": 0.4773571656090859,
+            "min": 0.44077777777777777,
+            "n": 5,
+            "std": 0.03616426657121299
+          },
+          "process_average_precision": {
+            "max": 0.18866047344525672,
+            "mean": 0.1540987301493579,
+            "min": 0.13700750002371753,
+            "n": 5,
+            "std": 0.02096401850782191
+          },
+          "process_f1": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "std": 0.0
+          },
+          "process_precision": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "std": 0.0
+          },
+          "process_recall": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 5,
+            "std": 0.0
+          },
+          "process_roc_auc": {
+            "max": 0.38786764705882354,
+            "mean": 0.28518488254526975,
+            "min": 0.21688311688311687,
+            "n": 5,
+            "std": 0.06261475167747861
+          }
+        },
+        "token_rarity": {
+          "chain_detection_rate": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "n": 5,
+            "std": 0.0
+          },
+          "false_alarms": {
+            "max": 9,
+            "mean": 4.4,
+            "min": 1,
+            "n": 5,
+            "std": 3.1304951684997055
+          },
+          "node_average_precision": {
+            "max": 0.5440292427022642,
+            "mean": 0.5095411192068438,
+            "min": 0.4551139623691109,
+            "n": 5,
+            "std": 0.036538190886278396
+          },
+          "node_roc_auc": {
+            "max": 0.8654878048780488,
+            "mean": 0.8560927796650397,
+            "min": 0.8382420091324201,
+            "n": 5,
+            "std": 0.011189627665169607
+          },
+          "process_average_precision": {
+            "max": 0.9037973275745015,
+            "mean": 0.8476564253458369,
+            "min": 0.8019526521217297,
+            "n": 5,
+            "std": 0.04012198431192978
+          },
+          "process_f1": {
+            "max": 0.8205128205128205,
+            "mean": 0.7580674259744027,
+            "min": 0.6511627906976744,
+            "n": 5,
+            "std": 0.06538886011386359
+          },
+          "process_precision": {
+            "max": 0.9333333333333333,
+            "mean": 0.7869872775405149,
+            "min": 0.6086956521739131,
+            "n": 5,
+            "std": 0.12363678573531425
+          },
+          "process_recall": {
+            "max": 0.8,
+            "mean": 0.74,
+            "min": 0.7,
+            "n": 5,
+            "std": 0.05477225575051666
+          },
+          "process_roc_auc": {
+            "max": 0.95,
+            "mean": 0.9158210253798489,
+            "min": 0.8851190476190476,
+            "n": 5,
+            "std": 0.027207523205437584
+          }
+        },
+        "vocabulary": {
+          "chain_detection_rate": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "n": 5,
+            "std": 0.0
+          },
+          "false_alarms": {
+            "max": 5,
+            "mean": 3.6,
+            "min": 2,
+            "n": 5,
+            "std": 1.51657508881031
+          },
+          "node_average_precision": {
+            "max": 0.6569307276873756,
+            "mean": 0.6254663180307111,
+            "min": 0.6034129887117268,
+            "n": 5,
+            "std": 0.021574608627935515
+          },
+          "node_roc_auc": {
+            "max": 0.9263414634146342,
+            "mean": 0.9139065318149597,
+            "min": 0.9046111111111111,
+            "n": 5,
+            "std": 0.009140804013746796
+          },
+          "process_average_precision": {
+            "max": 0.860285434881023,
+            "mean": 0.8278332398842838,
+            "min": 0.8060261548396075,
+            "n": 5,
+            "std": 0.02179305711617065
+          },
+          "process_f1": {
+            "max": 0.8421052631578948,
+            "mean": 0.7585245164192532,
+            "min": 0.717948717948718,
+            "n": 5,
+            "std": 0.05272415740178679
+          },
+          "process_precision": {
+            "max": 0.8888888888888888,
+            "mean": 0.8030701754385964,
+            "min": 0.7368421052631579,
+            "n": 5,
+            "std": 0.0740789632376431
+          },
+          "process_recall": {
+            "max": 0.8,
+            "mean": 0.72,
+            "min": 0.7,
+            "n": 5,
+            "std": 0.044721359549995836
+          },
+          "process_roc_auc": {
+            "max": 0.924264705882353,
+            "mean": 0.9052949973621978,
+            "min": 0.8881944444444444,
+            "n": 5,
+            "std": 0.014494464165695482
+          }
+        }
+      }
+    }
+  }
+}
