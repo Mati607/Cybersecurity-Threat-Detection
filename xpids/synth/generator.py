@@ -12,6 +12,10 @@ corruption can be planted with controllable rates, each recorded exactly in
   attack template's malicious process, so that a detector learns it as normal;
 * label noise: training nodes whose node-type class label is flipped.
 
+:class:`~xpids.synth.catalog.Camouflage` controls whether planted attacks
+(test chains, contamination and poison alike) keep their tagged, attack-only
+names and addresses or wear their templates' benign-looking disguises.
+
 Everything is driven by one :class:`random.Random` seeded from the config, so
 the same config always yields the same benchmark (see
 :meth:`Benchmark.fingerprint`).
@@ -40,6 +44,7 @@ from xpids.synth.catalog import (
     TEMPLATES_BY_NAME,
     Activity,
     AttackTemplate,
+    Camouflage,
     Peer,
     ProgramProfile,
     TargetKind,
@@ -68,7 +73,9 @@ class BenchmarkConfig:
     ``contamination_rate`` and ``poison_rate`` are target fractions of the
     training window's processes; ``label_noise_rate`` is the fraction of
     training nodes whose class label is flipped; ``benign_noise_rate`` is the
-    per-process probability of one rare benign event.
+    per-process probability of one rare benign event. ``camouflage`` sets how
+    far planted attacks disguise their names and addresses (a
+    :class:`Camouflage` or its string value, as read from a TOML config).
     """
 
     seed: int = 0
@@ -82,8 +89,10 @@ class BenchmarkConfig:
     label_noise_rate: float = 0.0
     max_fork_depth: int = 2
     window_seconds: int = 3600
+    camouflage: Camouflage = Camouflage.NONE
 
     def __post_init__(self) -> None:
+        object.__setattr__(self, "camouflage", Camouflage(self.camouflage))
         for name in ("benign_noise_rate", "contamination_rate", "poison_rate", "label_noise_rate"):
             value = getattr(self, name)
             if not 0.0 <= value < 0.5:
@@ -93,6 +102,9 @@ class BenchmarkConfig:
         unknown = [name for name in self.templates if name not in TEMPLATES_BY_NAME]
         if unknown or not self.templates:
             raise ValueError(f"unknown or empty attack templates: {unknown}")
+        plain = [name for name in self.templates if not TEMPLATES_BY_NAME[name].has_disguise()]
+        if self.camouflage is not Camouflage.NONE and plain:
+            raise ValueError(f"templates without a disguise cannot be camouflaged: {plain}")
 
     def with_overrides(self, **changes) -> "BenchmarkConfig":
         """Copy with the given fields replaced."""
@@ -179,6 +191,7 @@ class _ChainState:
     role_exec: Dict[str, str] = field(default_factory=dict)
     flow_nodes: Dict[str, str] = field(default_factory=dict)
     malicious: Set[str] = field(default_factory=set)
+    names: Dict[str, str] = field(default_factory=dict)
 
 
 class BenchmarkGenerator:
@@ -248,6 +261,25 @@ class BenchmarkGenerator:
         node = ProvenanceNode(self._uuid(), NodeType.NETFLOW, f"{peer.address}:{peer.port}")
         builder.nodes[node.uuid] = node
         return node.uuid
+
+    def _name(self, template: AttackTemplate, state: _ChainState, raw: str) -> str:
+        """Concrete name of an attack path or executable template within one chain.
+
+        Without camouflage the per-chain tag is substituted. Under camouflage a
+        disguised name is resolved once per chain (a fresh ``{n}``), so every
+        step of the chain that refers to the same artefact sees the same name.
+        """
+        if not self.config.camouflage.disguises_names() or raw not in template.disguises:
+            return raw.replace("{tag}", state.tag)
+        if raw not in state.names:
+            state.names[raw] = self._fresh(template.disguises[raw])
+        return state.names[raw]
+
+    def _peer(self, template: AttackTemplate, flow: str) -> Peer:
+        """Peer of ``flow``, swapped for its benign disguise under full camouflage."""
+        if self.config.camouflage.disguises_flows():
+            return template.disguised_flows[flow]
+        return template.flows[flow]
 
     def _gap(self) -> int:
         return self.rng.randint(1, 500) * 1_000_000
@@ -367,8 +399,8 @@ class BenchmarkGenerator:
 
     def _spawn_role(self, builder: _WindowBuilder, template: AttackTemplate, state: _ChainState,
                     role: str, clock: int, parent_role: Optional[str]) -> int:
-        exec_name = template.roles[role].replace("{tag}", state.tag)
-        binary = self._role_binary(template, role, exec_name).replace("{tag}", state.tag)
+        exec_name = self._name(template, state, template.roles[role])
+        binary = self._name(template, state, self._role_binary(template, role, exec_name))
         parent = None
         if parent_role is not None:
             parent = (state.role_nodes[parent_role], state.role_exec[parent_role])
@@ -394,12 +426,12 @@ class BenchmarkGenerator:
             return self._spawn_role(builder, template, state, target, clock, actor)
         actor_uuid, exec_name = state.role_nodes[actor], state.role_exec[actor]
         if kind is TargetKind.FILE:
-            path = target.replace("{tag}", state.tag)
+            path = self._name(template, state, target)
             self._file_event(builder, exec_name, actor_uuid, action, path, clock, state.chain_id)
             if "{tag}" in target:
                 state.malicious.add(builder.files_by_path[path])
             return clock
-        peer = template.flows[target]
+        peer = self._peer(template, target)
         if target not in state.flow_nodes:
             state.flow_nodes[target] = self._flow(builder, peer)
             state.malicious.add(state.flow_nodes[target])

@@ -10,6 +10,15 @@ host.
 Path templates may contain ``{n}`` (replaced by a fresh number for every use,
 giving per-instance temporary files) and, in attack steps, ``{tag}`` (replaced
 by a per-chain random tag, marking files the attack creates).
+
+Every attack template also carries a *disguise*: benign-looking replacements
+for its tagged paths and its non-benign executable names, and benign peers
+for its network flows. The generator applies them according to
+:class:`Camouflage`, which removes the vocabulary shortcut that random tags
+and attack-only addresses give a detector (see the 2026-12-07 entry of
+``research/LAB_NOTEBOOK.md``). Disguised paths use ``{n}`` templates that
+benign programs also write, so a disguised artefact is as new to a
+training-vocabulary lookup as a benign program's fresh output file.
 """
 
 from __future__ import annotations
@@ -159,6 +168,31 @@ BENIGN_PROGRAMS: Tuple[ProgramProfile, ...] = (
 PROGRAMS_BY_EXEC: Dict[str, ProgramProfile] = {p.exec_name: p for p in BENIGN_PROGRAMS}
 
 
+class Camouflage(Enum):
+    """How far planted attacks disguise their names and addresses.
+
+    ``NONE`` keeps the tagged paths, attack-only executable names and
+    attack-only addresses. ``NAMES`` replaces tagged paths and non-benign
+    executable names with benign-looking ones. ``FULL`` additionally routes
+    every flow to an address and port that some benign program uses.
+    """
+
+    NONE = "none"
+    NAMES = "names"
+    FULL = "full"
+
+    def disguises_names(self) -> bool:
+        """Whether tagged paths and attack executable names are disguised."""
+        return self is not Camouflage.NONE
+
+    def disguises_flows(self) -> bool:
+        """Whether flows are routed to benign peers."""
+        return self is Camouflage.FULL
+
+
+BENIGN_PEERS: Tuple[Peer, ...] = tuple(dict.fromkeys(peer for p in BENIGN_PROGRAMS for peer in p.peers))
+
+
 class TargetKind(Enum):
     """What an attack step acts on."""
 
@@ -190,6 +224,10 @@ class AttackTemplate:
     of the hijacked process, which runs a benign program and performs some of
     that program's normal activity before the attack steps. ``poison_role``
     is the role whose behaviour poisoned training samples imitate.
+    ``disguises`` maps every tagged path and every attack-only executable name
+    (see :meth:`disguisable_names`) to a benign-looking replacement (a benign program name,
+    or a path template that may use ``{n}``); ``disguised_flows`` maps every
+    flow to a benign peer. See :class:`Camouflage`.
     """
 
     name: str
@@ -199,6 +237,8 @@ class AttackTemplate:
     steps: Tuple[AttackStep, ...]
     poison_role: str
     binaries: Dict[str, str] = field(default_factory=dict)
+    disguises: Dict[str, str] = field(default_factory=dict)
+    disguised_flows: Dict[str, Peer] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
         if self.entry not in self.roles or self.poison_role not in self.roles:
@@ -212,6 +252,38 @@ class AttackTemplate:
                 raise ValueError(f"{self.name}: unknown target role {step.target}")
             if step.kind is TargetKind.FLOW and step.target not in self.flows:
                 raise ValueError(f"{self.name}: unknown flow {step.target}")
+        self._check_disguises()
+
+    def _check_disguises(self) -> None:
+        """Every disguise must be complete when any is given, and look benign."""
+        if not self.disguises and not self.disguised_flows:
+            return
+        missing = sorted(name for name in self.disguisable_names() if name not in self.disguises)
+        if missing or set(self.disguised_flows) != set(self.flows):
+            raise ValueError(f"{self.name}: incomplete disguise, missing {missing or 'flows'}")
+        for name, cover in self.disguises.items():
+            if "{tag}" in cover:
+                raise ValueError(f"{self.name}: disguise for {name} still contains a tag")
+            if name in self.roles.values() and cover not in PROGRAMS_BY_EXEC:
+                raise ValueError(f"{self.name}: executable {name} must be disguised as a benign program")
+        if any(peer not in BENIGN_PEERS for peer in self.disguised_flows.values()):
+            raise ValueError(f"{self.name}: disguised flows must use benign peers")
+
+    def disguisable_names(self) -> Tuple[str, ...]:
+        """Tagged paths and attack-only executable names, in first-use order.
+
+        An executable name is attack-only when the name or the binary its role
+        executes carries a tag; standard tools such as ``sh`` are not.
+        """
+        names = [exec_name for role, exec_name in self.roles.items()
+                 if "{tag}" in exec_name or "{tag}" in self.binaries.get(role, "")]
+        names += [path for path in self.binaries.values() if "{tag}" in path]
+        names += [s.target for s in self.steps if s.kind is TargetKind.FILE and "{tag}" in s.target]
+        return tuple(dict.fromkeys(names))
+
+    def has_disguise(self) -> bool:
+        """Whether this template can be planted under camouflage."""
+        return bool(self.disguises or self.disguised_flows)
 
     def steps_of(self, role: str) -> Tuple[AttackStep, ...]:
         """Steps performed by ``role``, in order."""
@@ -232,6 +304,8 @@ ATTACK_TEMPLATES: Tuple[AttackTemplate, ...] = (
         flows={"c2": Peer("203.0.113.66", "4444")},
         binaries={"shell": "/bin/sh", "implant": "/tmp/.cache-{tag}/kworkerd"},
         poison_role="implant",
+        disguises={"kworkerd": "curl", "/tmp/.cache-{tag}/kworkerd": "/tmp/download-{n}"},
+        disguised_flows={"c2": Peer("198.51.100.10", "443")},
         steps=(
             _step("entry", E.FORK, P, "shell"),
             _step("shell", E.WRITE, F, "/tmp/.cache-{tag}/kworkerd"),
@@ -250,6 +324,12 @@ ATTACK_TEMPLATES: Tuple[AttackTemplate, ...] = (
         flows={"stage": Peer("198.51.100.77", "8080"), "c2": Peer("203.0.113.9", "443")},
         binaries={"loader": "/usr/bin/python3", "beacon": "/home/user/.local/bin/updater-{tag}"},
         poison_role="beacon",
+        disguises={
+            "updater": "curl",
+            "/home/user/.local/bin/updater-{tag}": "/tmp/download-{n}",
+            "/home/user/Downloads/invoice-{tag}.py": "/home/user/Downloads/report-{n}.pdf",
+        },
+        disguised_flows={"stage": Peer("10.0.0.40", "8000"), "c2": Peer("198.51.100.10", "443")},
         steps=(
             _step("entry", E.WRITE, F, "/home/user/Downloads/invoice-{tag}.py"),
             _step("entry", E.FORK, P, "loader"),
@@ -270,6 +350,8 @@ ATTACK_TEMPLATES: Tuple[AttackTemplate, ...] = (
         flows={"fetch": Peer("198.51.100.23", "80")},
         binaries={"shell": "/bin/bash", "exploit": "/tmp/.x-{tag}/pwnkit-{tag}"},
         poison_role="exploit",
+        disguises={"pwnkit-{tag}": "tar", "/tmp/.x-{tag}/pwnkit-{tag}": "/tmp/download-{n}"},
+        disguised_flows={"fetch": Peer("198.51.100.10", "443")},
         steps=(
             _step("entry", E.FORK, P, "shell"),
             _step("shell", E.CONNECT, N, "fetch"),
@@ -287,6 +369,8 @@ ATTACK_TEMPLATES: Tuple[AttackTemplate, ...] = (
         roles={"entry": "python3"},
         flows={"drop": Peer("203.0.113.40", "21")},
         poison_role="entry",
+        disguises={"/tmp/.{tag}.tgz": "/var/backups/project-{n}.tgz"},
+        disguised_flows={"drop": Peer("10.0.0.40", "8000")},
         steps=(
             _step("entry", E.READ, F, "/home/user/.ssh/id_rsa"),
             _step("entry", E.READ, F, "/home/user/.aws/credentials"),
