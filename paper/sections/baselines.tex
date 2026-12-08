@@ -1,0 +1,29 @@
+\section{Token Baselines and Evaluation Protocol}
+\label{sec:baselines}
+
+\paragraph{Detectors.} Three baselines score each node from its tokens alone. The \emph{vocabulary} baseline scores the fraction of a node's distinct tokens that never occur in the training window. The \emph{token-rarity} baseline scores the mean surprisal of a node's distinct tokens among training nodes of the same type, with add-one smoothing. The \emph{type-rule} baseline applies the decision rule of FLASH~\cite{rehman2024flash}, which reports a node when a node-type classifier disagrees with its true type, with a multinomial naive Bayes classifier over token counts in place of embeddings and a graph neural network; its score is one minus the posterior probability of the true type.
+
+\paragraph{Protocol.} Detectors are fitted on the training window with its observed labels. The decision threshold is set from the training window alone: training processes are split into five folds, each fold is scored by a detector fitted without that fold's events, and the threshold is the upper 0.95 quantile of these out-of-fold scores. We report process-level ROC AUC and average precision, which do not depend on the threshold, and precision, recall and F1 at the threshold; an attack chain counts as detected when any of its processes is flagged.
+
+\paragraph{Results.} Table~\ref{tab:baselines} reports five seeds per setting, each with eight attack chains and twenty malicious processes among 88 to 104 test processes. On the tagged benchmark both token baselines rank malicious processes well (ROC AUC about 0.91) and flag at least one process of every chain. Name camouflage removes most unseen executables but leaves ranking quality almost unchanged, because attack processes still touch sensitive files, rare actions and attack addresses that no benign training process touches. Full camouflage lowers vocabulary recall from 0.72 to 0.42. Adding 5\% contamination and 5\% poisoning to the training window puts the attack tokens into the training vocabulary and lowers vocabulary recall to 0.05 and chain detection to 0.13. The type rule ranks malicious processes below benign ones in every setting: because every event adds the same tokens to both of its endpoints, token counts carry little information about node type, and attack processes, which perform many events, are classified as processes with high confidence. This is a result about the rule without positional encoding and graph context, not about FLASH.
+
+\begin{table}[t]
+\centering
+\caption{Token baselines on the synthetic benchmark, process level, mean $\pm$ sample standard deviation over five seeds (\texttt{research/results/2026-12-08-baseline-detectors}). Recall and chain detection use the training-calibrated threshold. The type rule flagged no malicious process in any setting.}
+\label{tab:baselines}
+\begin{tabular}{llrrrr}
+\toprule
+Setting & Detector & ROC AUC & AP & Recall & Chains \\
+\midrule
+Tagged & Vocabulary & $0.905 \pm 0.014$ & $0.827 \pm 0.021$ & $0.720 \pm 0.044$ & $1.000 \pm 0.000$ \\
+ & Token rarity & $0.915 \pm 0.027$ & $0.847 \pm 0.040$ & $0.740 \pm 0.054$ & $1.000 \pm 0.000$ \\
+ & Type rule & $0.285 \pm 0.062$ & $0.154 \pm 0.021$ & $0.000 \pm 0.000$ & $0.000 \pm 0.000$ \\
+Names & Vocabulary & $0.899 \pm 0.017$ & $0.797 \pm 0.047$ & $0.700 \pm 0.070$ & $1.000 \pm 0.000$ \\
+ & Token rarity & $0.903 \pm 0.029$ & $0.800 \pm 0.062$ & $0.580 \pm 0.083$ & $1.000 \pm 0.000$ \\
+Full & Vocabulary & $0.866 \pm 0.028$ & $0.693 \pm 0.058$ & $0.420 \pm 0.044$ & $0.800 \pm 0.111$ \\
+ & Token rarity & $0.862 \pm 0.034$ & $0.714 \pm 0.062$ & $0.460 \pm 0.054$ & $0.900 \pm 0.136$ \\
+Full, corrupted & Vocabulary & $0.781 \pm 0.052$ & $0.427 \pm 0.106$ & $0.050 \pm 0.070$ & $0.125 \pm 0.176$ \\
+ & Token rarity & $0.771 \pm 0.037$ & $0.507 \pm 0.104$ & $0.150 \pm 0.050$ & $0.375 \pm 0.125$ \\
+\bottomrule
+\end{tabular}
+\end{table}

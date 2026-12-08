@@ -9,7 +9,7 @@ Status values: todo, in progress, done (with the pull request that finished the 
 | Milestone | Status |
 |---|---|
 | M1 Foundation | in progress |
-| M2 Detector | todo |
+| M2 Detector | in progress |
 | M3 Attribution methods | todo |
 | M4 Attribution evaluation | todo |
 | M5 Post-hoc explanations | todo |
@@ -24,12 +24,18 @@ Status values: todo, in progress, done (with the pull request that finished the 
 - [x] DARPA TC CDM JSON loader (CDM 18 and 20) ported from the notebooks' parser, tested on hand-made schema fixtures, with a writer so the synthetic benchmark runs through the same loader.
 - [x] Result recording (`config.toml`, `metrics.json`, `env.json`) and a benchmark characterisation experiment.
 - [x] `research/DATA.md`.
-- [ ] Harder benchmark variant: today's characterisation shows that 80–90% of malicious test processes carry a token never seen in training, against 15–25% of benign ones, mostly because attack-created paths contain per-chain random tags. Add a setting in which attack artefacts reuse benign-looking names, so a vocabulary lookup no longer separates most attacks.
+- [x] Harder benchmark variants (2026-12-08): `Camouflage` levels `names` (benign-looking paths and executable names) and `full` (also benign network peers). Measured effect: the unseen-executable fraction of malicious test processes falls from 0.40 to 0.10, and vocabulary-baseline recall from 0.72 to 0.42 under `full`, but ROC AUC stays 0.87 because attack processes still touch sensitive files and rare actions that benign training processes never touch (see the lab notebook).
+- [ ] Sensitive-file variant: benign programs occasionally read or write the same sensitive files and perform the same rare actions as attacks, so that token identity alone no longer separates attacks and a detector needs program and order context.
 - [ ] Larger-scale preset (a few thousand nodes) for attribution-cost experiments.
 
-## M2 Detector — todo
+## M2 Detector — in progress
 
-FLASH-style reimplementation following the notebooks (Word2Vec token embeddings with sinusoidal positional encoding, averaged per node, fed to a two-layer GraphSAGE node-type classifier; a node is anomalous when its predicted type disagrees with its true type), deterministic and trainable in about a minute on CPU on the default benchmark; at least one simpler baseline (for example a token-frequency or vocabulary-lookup detector); an evaluation harness with node-level precision, recall and F1, per-attack detection and false alarms.
+- [x] Detector interface (`xpids/detectors/`) and three token baselines: vocabulary lookup, per-type token rarity, and FLASH's type-disagreement rule with a naive Bayes classifier (2026-12-08).
+- [x] Evaluation harness (`xpids/evaluation.py`): node- and process-level ROC AUC and average precision, process precision, recall, F1 and false alarms at a threshold calibrated on out-of-fold training scores only, per-chain and per-template detection (2026-12-08).
+- [x] Baseline experiment on tagged, camouflaged and corrupted benchmarks, 5 seeds (`research/results/2026-12-08-baseline-detectors/`).
+- [ ] FLASH-style graph detector, evaluated with the same harness and settings.
+
+Scope: FLASH-style reimplementation following the notebooks (Word2Vec token embeddings with sinusoidal positional encoding, averaged per node, fed to a two-layer GraphSAGE node-type classifier; a node is anomalous when its predicted type disagrees with its true type), deterministic and trainable in about a minute on CPU on the default benchmark; at least one simpler baseline (for example a token-frequency or vocabulary-lookup detector); an evaluation harness with node-level precision, recall and F1, per-attack detection and false alarms.
 
 ## M3 Attribution methods — todo
 
