@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import Dict, List, Sequence
+from typing import Dict, List, Optional, Sequence
 
 from xpids.graph import ProvenanceGraph
 
@@ -29,6 +29,14 @@ class NodeDetector(ABC):
     @abstractmethod
     def score(self, graph: ProvenanceGraph) -> List[float]:
         """Anomaly score per node of ``graph``, aligned with its node order."""
+
+    def rule_flags(self, graph: ProvenanceGraph) -> Optional[List[bool]]:
+        """Threshold-free decisions per node, for detectors that define one; ``None`` otherwise.
+
+        Type-classifier detectors return FLASH's rule (predicted type differs
+        from the true type), aligned with ``graph``'s node order.
+        """
+        return None
 
     def score_by_node(self, graph: ProvenanceGraph) -> Dict[str, float]:
         """:meth:`score` keyed by node UUID."""

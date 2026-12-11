@@ -85,3 +85,64 @@ Difficulty statistics of the same benchmarks: the fraction of malicious test pro
 - The calibration and the experiment are cheap: each detector takes under 0.05 s per benchmark including 5 out-of-fold fits.
 
 **Next step.** Start the FLASH-style graph detector (Word2Vec token embeddings with positional encoding and a small GraphSAGE type classifier, CPU only) and evaluate it with the same harness and settings, so it is compared against today's baselines on identical benchmarks. Before that, or alongside it, consider the sensitive-file variant described above.
+
+## 2026-12-11 — FLASH-style graph detector
+
+**Question.** Does a reimplementation of FLASH's detector (learned token embeddings, positional encoding and a GraphSAGE node-type classifier with the type-disagreement rule) separate planted attacks better than the token baselines of 2026-12-08, and does it hold up when the training window is contaminated and poisoned? This is the detector that the attribution methods of M3 will explain.
+
+**Built.**
+- `xpids/embeddings.py`: skip-gram Word2Vec with negative sampling in numpy (30 dimensions, window 5, as in the notebooks' `Word2Vec` cell), mini-batch updates, deterministic per seed; the notebooks' sinusoidal `PositionalEncoder` and `infer` (unknown tokens dropped before positions are assigned, mean of encoded vectors). `xpids/numeric.py` holds a fast scatter-add.
+- `xpids/sage.py`: the notebooks' `GCN` module (two `SAGEConv` layers with mean aggregation and `normalize=True`, 32 hidden units, ReLU, dropout 0.5, softmax output, cross-entropy applied to the softmax output as in the notebook, full-batch Adam with learning rate 0.01 and weight decay 5e-4 for 100 epochs) with hand-derived gradients. `loss_and_gradients` accepts a node subset, which TracIn and influence functions will need. Tests check the gradients against central finite differences for both loss variants and both edge directions.
+- `xpids/detectors/flash.py`: `FlashDetector` scores `1 - P(true type)` and exposes the notebooks' rule (`flag = pred != y`) as `rule_flags`; the naive Bayes type detector now exposes the same rule. Edges follow the event direction by default; `symmetric = true` adds reverse edges as an ablation.
+- `experiments/flash_detector.py`, `configs/flash_detector.toml`: the 2026-12-08 settings, seeds and calibration, with the FLASH-style detector, its symmetric ablation and the three baselines, plus the rule's recall, false-alarm rate, chain detection and benign type accuracy.
+
+**Commands.**
+```
+light python -m pytest -o addopts= -q tests/xpids
+/usr/bin/time -l light python -m experiments.flash_detector --config configs/flash_detector.toml
+```
+Load average before the run was 1.46 and free memory 80%, so the experiment ran. Wall time 287 s, peak resident memory 99.2 MB ([env.json](results/2026-12-11-flash-detector/env.json), [time_l.txt](results/2026-12-11-flash-detector/time_l.txt)). One FLASH-style evaluation (five out-of-fold fits for calibration plus the final fit) takes 6.2–8.1 s per benchmark.
+
+**Results** ([metrics.json](results/2026-12-11-flash-detector/metrics.json), [summary.csv](results/2026-12-11-flash-detector/summary.csv)). Synthetic benchmark, 5 seeds, mean ± sample standard deviation, process level; precision, recall and chains at the training-calibrated threshold.
+
+| Setting | Detector | ROC AUC | AP | Precision | Recall | Chains |
+|---|---|---|---|---|---|---|
+| tagged | flash | 0.720 ± 0.045 | 0.656 ± 0.046 | 0.856 ± 0.187 | 0.490 ± 0.074 | 0.725 ± 0.056 |
+| tagged | flash_symmetric | 0.593 ± 0.077 | 0.288 ± 0.033 | 0.248 ± 0.058 | 0.300 ± 0.166 | 0.550 ± 0.227 |
+| tagged | vocabulary | 0.905 ± 0.014 | 0.828 ± 0.022 | 0.803 ± 0.074 | 0.720 ± 0.045 | 1.000 ± 0.000 |
+| tagged | token_rarity | 0.916 ± 0.027 | 0.848 ± 0.040 | 0.787 ± 0.124 | 0.740 ± 0.055 | 1.000 ± 0.000 |
+| full | flash | 0.687 ± 0.038 | 0.597 ± 0.050 | 0.838 ± 0.207 | 0.420 ± 0.045 | 0.550 ± 0.112 |
+| full | flash_symmetric | 0.527 ± 0.085 | 0.244 ± 0.078 | 0.158 ± 0.099 | 0.200 ± 0.150 | 0.350 ± 0.205 |
+| full | vocabulary | 0.867 ± 0.029 | 0.693 ± 0.058 | 0.706 ± 0.104 | 0.420 ± 0.045 | 0.800 ± 0.112 |
+| full | token_rarity | 0.862 ± 0.035 | 0.715 ± 0.063 | 0.707 ± 0.139 | 0.460 ± 0.055 | 0.900 ± 0.137 |
+| full + 5% contamination + 5% poison | flash | 0.698 ± 0.047 | 0.543 ± 0.095 | 0.871 ± 0.138 | 0.210 ± 0.102 | 0.400 ± 0.137 |
+| full + 5% contamination + 5% poison | flash_symmetric | 0.434 ± 0.082 | 0.214 ± 0.024 | 0.085 ± 0.062 | 0.070 ± 0.045 | 0.175 ± 0.112 |
+| full + 5% contamination + 5% poison | vocabulary | 0.781 ± 0.052 | 0.428 ± 0.106 | 0.177 ± 0.267 | 0.050 ± 0.071 | 0.125 ± 0.177 |
+| full + 5% contamination + 5% poison | token_rarity | 0.771 ± 0.038 | 0.508 ± 0.104 | 0.604 ± 0.281 | 0.150 ± 0.050 | 0.375 ± 0.125 |
+
+Name camouflage rows (flash ROC AUC 0.695 ± 0.053, recall 0.400 ± 0.079) are in `summary.csv` and the paper draft. Threshold-free type-disagreement rule, same runs:
+
+| Setting | Classifier | Malicious processes flagged | Benign processes flagged | Chains | Benign node type accuracy |
+|---|---|---|---|---|---|
+| tagged | flash | 0.420 ± 0.084 | 0.005 ± 0.011 | 0.600 ± 0.137 | 0.972 ± 0.014 |
+| tagged | naive_bayes_type | 0.040 ± 0.022 | 0.425 ± 0.064 | 0.100 ± 0.056 | 0.741 ± 0.037 |
+| full | flash | 0.340 ± 0.042 | 0.005 ± 0.011 | 0.525 ± 0.056 | 0.970 ± 0.013 |
+| full | naive_bayes_type | 0.080 ± 0.067 | 0.425 ± 0.064 | 0.150 ± 0.105 | 0.740 ± 0.037 |
+| full + corruption | flash | 0.110 ± 0.022 | 0.002 ± 0.005 | 0.250 ± 0.000 | 0.958 ± 0.023 |
+| full + corruption | naive_bayes_type | 0.090 ± 0.055 | 0.428 ± 0.063 | 0.225 ± 0.137 | 0.751 ± 0.032 |
+
+Per-template chain detection under full camouflage, mean over seeds (`detected_by_template` in `metrics.json`): flash detects `phishing_dropper` 1.0, `webshell_exfil` 1.0, `privesc_tamper` 0.2, `credential_harvest` 0.0; vocabulary 0.2, 1.0, 1.0, 1.0. With corruption: flash 0.8, 0.8, 0.0, 0.0; vocabulary 0.1, 0.0, 0.0, 0.4.
+
+**Interpretation and caveats.**
+- The FLASH-style detector ranks malicious processes worse than both token baselines in every setting. Without corruption the gap exceeds the sum of the standard deviations (for example 0.687 ± 0.038 against 0.867 ± 0.029 under full camouflage); with corruption the mean is still lower but the one-standard-deviation intervals overlap (0.698 ± 0.047 against 0.781 ± 0.052 and 0.771 ± 0.038). On this benchmark, token identity is still the stronger ranking signal.
+- Its ranking barely moves under 5% contamination and 5% poisoning (0.687 to 0.698 ROC AUC), while both token baselines lose about 0.09. Its calibrated recall still halves (0.42 to 0.21) and its rule recall falls from 0.34 to 0.11, so corruption does hurt it; with five seeds, its recall under corruption (0.210 ± 0.102) is not separated from token rarity (0.150 ± 0.050). Its precision under corruption (0.871 ± 0.138) is above vocabulary (0.177 ± 0.267), with overlapping intervals against token rarity (0.604 ± 0.281).
+- The detectors are complementary by template: the graph detector finds every `phishing_dropper` chain, which the vocabulary baseline mostly misses under full camouflage, and finds no `credential_harvest` chain. A possible reason, not yet tested, is that the classifier predicts node types from token and neighbourhood profiles, and a credential-harvest process still looks like a process to it; the M5 explanations should show which features drive these predictions. This makes the detector a useful second subject for attribution, since the training data behind its decisions differs from the token baselines'.
+- The notebook rule with learned embeddings and graph context is a high-precision, low-recall detector here (benign false-alarm rate at most 0.005 on average). The same rule with naive Bayes over token counts flags 42.5% of benign processes, so on this benchmark the embeddings and graph context account for the rule's precision.
+- Symmetric edges hurt in every setting. A plausible but untested explanation is that with reverse edges an acting process averages the many file and flow nodes it touches, which blurs what distinguishes its type. On this benchmark the ablation supports keeping the notebooks' directed edges.
+- Deviations from the notebooks: five skip-gram epochs with mini-batch updates instead of 300 gensim epochs, so embeddings differ from the notebooks', and the score `1 - P(true type)` is ours; the notebooks use only the rule. Whether the ranking gap depends on the shorter embedding schedule is not tested yet; the roadmap lists it.
+- The tagged, name-camouflaged and fully camouflaged settings share the same training window for a given seed (camouflage changes only planted activity, and these settings plant none in training), so the FLASH-style model and its benign false-alarm rate are identical across them.
+- `env.json` records `974658a-dirty`: the code at commit 974658a, with the working tree differing only in the paper files `paper/references.bib` and `paper/sections/flash.tex`, which were edited while the experiment ran and which the experiment does not read. The experiment script is pinned by its SHA-256 in `env.json`.
+- The baseline rows reproduce the 2026-12-08 per-seed values exactly. The 2026-12-08 tables in this notebook and the paper truncated means and standard deviations to three decimals instead of rounding them (for example vocabulary AP 0.827 for 0.8278); the paper table is corrected here, and every difference is at most 0.001.
+- Added two references, each checked against the arXiv API: arXiv:1310.4546 (negative sampling) and arXiv:1412.6980 (Adam).
+
+**Next step.** Start M3: port the notebooks' leave-one-out attribution (remove all training events of one executable, retrain, measure the change in malicious processes' scores) for both the FLASH-style detector and the token rarity baseline, generalised to leave-group-out over training processes, on a small benchmark where exact retraining fits the budget. Then add TracIn using `loss_and_gradients`.

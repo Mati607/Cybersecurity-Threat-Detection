@@ -3,11 +3,12 @@
 Every detector implements :class:`~xpids.detectors.base.NodeDetector`: it is
 fitted on a training graph with its (possibly noisy) node-type labels and
 returns one anomaly score per node of any graph, higher meaning more
-suspicious. The baselines here need no learned embeddings; the FLASH-style
-graph detector of milestone M2 will implement the same interface.
+suspicious. The baselines need no learned embeddings; :class:`FlashDetector` is the
+FLASH-style graph detector of milestone M2.
 """
 
 from xpids.detectors.base import NodeDetector
 from xpids.detectors.baselines import NaiveBayesTypeDetector, TokenRarityDetector, VocabularyDetector
+from xpids.detectors.flash import FlashConfig, FlashDetector
 
-__all__ = ["NaiveBayesTypeDetector", "NodeDetector", "TokenRarityDetector", "VocabularyDetector"]
+__all__ = ["FlashConfig", "FlashDetector", "NaiveBayesTypeDetector", "NodeDetector", "TokenRarityDetector", "VocabularyDetector"]

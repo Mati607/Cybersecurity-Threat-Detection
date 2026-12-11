@@ -9,7 +9,7 @@ Status values: todo, in progress, done (with the pull request that finished the 
 | Milestone | Status |
 |---|---|
 | M1 Foundation | in progress |
-| M2 Detector | in progress |
+| M2 Detector | done (#3; one follow-up item open) |
 | M3 Attribution methods | todo |
 | M4 Attribution evaluation | todo |
 | M5 Post-hoc explanations | todo |
@@ -28,16 +28,17 @@ Status values: todo, in progress, done (with the pull request that finished the 
 - [ ] Sensitive-file variant: benign programs occasionally read or write the same sensitive files and perform the same rare actions as attacks, so that token identity alone no longer separates attacks and a detector needs program and order context.
 - [ ] Larger-scale preset (a few thousand nodes) for attribution-cost experiments.
 
-## M2 Detector — in progress
+## M2 Detector — done except one follow-up
 
 - [x] Detector interface (`xpids/detectors/`) and three token baselines: vocabulary lookup, per-type token rarity, and FLASH's type-disagreement rule with a naive Bayes classifier (2026-12-08).
 - [x] Evaluation harness (`xpids/evaluation.py`): node- and process-level ROC AUC and average precision, process precision, recall, F1 and false alarms at a threshold calibrated on out-of-fold training scores only, per-chain and per-template detection (2026-12-08).
 - [x] Baseline experiment on tagged, camouflaged and corrupted benchmarks, 5 seeds (`research/results/2026-12-08-baseline-detectors/`).
-- [ ] FLASH-style graph detector, evaluated with the same harness and settings.
+- [x] FLASH-style graph detector (2026-12-11): numpy skip-gram token embeddings with sinusoidal positional encoding (`xpids/embeddings.py`) and a two-layer GraphSAGE node-type classifier with hand-derived, finite-difference-checked gradients (`xpids/sage.py`), following the notebooks' architecture and training settings; type-disagreement rule plus a `1 - P(true type)` score (`xpids/detectors/flash.py`). Evaluated with the same harness and settings, 5 seeds (`research/results/2026-12-11-flash-detector/`): it ranks malicious processes below the token baselines (process ROC AUC 0.69–0.72 against 0.77–0.92), but its ranking is nearly unchanged by contamination and poisoning, its threshold-free rule has a benign false-alarm rate of at most 0.005, and it catches a different set of attack templates. A symmetric-edge ablation is worse in every setting.
+- [ ] Close the gap to the notebooks' training budget (Word2Vec for 300 epochs) once a cheaper embedding schedule is measured, and test whether the detector's ranking depends on it.
 
 Scope: FLASH-style reimplementation following the notebooks (Word2Vec token embeddings with sinusoidal positional encoding, averaged per node, fed to a two-layer GraphSAGE node-type classifier; a node is anomalous when its predicted type disagrees with its true type), deterministic and trainable in about a minute on CPU on the default benchmark; at least one simpler baseline (for example a token-frequency or vocabulary-lookup detector); an evaluation harness with node-level precision, recall and F1, per-attack detection and false alarms.
 
-## M3 Attribution methods — todo
+## M3 Attribution methods — todo (next)
 
 Port the notebooks' leave-one-out retraining attribution (remove all training events of one executable, retrain, measure the change in the malicious processes' scores), generalised to leave-group-out; then gradient-based methods: TracIn, influence functions (conjugate gradient or LiSSA on the final layers), representer points and TRAK-style random projections. Attribute to graph-aware units (training processes and subgraphs), not only rows.
 
