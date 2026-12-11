@@ -1,0 +1,59 @@
+\section{A FLASH-Style Graph Detector}
+\label{sec:flash}
+
+\paragraph{Model.} We reimplement the detector of FLASH~\cite{rehman2024flash} as its released notebooks build it. A skip-gram model with negative sampling~\cite{mikolov2013word2vec,mikolov2013negative} (30 dimensions, window 5) is trained on the token lists of the training nodes. A node's feature is the mean of its token vectors after adding a sinusoidal encoding of each token's position; tokens without a vector are dropped. A two-layer GraphSAGE classifier~\cite{hamilton2017graphsage} with mean aggregation, 32 hidden units, ReLU, dropout 0.5 and L2-normalised layer outputs predicts the node type (process, file or network flow) and is trained full-batch for 100 epochs with Adam~\cite{kingma2014adam} (learning rate 0.01, weight decay $5\cdot10^{-4}$). As in the notebooks, the cross-entropy loss is applied to the softmax output, so the softmax is applied twice, and messages follow the event direction, from the acting process to its object. The notebooks report a node when the predicted type differs from its true type; we report this \emph{type-disagreement rule} directly and, for ranking and threshold calibration, score each node by one minus the predicted probability of its true type.
+
+\paragraph{Differences from the notebooks.} The model is written in numpy with hand-derived gradients, which we check against finite differences, so that it is deterministic for a fixed seed and so that the attribution methods of later sections can use per-node loss gradients directly. The skip-gram model is trained with mini-batch updates for five epochs instead of gensim's per-pair updates for 300 epochs, to fit the compute budget of the experiments; its vectors therefore differ from those of the notebooks. As an ablation, \texttt{flash\_symmetric} adds the reverse of every event edge, so that an acting process also aggregates the objects it touches.
+
+\paragraph{Results.} Table~\ref{tab:flash} compares the detector with the token baselines of Section~\ref{sec:baselines} on the same benchmarks, seeds and calibration protocol; the baseline rows reproduce the earlier run exactly. On every setting the FLASH-style detector ranks malicious processes below the two token baselines (process ROC AUC 0.69 to 0.72 against 0.77 to 0.92; under corruption the one-standard-deviation intervals overlap), and at the calibrated threshold it recalls fewer malicious processes on the tagged and name-camouflaged settings and as many as the vocabulary baseline under full camouflage (0.42). Two properties differ from the baselines. First, its ranking quality is almost unchanged by 5\% contamination and 5\% poisoning under full camouflage (ROC AUC $0.687 \pm 0.038$ without and $0.698 \pm 0.047$ with corruption), whereas both token baselines lose about 0.09. Its calibrated recall still falls from 0.42 to 0.21, and with five seeds its recall under corruption ($0.210 \pm 0.102$) is not separated from token rarity ($0.150 \pm 0.050$). Second, the detectors miss different attacks: under full camouflage the FLASH-style detector flags a process in every \texttt{phishing\_dropper} chain and no \texttt{credential\_harvest} chain, while the vocabulary baseline flags 20\% of \texttt{phishing\_dropper} chains and every \texttt{credential\_harvest} chain. Adding reverse edges lowers ROC AUC and recall in every setting.
+
+Table~\ref{tab:flashrule} reports the notebooks' threshold-free type-disagreement rule. With learned embeddings and graph context the rule flags 34--42\% of malicious test processes on the uncorrupted settings while flagging at most 0.5\% of benign test processes on average, and it predicts the type of 97\% of benign test nodes correctly. The same rule with the naive Bayes token classifier flags 4--8\% of malicious and 42.5\% of benign processes. Corruption lowers the rule's recall to 0.11. On this benchmark, then, the FLASH-style rule is a high-precision, low-recall detector, and the threshold calibrated on training scores trades some of that precision for recall.
+
+\begin{table}[t]
+\centering
+\caption{FLASH-style detector and token baselines on the synthetic benchmark, process level, mean $\pm$ sample standard deviation over five seeds (\texttt{research/results/2026-12-11-flash-detector}). Precision, recall and chain detection use the training-calibrated threshold.}
+\label{tab:flash}
+\small
+\begin{tabular}{llrrrrr}
+\toprule
+Setting & Detector & ROC AUC & AP & Precision & Recall & Chains \\
+\midrule
+Tagged & FLASH-style & $0.720 \pm 0.045$ & $0.656 \pm 0.046$ & $0.856 \pm 0.187$ & $0.490 \pm 0.074$ & $0.725 \pm 0.056$ \\
+ & FLASH-style, symmetric & $0.593 \pm 0.077$ & $0.288 \pm 0.033$ & $0.248 \pm 0.058$ & $0.300 \pm 0.166$ & $0.550 \pm 0.227$ \\
+ & Vocabulary & $0.905 \pm 0.014$ & $0.828 \pm 0.022$ & $0.803 \pm 0.074$ & $0.720 \pm 0.045$ & $1.000 \pm 0.000$ \\
+ & Token rarity & $0.916 \pm 0.027$ & $0.848 \pm 0.040$ & $0.787 \pm 0.124$ & $0.740 \pm 0.055$ & $1.000 \pm 0.000$ \\
+Names & FLASH-style & $0.695 \pm 0.053$ & $0.600 \pm 0.045$ & $0.830 \pm 0.211$ & $0.400 \pm 0.079$ & $0.575 \pm 0.112$ \\
+ & FLASH-style, symmetric & $0.571 \pm 0.087$ & $0.256 \pm 0.072$ & $0.187 \pm 0.133$ & $0.260 \pm 0.230$ & $0.450 \pm 0.314$ \\
+ & Vocabulary & $0.900 \pm 0.018$ & $0.797 \pm 0.047$ & $0.797 \pm 0.082$ & $0.700 \pm 0.071$ & $1.000 \pm 0.000$ \\
+ & Token rarity & $0.904 \pm 0.029$ & $0.801 \pm 0.062$ & $0.748 \pm 0.132$ & $0.580 \pm 0.084$ & $1.000 \pm 0.000$ \\
+Full & FLASH-style & $0.687 \pm 0.038$ & $0.597 \pm 0.050$ & $0.838 \pm 0.207$ & $0.420 \pm 0.045$ & $0.550 \pm 0.112$ \\
+ & FLASH-style, symmetric & $0.527 \pm 0.085$ & $0.244 \pm 0.078$ & $0.158 \pm 0.099$ & $0.200 \pm 0.150$ & $0.350 \pm 0.205$ \\
+ & Vocabulary & $0.867 \pm 0.029$ & $0.693 \pm 0.058$ & $0.706 \pm 0.104$ & $0.420 \pm 0.045$ & $0.800 \pm 0.112$ \\
+ & Token rarity & $0.862 \pm 0.035$ & $0.715 \pm 0.063$ & $0.707 \pm 0.139$ & $0.460 \pm 0.055$ & $0.900 \pm 0.137$ \\
+Full, corrupted & FLASH-style & $0.698 \pm 0.047$ & $0.543 \pm 0.095$ & $0.871 \pm 0.138$ & $0.210 \pm 0.102$ & $0.400 \pm 0.137$ \\
+ & FLASH-style, symmetric & $0.434 \pm 0.082$ & $0.214 \pm 0.024$ & $0.085 \pm 0.062$ & $0.070 \pm 0.045$ & $0.175 \pm 0.112$ \\
+ & Vocabulary & $0.781 \pm 0.052$ & $0.428 \pm 0.106$ & $0.177 \pm 0.267$ & $0.050 \pm 0.071$ & $0.125 \pm 0.177$ \\
+ & Token rarity & $0.771 \pm 0.038$ & $0.508 \pm 0.104$ & $0.604 \pm 0.281$ & $0.150 \pm 0.050$ & $0.375 \pm 0.125$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{The type-disagreement rule (predicted type differs from true type) without a threshold, on the synthetic benchmark, over five seeds (\texttt{research/results/2026-12-11-flash-detector}). Recall and false-alarm rate are over malicious and benign test processes; type accuracy is over benign test nodes of all types.}
+\label{tab:flashrule}
+\begin{tabular}{llrrrr}
+\toprule
+Setting & Classifier & Recall & False-alarm rate & Chains & Type accuracy \\
+\midrule
+Tagged & FLASH-style & $0.420 \pm 0.084$ & $0.005 \pm 0.011$ & $0.600 \pm 0.137$ & $0.972 \pm 0.014$ \\
+ & Naive Bayes & $0.040 \pm 0.022$ & $0.425 \pm 0.064$ & $0.100 \pm 0.056$ & $0.741 \pm 0.037$ \\
+Names & FLASH-style & $0.340 \pm 0.055$ & $0.005 \pm 0.011$ & $0.500 \pm 0.000$ & $0.972 \pm 0.014$ \\
+ & Naive Bayes & $0.040 \pm 0.022$ & $0.425 \pm 0.064$ & $0.100 \pm 0.056$ & $0.740 \pm 0.037$ \\
+Full & FLASH-style & $0.340 \pm 0.042$ & $0.005 \pm 0.011$ & $0.525 \pm 0.056$ & $0.970 \pm 0.013$ \\
+ & Naive Bayes & $0.080 \pm 0.067$ & $0.425 \pm 0.064$ & $0.150 \pm 0.105$ & $0.740 \pm 0.037$ \\
+Full, corrupted & FLASH-style & $0.110 \pm 0.022$ & $0.002 \pm 0.005$ & $0.250 \pm 0.000$ & $0.958 \pm 0.023$ \\
+ & Naive Bayes & $0.090 \pm 0.055$ & $0.428 \pm 0.063$ & $0.225 \pm 0.137$ & $0.751 \pm 0.032$ \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -16,7 +16,7 @@
 
 ## Research program
 
-This repository is being extended into a reproducible research artifact on explaining and debugging provenance-graph intrusion detectors in the style of FLASH (Rehman, Ahmadi and Hassan, IEEE S&P 2024, [doi:10.1109/sp54263.2024.00139](https://doi.org/10.1109/sp54263.2024.00139)). The `xpids/` package holds the research library: a provenance data model, a synthetic benchmark with planted attacks, contamination, poisoning and exact ground truth, a DARPA TC CDM loader tested on hand-made fixtures, token baseline detectors and an evaluation harness. The FLASH-style graph detector and the attribution methods are next.
+This repository is being extended into a reproducible research artifact on explaining and debugging provenance-graph intrusion detectors in the style of FLASH (Rehman, Ahmadi and Hassan, IEEE S&P 2024, [doi:10.1109/sp54263.2024.00139](https://doi.org/10.1109/sp54263.2024.00139)). The `xpids/` package holds the research library: a provenance data model, a synthetic benchmark with planted attacks, contamination, poisoning and exact ground truth, a DARPA TC CDM loader tested on hand-made fixtures, token baseline detectors, an evaluation harness and a FLASH-style graph detector (token embeddings with positional encoding and a GraphSAGE node-type classifier, written in numpy with explicit gradients). Training-data attribution methods are next.
 
 - [Roadmap](research/ROADMAP.md) — milestones and their status
 - [Lab notebook](research/LAB_NOTEBOOK.md) — dated record of what was built, run and found
