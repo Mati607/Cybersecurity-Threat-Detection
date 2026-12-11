@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import math
 from collections import Counter
-from typing import Dict, List, Sequence, Set
+from typing import Dict, List, Optional, Sequence, Set
 
 import numpy as np
 
@@ -154,3 +154,8 @@ class NaiveBayesTypeDetector(NodeDetector):
         posterior = self.class_posteriors(graph)
         true_class = np.asarray(graph.class_labels(), dtype=int)
         return (1.0 - posterior[np.arange(len(true_class)), true_class]).tolist()
+
+    def rule_flags(self, graph: ProvenanceGraph) -> Optional[List[bool]]:
+        """FLASH's rule with this classifier: the most probable type differs from the true type."""
+        predicted = self.class_posteriors(graph).argmax(axis=1)
+        return [bool(p != t) for p, t in zip(predicted, graph.class_labels())]
