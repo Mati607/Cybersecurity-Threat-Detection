@@ -1,0 +1,67 @@
+# FLASH-style graph detector against the token baselines (milestone M2).
+# Same benchmarks, seeds and calibration as configs/baseline_detectors.toml.
+# Thresholds are calibrated on out-of-fold training-process scores only.
+# All values are synthetic.
+
+seeds = [0, 1, 2, 3, 4]
+output_root = "research/results"
+slug = "flash-detector"
+
+[evaluation]
+folds = 5
+quantile = 0.95
+
+[base]
+train_sessions = 150
+test_sessions = 60
+test_attacks = 8
+benign_noise_rate = 0.05
+
+# Notebook architecture: directed actor -> object message edges.
+[detectors.flash]
+kind = "flash"
+[detectors.flash.embedding]
+vector_size = 30
+window = 5
+epochs = 5
+[detectors.flash.classifier]
+hidden = 32
+dropout = 0.5
+epochs = 100
+symmetric = false
+
+# Ablation: every event edge also carries a message from object to actor.
+[detectors.flash_symmetric]
+kind = "flash"
+[detectors.flash_symmetric.embedding]
+vector_size = 30
+window = 5
+epochs = 5
+[detectors.flash_symmetric.classifier]
+hidden = 32
+dropout = 0.5
+epochs = 100
+symmetric = true
+
+[detectors.naive_bayes_type]
+kind = "naive_bayes_type"
+
+[detectors.vocabulary]
+kind = "vocabulary"
+
+[detectors.token_rarity]
+kind = "token_rarity"
+
+[settings.tagged]
+camouflage = "none"
+
+[settings.names_camouflaged]
+camouflage = "names"
+
+[settings.fully_camouflaged]
+camouflage = "full"
+
+[settings.fully_camouflaged_corrupted]
+camouflage = "full"
+contamination_rate = 0.05
+poison_rate = 0.05
