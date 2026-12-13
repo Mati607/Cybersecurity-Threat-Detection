@@ -15,6 +15,7 @@ from xpids.attribution.loo import (  # noqa: E402
     fraction_above,
     labels_from,
     leave_group_out,
+    retraining_noise,
 )
 from xpids.attribution.units import UnitKind, training_units  # noqa: E402
 from xpids.detectors import FlashConfig, FlashDetector, TokenRarityDetector, VocabularyDetector  # noqa: E402
@@ -172,6 +173,19 @@ def test_learned_detector_refits_are_deterministic_for_a_fixed_seed():
     first = leave_group_out(tiny_flash(0), bench.train, bench_labels(bench), bench.test, targets, units)
     second = leave_group_out(tiny_flash(0), bench.train, bench_labels(bench), bench.test, targets, units)
     assert np.array_equal(first.deltas, second.deltas)
+
+
+def test_retraining_noise_is_zero_for_deterministic_detectors_and_positive_for_seeded_ones():
+    bench = small_benchmark()
+    targets = sorted(bench.truth.malicious_processes(Split.TEST))
+    labels = bench_labels(bench)
+    flat = retraining_noise(lambda s: TokenRarityDetector, bench.train, labels, bench.test, targets, [0, 1, 2])
+    assert flat.mean_score_std == pytest.approx(0.0, abs=1e-12)
+    assert np.allclose(flat.per_target_std, 0.0, atol=1e-12)
+    noisy = retraining_noise(tiny_flash, bench.train, labels, bench.test, targets, [0, 1, 2])
+    assert noisy.mean_score_std > 0 and noisy.to_dict()["seeds"] == [0, 1, 2]
+    with pytest.raises(ValueError):
+        retraining_noise(tiny_flash, bench.train, labels, bench.test, targets, [0])
 
 
 def test_fraction_above():

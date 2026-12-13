@@ -26,7 +26,8 @@ malicious target that is the signature of training data that masks an
 attack, which is what contamination and poisoning do.
 
 Every refit uses the same detector factory, so learned detectors keep the
-same seed.
+same seed; differences between refits still include optimisation noise,
+which :func:`retraining_noise` measures.
 
 Not responsible for: choosing units (see :mod:`xpids.attribution.units`) or
 judging attributions against ground truth (see
@@ -151,6 +152,51 @@ def leave_group_out(
         deltas[row] = fit_and_score(factory, reduced, labels, test, targets) - baseline
         seconds.append(time.perf_counter() - started)
     return AttributionMatrix(tuple(u.unit_id for u in units), tuple(targets), baseline, deltas, tuple(seconds))
+
+
+@dataclass(frozen=True)
+class RetrainingNoise:
+    """Spread of target scores across refits on the same data with different seeds.
+
+    ``per_target_std`` is the sample standard deviation of each target's
+    score over the seeds; ``mean_score_std`` is the standard deviation of the
+    mean target score, the quantity that :attr:`Aggregate.MEAN` attributions
+    are differences of.
+    """
+
+    seeds: Tuple[int, ...]
+    per_target_std: np.ndarray
+    mean_score_std: float
+
+    def to_dict(self) -> Dict:
+        """Plain-dict form for JSON output."""
+        return {
+            "seeds": list(self.seeds),
+            "per_target_std_mean": float(self.per_target_std.mean()) if self.per_target_std.size else 0.0,
+            "mean_score_std": self.mean_score_std,
+        }
+
+
+def retraining_noise(
+    seeded_factory: Callable[[int], DetectorFactory],
+    train: ProvenanceGraph,
+    labels: LabelLookup,
+    test: ProvenanceGraph,
+    targets: Sequence[str],
+    seeds: Sequence[int],
+) -> RetrainingNoise:
+    """How much target scores move when only the training seed changes.
+
+    A leave-group-out delta smaller than this spread cannot be told apart
+    from what a different seed alone would do. Deterministic detectors give
+    zero spread.
+    """
+    if len(seeds) < 2:
+        raise ValueError("need at least two seeds to estimate a spread")
+    scores = np.stack([fit_and_score(seeded_factory(s), train, labels, test, targets) for s in seeds])
+    per_target = scores.std(axis=0, ddof=1) if targets else np.zeros(0)
+    means = scores.mean(axis=1) if targets else np.zeros(len(seeds))
+    return RetrainingNoise(tuple(seeds), per_target, float(np.std(means, ddof=1)))
 
 
 def fraction_above(values: Sequence[float], threshold: float) -> float:
