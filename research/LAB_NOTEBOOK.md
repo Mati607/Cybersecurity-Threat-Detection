@@ -146,3 +146,72 @@ Per-template chain detection under full camouflage, mean over seeds (`detected_b
 - Added two references, each checked against the arXiv API: arXiv:1310.4546 (negative sampling) and arXiv:1412.6980 (Adam).
 
 **Next step.** Start M3: port the notebooks' leave-one-out attribution (remove all training events of one executable, retrain, measure the change in malicious processes' scores) for both the FLASH-style detector and the token rarity baseline, generalised to leave-group-out over training processes, on a small benchmark where exact retraining fits the budget. Then add TracIn using `loss_and_gradients`.
+
+## 2026-12-12 — Leave-group-out retraining attribution
+
+**Question.** When a detector scores planted test attacks as normal, can exact retraining attribution point at the training data responsible, that is, at the contaminated and poisoned training processes the benchmark planted? And does it do better than simply asking the detector which training processes look anomalous?
+
+**Built.**
+- `xpids/attribution/units.py`: removal units. An executable unit drops the events logged under one executable name, exactly the notebooks' `train_df[train_df["exec"] != target]`; a process unit drops every event one process performed; a process-tree unit drops a root process and every process it forked, directly or not. Objects that only the removed events touched disappear with them, as in the notebooks.
+- `xpids/attribution/loo.py`: the leave-one-out loop of `system/Training_data_attribution_methods/E3_Cadets_attri.ipynb`, generalised to any unit. One fit on the full window, one refit without each unit, and `delta[u, t] = score_without_u(t) - score_full(t)` for every target `t`. A positive delta means the unit lowered the target's anomaly score. Units are ranked by the mean delta over targets (`lgo_mean`) or the sum of positive deltas (`lgo_sum_positive`), and `top_units` gives the notebooks' per-target top-k. `retraining_noise` measures how far the target scores move when only the training seed changes.
+- `xpids/attribution/quality.py`: ROC AUC, average precision, precision at k (k = number of corrupted units) and the rank of the first corrupted unit, plus two references: the held-out self-anomaly of each unit (the largest out-of-fold score of its processes) and a seeded random ranking.
+- `experiments/leave_group_out.py`, `configs/leave_group_out.toml`: full camouflage, 5% contamination and 5% poisoning, a smaller window than earlier runs (60 training sessions, about 80 training processes) so that one FLASH-style refit per process fits the budget. Three detectors (FLASH-style, naive Bayes type, token rarity), three unit kinds, 3 seeds. Targets are the 20 planted malicious test processes per seed.
+- Tests with hand-computed deltas (vocabulary and token rarity on a three-process graph, for process and executable units), a monotonicity property (removing data never lowers a vocabulary-detector score, checked on a corrupted benchmark), refit determinism for a fixed seed, and a zero noise floor for deterministic detectors.
+
+**Commands.**
+```
+light python -m pytest -o addopts= -q tests/xpids
+/usr/bin/time -l light python -m experiments.leave_group_out --config configs/leave_group_out.toml
+```
+Load average before the run was 1.88 and free memory 79%, so the experiment ran. Wall time 291 s, peak resident memory 65.2 MB ([env.json](results/2026-12-12-leave-group-out-attribution/env.json), [time_l.txt](results/2026-12-12-leave-group-out-attribution/time_l.txt)), at commit 5c32bc3 with a clean tree.
+
+**Results** ([metrics.json](results/2026-12-12-leave-group-out-attribution/metrics.json), [summary.csv](results/2026-12-12-leave-group-out-attribution/summary.csv)). Synthetic benchmark, 3 seeds, mean ± sample standard deviation. Each seed has 6 contaminated and 4 poisoned training processes; a unit is positive when it holds either. Chance AP is the fraction of positive units.
+
+| Detector | Unit | Ranking | ROC AUC | AP | Precision at k | Chance AP |
+|---|---|---|---|---|---|---|
+| token_rarity | process tree | LGO, mean | 0.990 ± 0.008 | 0.942 ± 0.028 | 0.833 ± 0.000 | 0.091 |
+| token_rarity | process tree | held-out self-anomaly | 0.841 ± 0.095 | 0.447 ± 0.210 | 0.333 ± 0.167 | 0.091 |
+| token_rarity | process | LGO, mean | 0.967 ± 0.018 | 0.828 ± 0.104 | 0.733 ± 0.058 | 0.125 |
+| token_rarity | process | held-out self-anomaly | 0.753 ± 0.102 | 0.371 ± 0.158 | 0.300 ± 0.100 | 0.125 |
+| token_rarity | executable | LGO, mean | 0.901 ± 0.018 | 0.863 ± 0.041 | 0.833 ± 0.000 | 0.451 |
+| token_rarity | executable | held-out self-anomaly | 0.647 ± 0.164 | 0.653 ± 0.197 | 0.556 ± 0.096 | 0.451 |
+| naive_bayes_type | process tree | LGO, mean | 0.462 ± 0.045 | 0.236 ± 0.143 | 0.222 ± 0.096 | 0.091 |
+| naive_bayes_type | process tree | held-out self-anomaly | 0.475 ± 0.053 | 0.096 ± 0.012 | 0.000 ± 0.000 | 0.091 |
+| naive_bayes_type | process | LGO, mean | 0.458 ± 0.062 | 0.205 ± 0.080 | 0.300 ± 0.100 | 0.125 |
+| naive_bayes_type | process | held-out self-anomaly | 0.369 ± 0.049 | 0.104 ± 0.009 | 0.000 ± 0.000 | 0.125 |
+| flash | process tree | LGO, mean | 0.583 ± 0.233 | 0.270 ± 0.135 | 0.222 ± 0.096 | 0.091 |
+| flash | process tree | LGO, sum of positive | 0.735 ± 0.040 | 0.379 ± 0.024 | 0.389 ± 0.096 | 0.091 |
+| flash | process tree | held-out self-anomaly | 0.732 ± 0.129 | 0.435 ± 0.030 | 0.333 ± 0.000 | 0.091 |
+| flash | process | LGO, mean | 0.631 ± 0.135 | 0.271 ± 0.043 | 0.267 ± 0.115 | 0.125 |
+| flash | process | LGO, sum of positive | 0.739 ± 0.061 | 0.340 ± 0.127 | 0.400 ± 0.200 | 0.125 |
+| flash | process | held-out self-anomaly | 0.694 ± 0.073 | 0.419 ± 0.102 | 0.333 ± 0.115 | 0.125 |
+| flash | executable | LGO, mean | 0.700 ± 0.070 | 0.713 ± 0.136 | 0.556 ± 0.096 | 0.451 |
+| flash | executable | held-out self-anomaly | 0.640 ± 0.105 | 0.693 ± 0.096 | 0.556 ± 0.096 | 0.451 |
+
+By corruption kind, process-tree units (units holding only the other kind are left out of each ranking):
+
+| Detector | Category | Ranking | ROC AUC | AP | Chance AP |
+|---|---|---|---|---|---|
+| token_rarity | contaminated | LGO, mean | 1.000 ± 0.000 | 1.000 ± 0.000 | 0.032 |
+| token_rarity | contaminated | held-out self-anomaly | 0.892 ± 0.088 | 0.376 ± 0.396 | 0.032 |
+| token_rarity | poisoned | LGO, mean | 0.985 ± 0.012 | 0.891 ± 0.044 | 0.062 |
+| token_rarity | poisoned | held-out self-anomaly | 0.815 ± 0.098 | 0.377 ± 0.110 | 0.062 |
+| naive_bayes_type | contaminated | LGO, mean | 0.931 ± 0.061 | 0.508 ± 0.429 | 0.032 |
+| naive_bayes_type | poisoned | LGO, mean | 0.228 ± 0.039 | 0.052 ± 0.001 | 0.062 |
+| flash | contaminated | LGO, mean | 0.856 ± 0.179 | 0.501 ± 0.272 | 0.032 |
+| flash | contaminated | held-out self-anomaly | 0.989 ± 0.019 | 0.889 ± 0.192 | 0.032 |
+| flash | poisoned | LGO, mean | 0.447 ± 0.261 | 0.085 ± 0.035 | 0.062 |
+| flash | poisoned | held-out self-anomaly | 0.604 ± 0.201 | 0.117 ± 0.045 | 0.062 |
+
+Cost: a token-rarity or naive Bayes refit takes about 3 ms, so all 80 process units take 0.2 to 0.3 s; a FLASH-style refit takes 0.57 s, so process units take 46.5 ± 2.5 s and process-tree units 38.3 ± 2.6 s per seed. Retraining noise of the FLASH-style detector (standard deviation of the mean target score over training seeds 100, 101 and 102): 0.070, 0.058 and 0.005 for benchmark seeds 0, 1 and 2. The fraction of process units whose mean delta exceeds twice that spread is 0.000, 0.139 and 0.875 for the three seeds.
+
+**Interpretation and caveats.**
+- For the token-rarity detector, exact retraining attribution finds the planted corruption: ranking process trees by mean delta puts a corrupted tree first in every seed (AP 0.942 ± 0.028 against chance 0.091), and in the ranking without poison-only trees both contaminated trees come first in every seed (AP 1.000). Its mean AP is above the held-out self-anomaly reference at every unit granularity, with non-overlapping one-standard-deviation intervals for AP at process-tree and process level. Part of this is built into the benchmark: contamination and poison reuse the attack templates' rare tokens, which is exactly what makes a planted test attack look familiar to a token-frequency detector. The benchmark's sensitive-file variant (M1, still open) is meant to weaken that link.
+- For the FLASH-style detector, attribution is above chance but not better than the reference: process-tree AP 0.270 ± 0.135 (mean) and 0.379 ± 0.024 (sum of positive deltas) against 0.435 ± 0.030 for held-out self-anomaly. Contaminated trees are found by both (AP 0.501 and 0.889), poisoned trees by neither (AP 0.085 and 0.117 against chance 0.062). A FLASH-style training process that is part of an attack chain is itself scored as anomalous when held out, which is why the reference works well for contamination.
+- For the FLASH-style detector, much of the attribution signal is not separable from retraining noise: in seed 0 no process unit's mean delta exceeds twice the seed-to-seed spread, in seed 2 most do. With fixed seeds the deltas are deterministic, but a delta below the noise floor says as much about the optimisation path as about the removed data. Averaging refits over several seeds per unit, or the gradient-based methods of M3 that need no refit, are the next things to try.
+- Naive Bayes attribution ranks poisoned trees below chance (ROC AUC 0.228 ± 0.039): removing a poisoned process lowers the attack processes' scores, so in this model the poison raised them rather than masking them. One possible reason, not tested, is that the poison's objects add attack tokens to the file and network-flow classes, which pulls the attack processes' type posterior away from "process". Contaminated trees are still found (ROC AUC 0.931 ± 0.061, AP 0.508 ± 0.429 with a large spread).
+- Executable units, the notebooks' choice, are coarse here: 6 of about 13 executables hold a corrupted process, so chance AP is already 0.45, and an executable flagged by attribution still has to be searched for the processes responsible.
+- Three seeds, one corruption rate and a smaller training window than the detector runs of 2026-12-08 and 2026-12-11. The `random` rows in `summary.csv` are one seeded ranking per benchmark seed; their ROC AUC fluctuates around 0.5 (0.23 to 0.70 across rows) and should be read against the chance AP column, not as a measured method.
+- Deviation from the notebooks: the notebook ranks executables by the change in a normalised prediction-confidence margin, `(p1 - p2) / p1`; here each detector's anomaly score is used, so that the same code serves all three detectors.
+
+**Next step.** Average FLASH-style refits over a few seeds per unit to lift deltas above the noise floor on a still smaller window, or measure how many seeds that needs; then add TracIn with `xpids/sage.py`'s `loss_and_gradients` and compare it with these exact leave-group-out deltas, which become the ground truth for M4 on small instances.
