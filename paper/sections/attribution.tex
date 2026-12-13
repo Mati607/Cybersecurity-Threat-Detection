@@ -1,0 +1,37 @@
+\section{Leave-Group-Out Training-Data Attribution}
+\label{sec:attribution}
+
+\paragraph{Method.} The FLASH notebooks~\cite{rehman2024flash} explain a detection by leave-one-out retraining: they remove every training event logged under one executable, retrain the detector, and rank executables by how much the malicious test processes' scores change. We generalise the loop to any \emph{removal unit}, a set of training processes whose events are removed together: an executable as in the notebooks, a single process, or a process tree (a root process and every process it forked). For unit $u$ and target $t$, the attribution is
+\begin{equation}
+\delta_{u,t} = s_{\mathcal{D} \setminus u}(t) - s_{\mathcal{D}}(t),
+\end{equation}
+where $s_{\mathcal{D}}(t)$ is the anomaly score of $t$ under the detector trained on the full training window $\mathcal{D}$. A positive $\delta_{u,t}$ means that $u$'s presence lowered $t$'s anomaly score, which is what training data that masks an attack does. We rank units by the mean of $\delta_{u,t}$ over the planted malicious test processes, or by the sum of its positive parts. Every refit uses the same seed. To judge whether a delta exceeds what a different seed alone would cause, we also refit on the full window with three other seeds and report the standard deviation of the mean target score.
+
+\paragraph{Protocol.} We use the fully camouflaged benchmark with 5\% contaminated and 5\% poisoned training processes and a smaller training window (60 sessions, about 80 training processes, of which 6 are contaminated and 4 poisoned in each seed), so that one FLASH-style refit per process fits the compute budget. A unit is positive when it holds a contaminated or poisoned process. As a reference that uses no attribution, we rank units by their own held-out anomaly score: the largest out-of-fold score of their processes, the same scores used for threshold calibration in Section~\ref{sec:baselines}. Results are over three seeds.
+
+\paragraph{Results.} Table~\ref{tab:lgo} reports how well each ranking puts corrupted units first. For the token-rarity detector, attribution ranks a corrupted process tree first in every seed and reaches an average precision of $0.942 \pm 0.028$, against $0.447 \pm 0.210$ for the held-out reference and 0.091 for a random ranking. For the FLASH-style detector, attribution is above chance but below the reference ($0.270 \pm 0.135$ against $0.435 \pm 0.030$ at process-tree level). Neither ranking finds its poisoned trees (average precision 0.085 and 0.117 against a chance level of 0.062). The FLASH-style detector's retraining noise also limits what a single refit per unit can show: in one of the three seeds no process unit's mean delta exceeds twice the seed-to-seed spread of the mean target score. For a token-frequency detector the result is partly built into the benchmark, because contamination and poison reuse the attack templates' rare tokens. Exact retraining costs about 3\,ms per refit for the token detectors and 0.57\,s for the FLASH-style detector, or 38 to 47\,s per seed for process-level units.
+
+\begin{table}[t]
+\centering
+\caption{Ranking training units to find contaminated or poisoned training processes on the synthetic benchmark (full camouflage, 5\% contamination, 5\% poisoning), mean $\pm$ sample standard deviation over three seeds (\texttt{research/results/2026-12-12-leave-group-out-attribution}). LGO ranks units by the mean leave-group-out delta over the planted malicious test processes; the reference ranks them by their own held-out anomaly score. Chance is the fraction of positive units.}
+\label{tab:lgo}
+\small
+\begin{tabular}{lllrrr}
+\toprule
+Detector & Unit & Ranking & ROC AUC & AP & Chance AP \\
+\midrule
+Token rarity & Process tree & LGO & $0.990 \pm 0.008$ & $0.942 \pm 0.028$ & 0.091 \\
+ & & Held-out score & $0.841 \pm 0.095$ & $0.447 \pm 0.210$ & \\
+ & Process & LGO & $0.967 \pm 0.018$ & $0.828 \pm 0.104$ & 0.125 \\
+ & & Held-out score & $0.753 \pm 0.102$ & $0.371 \pm 0.158$ & \\
+ & Executable & LGO & $0.901 \pm 0.018$ & $0.863 \pm 0.041$ & 0.451 \\
+ & & Held-out score & $0.647 \pm 0.164$ & $0.653 \pm 0.197$ & \\
+FLASH-style & Process tree & LGO & $0.583 \pm 0.233$ & $0.270 \pm 0.135$ & 0.091 \\
+ & & Held-out score & $0.732 \pm 0.129$ & $0.435 \pm 0.030$ & \\
+ & Process & LGO & $0.631 \pm 0.135$ & $0.271 \pm 0.043$ & 0.125 \\
+ & & Held-out score & $0.694 \pm 0.073$ & $0.419 \pm 0.102$ & \\
+ & Executable & LGO & $0.700 \pm 0.070$ & $0.713 \pm 0.136$ & 0.451 \\
+ & & Held-out score & $0.640 \pm 0.105$ & $0.693 \pm 0.096$ & \\
+\bottomrule
+\end{tabular}
+\end{table}

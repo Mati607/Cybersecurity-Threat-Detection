@@ -10,7 +10,7 @@ Status values: todo, in progress, done (with the pull request that finished the 
 |---|---|
 | M1 Foundation | in progress |
 | M2 Detector | done (#3; one follow-up item open) |
-| M3 Attribution methods | todo |
+| M3 Attribution methods | in progress |
 | M4 Attribution evaluation | todo |
 | M5 Post-hoc explanations | todo |
 | M6 Applications | todo |
@@ -38,9 +38,16 @@ Status values: todo, in progress, done (with the pull request that finished the 
 
 Scope: FLASH-style reimplementation following the notebooks (Word2Vec token embeddings with sinusoidal positional encoding, averaged per node, fed to a two-layer GraphSAGE node-type classifier; a node is anomalous when its predicted type disagrees with its true type), deterministic and trainable in about a minute on CPU on the default benchmark; at least one simpler baseline (for example a token-frequency or vocabulary-lookup detector); an evaluation harness with node-level precision, recall and F1, per-attack detection and false alarms.
 
-## M3 Attribution methods — todo (next)
+## M3 Attribution methods — in progress
 
-Port the notebooks' leave-one-out retraining attribution (remove all training events of one executable, retrain, measure the change in the malicious processes' scores), generalised to leave-group-out; then gradient-based methods: TracIn, influence functions (conjugate gradient or LiSSA on the final layers), representer points and TRAK-style random projections. Attribute to graph-aware units (training processes and subgraphs), not only rows.
+- [x] Removal units (`xpids/attribution/units.py`): executables as in the notebooks, single processes, and process trees (a root process with every process it forked) (2026-12-12).
+- [x] Leave-group-out retraining attribution (`xpids/attribution/loo.py`), ported from the notebooks' leave-one-out loop and generalised to any unit, with a retraining-noise floor, and ranking-quality metrics against the planted corruption (`xpids/attribution/quality.py`) (2026-12-12).
+- [x] Experiment: attribution of planted test attacks to training units, 3 detectors, 3 unit kinds, 3 seeds (`research/results/2026-12-12-leave-group-out-attribution/`). For token rarity, attribution ranks corrupted process trees first (AP 0.942 ± 0.028 against chance 0.091, and against 0.447 ± 0.210 for ranking units by their own held-out anomaly score). For the FLASH-style detector it is above chance but below that reference (AP 0.270 ± 0.135 against 0.435 ± 0.030), much of its signal is within retraining noise, and poisoning is not found by either ranking.
+- [ ] Seed-averaged leave-group-out for the FLASH-style detector, to separate data influence from optimisation noise.
+- [ ] TracIn on the GraphSAGE classifier using `loss_and_gradients`.
+- [ ] Influence functions (conjugate gradient or LiSSA on the final layers), representer points and TRAK-style random projections.
+
+Scope: port the notebooks' leave-one-out retraining attribution (remove all training events of one executable, retrain, measure the change in the malicious processes' scores), generalised to leave-group-out; then gradient-based methods: TracIn, influence functions, representer points and TRAK-style random projections. Attribute to graph-aware units (training processes and subgraphs), not only rows.
 
 ## M4 Attribution evaluation — todo
 

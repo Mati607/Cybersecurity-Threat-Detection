@@ -1,0 +1,43 @@
+# Leave-group-out retraining attribution (milestone M3).
+# One benchmark per seed with full camouflage, 5% contaminated and 5% poisoned
+# training processes; each detector's scores of the planted malicious test
+# processes are attributed to training units by exact retraining.
+# The training window is smaller than in configs/flash_detector.toml so that
+# one refit per training process fits the compute budget. All values are synthetic.
+
+seeds = [0, 1, 2]
+output_root = "research/results"
+slug = "leave-group-out-attribution"
+
+[base]
+train_sessions = 60
+test_sessions = 40
+test_attacks = 8
+benign_noise_rate = 0.05
+camouflage = "full"
+contamination_rate = 0.05
+poison_rate = 0.05
+
+[attribution]
+unit_kinds = ["process", "process_tree", "executable"]
+folds = 5
+noise_seeds = [100, 101, 102]
+
+# Notebook architecture and the training settings of configs/flash_detector.toml.
+[detectors.flash]
+kind = "flash"
+[detectors.flash.embedding]
+vector_size = 30
+window = 5
+epochs = 5
+[detectors.flash.classifier]
+hidden = 32
+dropout = 0.5
+epochs = 100
+symmetric = false
+
+[detectors.naive_bayes_type]
+kind = "naive_bayes_type"
+
+[detectors.token_rarity]
+kind = "token_rarity"
