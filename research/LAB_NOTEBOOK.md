@@ -215,3 +215,66 @@ Cost: a token-rarity or naive Bayes refit takes about 3 ms, so all 80 process un
 - Deviation from the notebooks: the notebook ranks executables by the change in a normalised prediction-confidence margin, `(p1 - p2) / p1`; here each detector's anomaly score is used, so that the same code serves all three detectors.
 
 **Next step.** Average FLASH-style refits over a few seeds per unit to lift deltas above the noise floor on a still smaller window, or measure how many seeds that needs; then add TracIn with `xpids/sage.py`'s `loss_and_gradients` and compare it with these exact leave-group-out deltas, which become the ground truth for M4 on small instances.
+
+## 2026-12-14 — TracIn against exact leave-group-out retraining
+
+**Question.** For the FLASH-style detector, can TracIn, which needs no refit, reproduce exact leave-group-out deltas, and how much of those deltas is data influence rather than retraining noise? Does seed averaging, which the 2026-12-12 entry proposed, separate the two?
+
+**Built.**
+- `xpids/sage.py`: `GraphSageClassifier(checkpoint_every=k)` records a `Checkpoint` (parameters, learning rate, Adam's bias-corrected second moment) after every k-th epoch; `at(params)` replays a checkpoint; the loss-gradient helper is now public (`output_loss_gradient`).
+- `xpids/attribution/tracin.py`: TracIn for the classifier. For unit `u` and target `t` it sums, over checkpoints, `w_k * g_u . P_k grad s_t`, where `g_u` is the gradient of `u`'s share of the full-window mean loss, `s_t = 1 - P(true type)` is the target's anomaly score, and `w_k` is the learning rate times the epochs since the previous checkpoint. Three variants: `tracin_cp` (P = identity), `tracin_adam` (P = Adam's step scale `1 / (sqrt(v_hat) + eps)`), `grad_dot_final` (last checkpoint only). The sign matches the leave-group-out convention, so both estimate `s_without_u(t) - s(t)`. A unit's loss terms are the nodes that vanish with it plus its own processes. It sees only the classifier, with gradients in evaluation mode.
+- `xpids/detectors/flash.py`: `FrozenEmbeddingFlash`, a FLASH-style detector whose refits keep the full window's token embedding and retrain only the classifier, the exact reference matching what TracIn can see.
+- `xpids/attribution/loo.py`: `seed_averaged_leave_group_out`, which repeats leave-group-out once per seed and averages the deltas, with per-unit standard errors and the fraction of units resolved beyond two standard errors.
+- `xpids/attribution/agreement.py`: agreement between an estimate and a reference (Pearson and Spearman correlation of units' mean attributions, mean per-target Spearman, top-k overlap, sign agreement).
+- `experiments/tracin_attribution.py`, `configs/tracin_attribution.toml`: the 2026-12-12 corrupted benchmark and detector settings, process and process-tree units, 3 seeds, checkpoints every 10 of 100 epochs, frozen-embedding references with 3 classifier seeds (the first is the seed TracIn replays).
+- Tests: a finite-difference check of the score gradient, a first-order check that one small gradient step on a unit moves a target's score by the TracIn term (relative error below 1e-3), additivity of unit gradients over a partition, hand-checked unit rows, Adam moments, checkpoint weights and agreement values, the exact relation between one-checkpoint TracIn and the final-checkpoint variant, checkpoints equal to shorter fits, and seed averaging of a deterministic detector.
+
+**Commands.**
+```
+light python -m pytest -o addopts= -q tests/xpids
+/usr/bin/time -l light python -m experiments.tracin_attribution --config configs/tracin_attribution.toml
+```
+Load average before the run was 2.35 and free memory 78%, so the experiment ran. Wall time 415 s, peak resident memory 67.6 MB ([env.json](results/2026-12-14-tracin-attribution/env.json), [time_l.txt](results/2026-12-14-tracin-attribution/time_l.txt)), at commit 78cac02 with a clean tree.
+
+**Results** ([metrics.json](results/2026-12-14-tracin-attribution/metrics.json), [agreement.csv](results/2026-12-14-tracin-attribution/agreement.csv), [quality.csv](results/2026-12-14-tracin-attribution/quality.csv)). Synthetic benchmark, 3 seeds, mean ± sample standard deviation, 66 process-tree units and 79 to 81 process units per seed, 20 planted malicious test processes as targets. The full-detector leave-group-out rows reproduce the 2026-12-12 values (process-tree AP 0.270 ± 0.135, process AP 0.271 ± 0.043, held-out reference 0.435 ± 0.030).
+
+Agreement with exact references, process-tree units (Pearson and Spearman over units' mean deltas; top-5 overlap):
+
+| Estimate | Reference | Pearson | Spearman | Top-5 overlap |
+|---|---|---|---|---|
+| tracin_cp | full LGO, one seed | 0.226 ± 0.152 | 0.078 ± 0.087 | 0.267 ± 0.115 |
+| tracin_cp | frozen-embedding LGO, same seed | 0.327 ± 0.150 | 0.106 ± 0.102 | 0.333 ± 0.115 |
+| tracin_cp | frozen-embedding LGO, 3-seed average | 0.464 ± 0.143 | 0.121 ± 0.092 | 0.467 ± 0.115 |
+| tracin_adam | frozen-embedding LGO, 3-seed average | 0.469 ± 0.135 | 0.083 ± 0.107 | 0.467 ± 0.115 |
+| grad_dot_final | frozen-embedding LGO, 3-seed average | 0.241 ± 0.289 | 0.022 ± 0.088 | 0.333 ± 0.306 |
+| full LGO, one seed | frozen-embedding LGO, same seed | 0.136 ± 0.018 | 0.092 ± 0.113 | 0.200 ± 0.346 |
+| frozen LGO, one seed | frozen LGO, another seed (pairwise mean) | 0.137 ± 0.073 | 0.086 ± 0.010 | 0.267 ± 0.067 |
+
+Process units show the same pattern (`tracin_cp` against the 3-seed average: Pearson 0.308 ± 0.105, Spearman 0.137 ± 0.055; one frozen seed against another: 0.119 ± 0.044 and 0.086 ± 0.005). Units whose seed-averaged frozen delta exceeds two standard errors: 0.121 ± 0.158 of process trees (0.045, 0.015 and 0.303 for seeds 0, 1 and 2) and 0.121 ± 0.147 of processes.
+
+Ranking corrupted units first, process trees (chance AP is the fraction of positive units):
+
+| Ranking | Suspect AP | Contaminated AP | Poisoned AP |
+|---|---|---|---|
+| tracin_cp | 0.375 ± 0.089 | 0.861 ± 0.241 | 0.070 ± 0.011 |
+| tracin_adam | 0.398 ± 0.039 | 0.944 ± 0.096 | 0.065 ± 0.009 |
+| grad_dot_final | 0.269 ± 0.206 | 0.537 ± 0.488 | 0.076 ± 0.039 |
+| full LGO, one seed | 0.270 ± 0.135 | 0.501 ± 0.272 | 0.085 ± 0.035 |
+| frozen LGO, one seed | 0.249 ± 0.055 | 0.492 ± 0.158 | 0.069 ± 0.020 |
+| frozen LGO, 3-seed average | 0.468 ± 0.071 | 0.944 ± 0.096 | 0.140 ± 0.068 |
+| held-out self-anomaly | 0.435 ± 0.030 | 0.889 ± 0.192 | 0.117 ± 0.045 |
+| chance | 0.091 | 0.032 | 0.062 |
+
+Cost per seed, process trees: TracIn 0.95 ± 0.10 s for all 66 units and three variants, including the one checkpointed fit; full leave-group-out 36.9 ± 2.4 s; frozen-embedding leave-group-out over 3 seeds 23.1 ± 1.9 s.
+
+**Interpretation and caveats.**
+- Most single-refit leave-group-out deltas of the FLASH-style detector are retraining noise at this scale. Two exact frozen-embedding runs that differ only in the classifier seed agree with each other at Pearson 0.137 ± 0.073 and Spearman 0.086 ± 0.010, and even after averaging three seeds only about 12% of units are resolved beyond two standard errors. Any estimate scored against a single exact refit is therefore scored against mostly noise, which is why the 2026-12-12 FLASH-style leave-group-out ranking was weak.
+- TracIn agrees better with the seed-averaged reference (Pearson 0.464 ± 0.143) than with a single refit from the very trajectory it replays (0.327 ± 0.150), and better than one exact single-seed refit agrees with another (0.137 ± 0.073). One reading, not tested further here, is that the first-order estimate omits the trajectory-specific noise that a refit adds. Part of this comparison is not like for like: the average is over three seeds, so its own noise is smaller than a single seed's.
+- Agreement is in magnitude, not order: Spearman correlations stay at or below 0.14 for every pair. TracIn and the averaged reference agree on the few units with large deltas (top-5 overlap 0.467 ± 0.115) and not on the order of the many units near zero, which is consistent with most units being unresolved.
+- For contaminated process trees, TracIn with Adam scaling and the 3-seed frozen-embedding average have the same mean and spread of AP (0.944 ± 0.096 over 3 seeds, chance 0.032), with TracIn about 24 times cheaper on this benchmark. The held-out self-anomaly reference that uses no attribution reaches 0.889 ± 0.192, so with three seeds these three are not separated.
+- No ranking finds the poisoned trees: the best poisoned AP is 0.140 ± 0.068 (seed-averaged reference) against chance 0.062. The single seeded random ranking at process level happens to reach 0.227 ± 0.136 on poisoned units; it is one draw per seed and shows how wide chance-level fluctuations are with 4 poisoned processes per seed.
+- Full-detector deltas differ from frozen-embedding deltas even with the same seed (Pearson 0.136 ± 0.018), so refitting the token embedding changes the deltas substantially; whether that change is influence through the embedding or further noise is not separated here. TracIn does not model it.
+- Adam scaling changes little here: `tracin_adam` and `tracin_cp` are within one standard deviation of each other on every agreement and quality measure. Using only the final checkpoint gives lower correlation and top-5 overlap with the seed-averaged reference and lower suspect and contaminated AP than summing over checkpoints, with large spreads; it is not lower on every measure (for example poisoned AP, where all methods are near chance).
+- Three seeds, one corruption rate, one checkpoint interval (10 of 100 epochs) and one training window. Dropout is on during training and off in the TracIn gradients.
+
+**Next step.** M4: measure how agreement with the seed-averaged reference changes with the number of reference seeds (to estimate the noise-free ceiling), and with the checkpoint interval; then add influence functions on the final layer and a TRAK-style random projection, and compare cost against fidelity on the same references.

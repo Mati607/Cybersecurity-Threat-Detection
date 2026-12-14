@@ -1,0 +1,32 @@
+\section{Gradient Attribution and the Retraining-Noise Floor}
+\label{sec:tracin}
+
+\paragraph{Method.} Exact leave-group-out retraining (Section~\ref{sec:attribution}) needs one refit per unit. TracIn~\cite{pruthi2020tracin} instead replays training: for unit $u$ and target $t$ it sums, over saved checkpoints $\theta_k$ of the GraphSAGE classifier,
+\begin{equation}
+\hat\delta_{u,t} = \sum_k w_k \, \nabla_\theta L_u(\theta_k)^\top P_k \, \nabla_\theta s_t(\theta_k),
+\end{equation}
+where $L_u$ is $u$'s share of the full-window mean training loss, $s_t$ is $t$'s anomaly score $1 - P(\text{true type})$, and $w_k$ is the learning rate times the number of epochs a checkpoint stands for. Because a gradient step on $u$ lowers $s_t$ by about $w\,\nabla L_u^\top \nabla s_t$, $\hat\delta_{u,t}$ estimates the same quantity as $\delta_{u,t}$. We use $P_k = I$, as in the original method, and, since the classifier is trained with Adam~\cite{kingma2014adam}, also Adam's per-parameter step scale $P_k = \mathrm{diag}(1/(\sqrt{\hat v_k} + \epsilon))$; a third variant uses only the last checkpoint. TracIn sees only the classifier: removing a unit also changes the token embedding and the neighbourhood averages of the remaining nodes. We therefore compare it with two exact references: retraining the whole detector, and retraining only the classifier with the full window's embedding held fixed. For the latter we repeat leave-group-out with three classifier seeds and average the deltas, which also gives a standard error per unit.
+
+\paragraph{Protocol.} The benchmark, detector and targets are those of Section~\ref{sec:attribution}. Checkpoints are taken every 10 of the classifier's 100 epochs. We measure agreement between an estimate and a reference by the Pearson and Spearman correlation of the units' mean deltas over targets and by the overlap of their five highest units, and we rank units by each method to find the planted corruption. Results are over three seeds.
+
+\paragraph{Results.} Table~\ref{tab:tracin} summarises process-tree units. Two exact classifier-only refits that differ only in their seed agree with each other at a Pearson correlation of $0.137 \pm 0.073$, and after averaging three seeds only $0.121 \pm 0.158$ of the units have a mean delta beyond two standard errors. Most single-refit deltas of the FLASH-style detector are thus retraining noise at this scale. TracIn correlates more strongly with the seed-averaged reference ($0.464 \pm 0.143$) than with a single refit from the trajectory it replays ($0.327 \pm 0.150$), but the agreement is in magnitude rather than order: Spearman correlations stay at or below 0.14, so the methods agree on the few units with large deltas, not on the many near zero. For contaminated process trees, Adam-scaled TracIn and the three-seed reference have the same average precision ($0.944 \pm 0.096$, chance 0.032), with TracIn about 24 times cheaper (about 1\,s against 23\,s per seed); the held-out self-anomaly reference reaches $0.889 \pm 0.192$, so the three are not separated with three seeds. No method finds the poisoned trees (best average precision $0.140 \pm 0.068$ against a chance level of 0.062).
+
+\begin{table}[t]
+\centering
+\caption{TracIn against exact leave-group-out (LGO) retraining for the FLASH-style detector, process-tree units, synthetic benchmark (full camouflage, 5\% contamination, 5\% poisoning), mean $\pm$ sample standard deviation over three seeds (\texttt{research/results/2026-12-14-tracin-attribution}). Agreement columns compare units' mean deltas with the three-seed frozen-embedding reference; AP columns rank units to find corrupted (suspect) or contaminated processes. Cost is seconds per seed for all 66 units.}
+\label{tab:tracin}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Method & Pearson & Spearman & Suspect AP & Contam.\ AP & Seconds \\
+\midrule
+TracIn & $0.464 \pm 0.143$ & $0.121 \pm 0.092$ & $0.375 \pm 0.089$ & $0.861 \pm 0.241$ & \multirow{3}{*}{$0.95 \pm 0.10$} \\
+TracIn, Adam-scaled & $0.469 \pm 0.135$ & $0.083 \pm 0.107$ & $0.398 \pm 0.039$ & $0.944 \pm 0.096$ & \\
+Final checkpoint only & $0.241 \pm 0.289$ & $0.022 \pm 0.088$ & $0.269 \pm 0.206$ & $0.537 \pm 0.488$ & \\
+LGO, full detector, one seed & $0.113 \pm 0.064$ & $-0.007 \pm 0.061$ & $0.270 \pm 0.135$ & $0.501 \pm 0.272$ & $36.9 \pm 2.4$ \\
+LGO, frozen embedding, 3 seeds & -- & -- & $0.468 \pm 0.071$ & $0.944 \pm 0.096$ & $23.1 \pm 1.9$ \\
+Held-out self-anomaly & -- & -- & $0.435 \pm 0.030$ & $0.889 \pm 0.192$ & \\
+Chance & -- & -- & 0.091 & 0.032 & \\
+\bottomrule
+\end{tabular}
+\end{table}
