@@ -11,7 +11,7 @@ Status values: todo, in progress, done (with the pull request that finished the 
 | M1 Foundation | in progress |
 | M2 Detector | done (#3; one follow-up item open) |
 | M3 Attribution methods | in progress |
-| M4 Attribution evaluation | todo |
+| M4 Attribution evaluation | in progress |
 | M5 Post-hoc explanations | todo |
 | M6 Applications | todo |
 | M7 Real-data readiness (never run here) | todo |
@@ -43,15 +43,19 @@ Scope: FLASH-style reimplementation following the notebooks (Word2Vec token embe
 - [x] Removal units (`xpids/attribution/units.py`): executables as in the notebooks, single processes, and process trees (a root process with every process it forked) (2026-12-12).
 - [x] Leave-group-out retraining attribution (`xpids/attribution/loo.py`), ported from the notebooks' leave-one-out loop and generalised to any unit, with a retraining-noise floor, and ranking-quality metrics against the planted corruption (`xpids/attribution/quality.py`) (2026-12-12).
 - [x] Experiment: attribution of planted test attacks to training units, 3 detectors, 3 unit kinds, 3 seeds (`research/results/2026-12-12-leave-group-out-attribution/`). For token rarity, attribution ranks corrupted process trees first (AP 0.942 ± 0.028 against chance 0.091, and against 0.447 ± 0.210 for ranking units by their own held-out anomaly score). For the FLASH-style detector it is above chance but below that reference (AP 0.270 ± 0.135 against 0.435 ± 0.030), much of its signal is within retraining noise, and poisoning is not found by either ranking.
-- [ ] Seed-averaged leave-group-out for the FLASH-style detector, to separate data influence from optimisation noise.
-- [ ] TracIn on the GraphSAGE classifier using `loss_and_gradients`.
+- [x] Seed-averaged leave-group-out (`seed_averaged_leave_group_out`) with per-unit standard errors, and frozen-embedding refits of the FLASH-style detector (`FrozenEmbeddingFlash`) that retrain only the classifier (2026-12-14). Measured: with three classifier seeds, about 12% of units are resolved beyond two standard errors.
+- [x] TracIn on the GraphSAGE classifier (`xpids/attribution/tracin.py`): checkpoint replay with plain and Adam-scaled inner products, and a final-checkpoint variant (2026-12-14). Experiment `research/results/2026-12-14-tracin-attribution/`: against the 3-seed frozen-embedding reference, process-tree Pearson 0.464 ± 0.143 but Spearman 0.121 ± 0.092; contaminated-tree AP 0.944 ± 0.096 for Adam-scaled TracIn, the same as the 3-seed reference, at about 1 s instead of 23 s per seed; poisoning is still not found.
 - [ ] Influence functions (conjugate gradient or LiSSA on the final layers), representer points and TRAK-style random projections.
 
 Scope: port the notebooks' leave-one-out retraining attribution (remove all training events of one executable, retrain, measure the change in the malicious processes' scores), generalised to leave-group-out; then gradient-based methods: TracIn, influence functions, representer points and TRAK-style random projections. Attribute to graph-aware units (training processes and subgraphs), not only rows.
 
-## M4 Attribution evaluation — todo
+## M4 Attribution evaluation — in progress
 
-Linear datamodeling score and removal-and-retrain curves against exact leave-one-out on small synthetic instances; cost (wall time, memory) against fidelity.
+- [x] Agreement metrics between an estimate and an exact reference (`xpids/attribution/agreement.py`) and a first fidelity-against-cost comparison of TracIn with single-seed and seed-averaged leave-group-out (2026-12-14).
+- [ ] Agreement as a function of the number of reference seeds and of the TracIn checkpoint interval.
+- [ ] Linear datamodeling score over random subsets, and removal-and-retrain curves.
+
+Scope: linear datamodeling score and removal-and-retrain curves against exact leave-one-out on small synthetic instances; cost (wall time, memory) against fidelity.
 
 ## M5 Post-hoc explanations — todo
 
