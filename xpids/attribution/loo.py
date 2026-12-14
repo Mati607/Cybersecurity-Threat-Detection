@@ -204,3 +204,57 @@ def fraction_above(values: Sequence[float], threshold: float) -> float:
     if not len(values):
         return 0.0
     return float(np.mean(np.abs(np.asarray(values, dtype=float)) > threshold))
+
+
+@dataclass(frozen=True)
+class SeedAveragedAttribution:
+    """Leave-group-out attributions repeated with several training seeds.
+
+    Every seed refits the full window and every reduced window with that
+    seed, so each per-seed delta compares two fits that share their
+    optimisation randomness; averaging over seeds removes the part of a
+    delta that depends on the particular seed. ``mean`` holds the averaged
+    deltas and baselines.
+    """
+
+    seeds: Tuple[int, ...]
+    per_seed: Tuple[AttributionMatrix, ...]
+    mean: AttributionMatrix
+
+    def unit_standard_errors(self, aggregate: Aggregate = Aggregate.MEAN) -> Dict[str, float]:
+        """Standard error over seeds of each unit's aggregated score."""
+        values = np.array([list(m.unit_scores(aggregate).values()) for m in self.per_seed])
+        errors = values.std(axis=0, ddof=1) / np.sqrt(len(self.seeds))
+        return dict(zip(self.mean.units, errors.tolist()))
+
+    def fraction_resolved(self, multiplier: float = 2.0, aggregate: Aggregate = Aggregate.MEAN) -> float:
+        """Fraction of units whose seed-averaged score exceeds ``multiplier`` standard errors in magnitude."""
+        scores = self.mean.unit_scores(aggregate)
+        errors = self.unit_standard_errors(aggregate)
+        if not scores:
+            return 0.0
+        return float(np.mean([abs(scores[u]) > multiplier * errors[u] for u in self.mean.units]))
+
+
+def seed_averaged_leave_group_out(
+    seeded_factory: Callable[[int], DetectorFactory],
+    seeds: Sequence[int],
+    train: ProvenanceGraph,
+    labels: LabelLookup,
+    test: ProvenanceGraph,
+    targets: Sequence[str],
+    units: Sequence[TrainingUnit],
+) -> SeedAveragedAttribution:
+    """:func:`leave_group_out` once per seed, and the average of the per-seed deltas."""
+    if len(seeds) < 2:
+        raise ValueError("need at least two seeds to average")
+    runs = tuple(leave_group_out(seeded_factory(s), train, labels, test, targets, units) for s in seeds)
+    seconds = tuple(float(v) for v in np.sum([r.refit_seconds for r in runs], axis=0))
+    mean = AttributionMatrix(
+        runs[0].units,
+        runs[0].targets,
+        np.mean([r.baseline for r in runs], axis=0),
+        np.mean([r.deltas for r in runs], axis=0),
+        seconds,
+    )
+    return SeedAveragedAttribution(tuple(seeds), runs, mean)

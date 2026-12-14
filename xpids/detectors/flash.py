@@ -63,11 +63,11 @@ class FlashDetector(NodeDetector):
 
     name = "flash"
 
-    def __init__(self, config: FlashConfig = FlashConfig(), name: str = "flash") -> None:
+    def __init__(self, config: FlashConfig = FlashConfig(), name: str = "flash", checkpoint_every: int = 0) -> None:
         self.config = config
         self.name = name
         self.embedding = SkipGramModel(config.embedding)
-        self.classifier = GraphSageClassifier(config.classifier)
+        self.classifier = GraphSageClassifier(config.classifier, checkpoint_every)
 
     def tensors(self, graph: ProvenanceGraph) -> GraphTensors:
         """Features from the fitted embedding, and the edge index, of ``graph``."""
@@ -101,3 +101,28 @@ class FlashDetector(NodeDetector):
         """The notebooks' decision rule: predicted type differs from the true type."""
         predicted = self.type_probabilities(graph).argmax(axis=1)
         return [bool(p != t) for p, t in zip(predicted, graph.class_labels())]
+
+
+class FrozenEmbeddingFlash(FlashDetector):
+    """FLASH-style detector whose token embedding was fitted in advance; ``fit`` trains only the classifier.
+
+    Used to separate a training unit's effect on the classifier from its
+    effect on the embedding: leave-group-out refits of this detector keep the
+    embedding of the full training window, which is the part of the model
+    that classifier-gradient attribution such as TracIn can see.
+
+    Not responsible for: fitting the embedding (pass a fitted
+    :class:`~xpids.embeddings.SkipGramModel`).
+    """
+
+    def __init__(
+        self, config: FlashConfig, embedding: SkipGramModel, name: str = "flash_frozen_embedding"
+    ) -> None:
+        super().__init__(config, name)
+        self.embedding = embedding
+
+    def fit(self, graph: ProvenanceGraph, labels: Sequence[int]) -> "FrozenEmbeddingFlash":
+        check_labels(graph, labels)
+        data = self.tensors(graph)
+        self.classifier.fit(data.features, data.sources, data.targets, labels)
+        return self

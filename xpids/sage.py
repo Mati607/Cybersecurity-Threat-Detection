@@ -22,7 +22,10 @@ it. ``symmetric=True`` adds every reverse edge as an ablation.
 Gradients are computed by hand so that later attribution methods (TracIn,
 influence functions) can use per-node loss gradients without an autograd
 framework; ``tests/xpids/test_sage.py`` checks them against finite
-differences.
+differences. With ``checkpoint_every`` set, :meth:`GraphSageClassifier.fit`
+also keeps the parameters, learning rate and Adam second-moment estimate of
+every ``checkpoint_every``-th epoch, which TracIn
+(:mod:`xpids.attribution.tracin`) replays.
 """
 
 from __future__ import annotations
@@ -143,22 +146,54 @@ class ForwardCache:
     probabilities: np.ndarray
 
 
+@dataclass(frozen=True)
+class Checkpoint:
+    """Parameters after one training epoch, with the optimiser state that applied there.
+
+    ``second_moment`` is Adam's bias-corrected second-moment estimate after
+    the epoch's update, the per-parameter scale by which Adam divided the
+    gradient.
+    """
+
+    epoch: int
+    params: Params
+    learning_rate: float
+    second_moment: Params
+    eps: float
+
+    def preconditioner(self) -> Params:
+        """Adam's per-parameter step scale ``1 / (sqrt(v_hat) + eps)`` at this checkpoint."""
+        return {name: 1.0 / (np.sqrt(value) + self.eps) for name, value in self.second_moment.items()}
+
+
 class GraphSageClassifier:
     """FLASH's two-layer GraphSAGE node classifier, trained full-batch with Adam.
 
     ``predict_proba`` returns the network output (softmax over node types);
     ``loss_and_gradients`` returns the training loss and its gradient with
     respect to every parameter, optionally restricted to a subset of nodes.
+    With ``checkpoint_every > 0``, :meth:`fit` records a :class:`Checkpoint`
+    after every ``checkpoint_every``-th epoch in ``checkpoints``.
 
     Not responsible for: node features (see :mod:`xpids.embeddings`) or
     turning predictions into anomaly scores (see
     :class:`xpids.detectors.flash.FlashDetector`).
     """
 
-    def __init__(self, config: SageConfig = SageConfig()) -> None:
+    def __init__(self, config: SageConfig = SageConfig(), checkpoint_every: int = 0) -> None:
+        if checkpoint_every < 0:
+            raise ValueError("checkpoint_every must be non-negative")
         self.config = config
+        self.checkpoint_every = checkpoint_every
         self.params: Params = {}
         self.loss_history: List[float] = []
+        self.checkpoints: List[Checkpoint] = []
+
+    def at(self, params: Params) -> "GraphSageClassifier":
+        """A classifier with the same configuration and the given parameters (not copied)."""
+        twin = GraphSageClassifier(self.config)
+        twin.params = params
+        return twin
 
     def structure(self, nodes: int, sources: Sequence[int], targets: Sequence[int]) -> GraphStructure:
         """Message edges for a graph, honouring ``config.symmetric``."""
@@ -176,7 +211,7 @@ class GraphSageClassifier:
         y2, norm2 = l2_normalize(agg2 @ p["W_l2"] + p["b_l2"] + h1 @ p["W_r2"])
         return ForwardCache(x, agg1, y1, norm1, mask, h1, agg2, y2, norm2, softmax(y2))
 
-    def _loss_gradient(
+    def output_loss_gradient(
         self, probabilities: np.ndarray, labels: np.ndarray, weights: np.ndarray
     ) -> Tuple[float, np.ndarray]:
         """Weighted cross-entropy loss and its gradient with respect to the pre-softmax output ``y2``."""
@@ -219,7 +254,7 @@ class GraphSageClassifier:
         selected = np.arange(len(label_array)) if nodes is None else np.asarray(nodes, dtype=np.int64)
         weights[selected] = 1.0 / max(len(selected), 1)
         cache = self.forward(x, graph, mask)
-        loss, grad_y2 = self._loss_gradient(cache.probabilities, label_array, weights)
+        loss, grad_y2 = self.output_loss_gradient(cache.probabilities, label_array, weights)
         return loss, self.backward(cache, graph, grad_y2)
 
     def fit(
@@ -232,15 +267,22 @@ class GraphSageClassifier:
         graph = self.structure(len(x), sources, targets)
         adam = AdamState.zeros_like(self.params)
         self.loss_history = []
+        self.checkpoints = []
         keep = 1.0 - cfg.dropout
-        for _ in range(cfg.epochs):
+        for epoch in range(1, cfg.epochs + 1):
             mask = (rng.random((len(x), cfg.hidden)) < keep) / keep
             loss, grads = self.loss_and_gradients(x, graph, labels, mask=mask)
             for name, value in self.params.items():
                 grads[name] = grads[name] + cfg.weight_decay * value
             adam.step(self.params, grads, cfg.learning_rate)
             self.loss_history.append(loss)
+            if self.checkpoint_every and epoch % self.checkpoint_every == 0:
+                self.checkpoints.append(self._checkpoint(epoch, adam))
         return self
+
+    def _checkpoint(self, epoch: int, adam: "AdamState") -> Checkpoint:
+        params = {name: value.copy() for name, value in self.params.items()}
+        return Checkpoint(epoch, params, self.config.learning_rate, adam.second_moment_hat(), adam.eps)
 
     def predict_proba(self, x: np.ndarray, sources: Sequence[int], targets: Sequence[int]) -> np.ndarray:
         """Evaluation-mode network output (softmax over classes), shape ``(nodes, classes)``."""
@@ -262,6 +304,13 @@ class AdamState:
     def zeros_like(cls, params: Params) -> "AdamState":
         """Zero moments shaped like ``params``."""
         return cls({k: np.zeros_like(v) for k, v in params.items()}, {k: np.zeros_like(v) for k, v in params.items()})
+
+    def second_moment_hat(self) -> Params:
+        """Bias-corrected second-moment estimates (copies); zeros before the first step."""
+        if self.steps == 0:
+            return {name: np.zeros_like(value) for name, value in self.second.items()}
+        correction = 1 - self.beta2**self.steps
+        return {name: value / correction for name, value in self.second.items()}
 
     def step(self, params: Params, grads: Params, learning_rate: float) -> None:
         """Update ``params`` in place with bias-corrected Adam."""
