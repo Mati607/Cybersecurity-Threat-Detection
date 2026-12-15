@@ -1,0 +1,9 @@
+unit_kind,solver,relative_error_mean,relative_error_std,seconds_mean,seconds_std
+process,direct,0.000000,0.000000,0.110967,0.012890
+process,cg,0.000000,0.000000,0.123167,0.012134
+process,lissa_100,0.328224,0.125280,0.133067,0.021782
+process,lissa_1000,0.003428,0.003886,0.265533,0.027574
+process_tree,direct,0.000000,0.000000,0.080933,0.038267
+process_tree,cg,0.000000,0.000000,0.090600,0.041211
+process_tree,lissa_100,0.335423,0.126888,0.093033,0.044591
+process_tree,lissa_1000,0.003477,0.004058,0.222667,0.068468
