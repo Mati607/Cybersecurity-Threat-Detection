@@ -1,0 +1,39 @@
+\section{Final-Layer Influence Functions and Representer Points}
+\label{sec:influence}
+
+\paragraph{Method.} TracIn needs training checkpoints. Influence functions~\cite{koh2017influence} and representer points~\cite{yeh2018representer} need only the fitted model. We apply both to the final layer of the GraphSAGE classifier, which, with the first layer held fixed, is a linear model: node $i$'s output before normalisation is $z_i = \Theta^\top \phi_i$, where $\phi_i$ stacks the mean hidden vector of $i$'s in-neighbours, $i$'s own hidden vector and a constant. A node's loss $\ell_i(z_i)$ then has final-layer gradient $\phi_i\,(\partial \ell_i/\partial z_i)^\top$ and Hessian $\phi_i\phi_i^\top \otimes A_i$ with $A_i = \partial^2 \ell_i/\partial z_i^2$, so the Hessian of the weight-decayed training objective,
+\begin{equation}
+H = \frac{1}{N}\sum_i \phi_i\phi_i^\top \otimes A_i + \lambda I,
+\end{equation}
+is assembled from one forward pass (195 parameters for 32 hidden units). All estimates of $\delta_{u,t}$ have the form $g_u^\top P\, \nabla s_t$, where $g_u$ is the gradient of unit $u$'s share of the mean loss: the influence estimate uses $P = (H + \mu I)^{-1}$; a Newton-step variant uses $P = (H - H_u + \mu I)^{-1}$ with $H_u$ the unit's own share of the Hessian, which is the exact change of the minimiser when the objective is quadratic; and the representer estimate reduces to $P = I/\lambda$, because at a stationary point $\Theta = \sum_i \phi_i \alpha_i^\top$ with $\alpha_i = -(\partial \ell_i/\partial z_i)/(\lambda N)$. The representer estimate therefore ranks units exactly as a final-layer gradient inner product does. Because the output is L2-normalised and passed through two softmaxes, $A_i$ is not positive semi-definite; we shift the spectrum of $H$ to be non-negative before adding the damping $\mu$. We also report a stationarity gap, the norm of the objective's final-layer gradient divided by the norm of its weight-decay term, which is zero where the assumptions of both methods hold.
+
+\paragraph{Protocol.} The benchmark, detector, units, targets and three-seed frozen-embedding reference are those of Section~\ref{sec:tracin}. Damping takes the values $10^{-4}$ to $10^{-1}$; the weight decay is $5\times10^{-4}$. Results are over three seeds.
+
+\paragraph{Results.} Table~\ref{tab:influence} summarises process-tree units. On every seed the final-layer Hessian is indefinite (smallest eigenvalue $-0.0073 \pm 0.0037$, largest $1.93 \pm 0.39$) and the stationarity gap is $42.4 \pm 13.4$: after 100 Adam epochs with dropout the classifier is far from a stationary point. Under these conditions no influence, Newton-step or representer variant reaches TracIn's Pearson correlation with the reference (at most $0.267 \pm 0.186$ against $0.469 \pm 0.135$) or its average precision for contaminated process trees (at most $0.635 \pm 0.434$ against $0.944 \pm 0.096$). The spreads are large, so the influence variants are not separated from one another. The representer estimate is close to the gradient inner product over all layers at the final checkpoint in every column, and the influence estimates approach both as damping grows. The Newton step is not better than the first-order estimate. Rank correlation is highest for the influence estimates at small damping ($0.143 \pm 0.145$), but with a spread as large as the mean. Poisoned trees are again not found (best average precision $0.118 \pm 0.034$ among the estimates, chance 0.062). The estimates cost 0.12 to 0.29\,s per seed for all 66 units once the detector is fitted, against 0.39\,s for the TracIn replay and 22\,s for the reference. Conjugate gradient reproduces the direct solve to a relative error of $3\times10^{-9}$; the truncated Neumann series used by LiSSA-style estimators has a relative error of 0.34 after 100 terms and $3.5\times10^{-3}$ after 1000 at damping $10^{-2}$.
+
+\begin{table}[t]
+\centering
+\caption{Final-layer influence functions and representer points against exact leave-group-out (LGO) retraining for the FLASH-style detector, process-tree units, synthetic benchmark (full camouflage, 5\% contamination, 5\% poisoning), mean $\pm$ sample standard deviation over three seeds (\texttt{research/results/2026-12-15-influence-attribution}). Agreement columns compare units' mean deltas with the three-seed frozen-embedding reference; AP columns rank units to find corrupted (suspect) or contaminated processes.}
+\label{tab:influence}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Method & Pearson & Spearman & Suspect AP & Contam.\ AP \\
+\midrule
+Influence, $\mu = 10^{-4}$ & $0.195 \pm 0.231$ & $0.143 \pm 0.145$ & $0.300 \pm 0.085$ & $0.635 \pm 0.434$ \\
+Influence, $\mu = 10^{-3}$ & $0.209 \pm 0.231$ & $0.138 \pm 0.151$ & $0.310 \pm 0.091$ & $0.635 \pm 0.434$ \\
+Influence, $\mu = 10^{-2}$ & $0.254 \pm 0.224$ & $0.054 \pm 0.108$ & $0.312 \pm 0.142$ & $0.534 \pm 0.449$ \\
+Influence, $\mu = 10^{-1}$ & $0.263 \pm 0.278$ & $0.025 \pm 0.091$ & $0.277 \pm 0.182$ & $0.552 \pm 0.465$ \\
+Newton step, $\mu = 10^{-4}$ & $0.120 \pm 0.289$ & $0.091 \pm 0.153$ & $0.229 \pm 0.137$ & $0.432 \pm 0.494$ \\
+Newton step, $\mu = 10^{-2}$ & $0.267 \pm 0.186$ & $0.062 \pm 0.095$ & $0.332 \pm 0.130$ & $0.589 \pm 0.408$ \\
+Representer & $0.209 \pm 0.305$ & $0.013 \pm 0.112$ & $0.268 \pm 0.206$ & $0.536 \pm 0.489$ \\
+Final checkpoint, all layers & $0.241 \pm 0.289$ & $0.022 \pm 0.088$ & $0.269 \pm 0.206$ & $0.537 \pm 0.488$ \\
+TracIn, Adam-scaled & $0.469 \pm 0.135$ & $0.083 \pm 0.107$ & $0.398 \pm 0.039$ & $0.944 \pm 0.096$ \\
+LGO, frozen embedding, 3 seeds & -- & -- & $0.468 \pm 0.071$ & $0.944 \pm 0.096$ \\
+Held-out self-anomaly & -- & -- & $0.435 \pm 0.030$ & $0.889 \pm 0.192$ \\
+Chance & -- & -- & 0.091 & 0.032 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Limitations.} Only the final layer is modelled, the loss keeps its $1/N$ weights where a refit renormalises, and gradients are taken in evaluation mode. Whether influence functions agree with retraining for a classifier trained to a stationary point was not tested.

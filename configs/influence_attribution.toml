@@ -1,0 +1,48 @@
+# Final-layer influence functions and representer points against exact
+# leave-group-out retraining (milestones M3 and M4). The corrupted benchmark
+# and FLASH-style settings of configs/tracin_attribution.toml: full
+# camouflage, 5% contaminated and 5% poisoned training processes, a
+# 60-session training window. All values are synthetic.
+
+seeds = [0, 1, 2]
+output_root = "research/results"
+slug = "influence-attribution"
+
+[base]
+train_sessions = 60
+test_sessions = 40
+test_attacks = 8
+benign_noise_rate = 0.05
+camouflage = "full"
+contamination_rate = 0.05
+poison_rate = 0.05
+
+[attribution]
+unit_kinds = ["process", "process_tree"]
+folds = 5
+# Checkpoints for the TracIn comparison: one after every 10th of 100 epochs.
+checkpoint_every = 10
+# Damping added to the final-layer Hessian after its spectrum is shifted to
+# be non-negative. The classifier's weight decay is 5e-4.
+dampings = [1e-4, 1e-3, 1e-2, 1e-1]
+# Classifier seeds of the frozen-embedding reference, added to the benchmark
+# seed; the first is the seed of the model the estimates are computed from.
+frozen_seed_offsets = [0, 100, 200]
+top_k = 5
+# Iterative solvers are compared with the direct solve at this damping.
+solver_damping = 1e-2
+cg_tolerance = 1e-8
+cg_max_iterations = 0
+lissa_terms = [100, 1000]
+
+[detector]
+kind = "flash"
+[detector.embedding]
+vector_size = 30
+window = 5
+epochs = 5
+[detector.classifier]
+hidden = 32
+dropout = 0.5
+epochs = 100
+symmetric = false
