@@ -10,9 +10,8 @@ answers and costs can be compared on the same system:
 * :attr:`Solver.CG` is the conjugate-gradient method, which needs only
   Hessian-vector products and converges in at most ``n`` steps on a
   positive-definite system of size ``n``;
-* :attr:`Solver.LISSA` is the truncated Neumann series used by LiSSA
-  (Agarwal et al., 2017) and by Koh and Liang (2017) for influence
-  functions: with ``A = H + damping * I`` scaled so that its eigenvalues lie
+* :attr:`Solver.LISSA` is the truncated Neumann series of the LiSSA
+  algorithm, which Koh and Liang (2017) use for influence functions: with ``A = H + damping * I`` scaled so that its eigenvalues lie
   in ``(0, 1]``, ``A^{-1} b = sum_{j >= 0} (I - A)^j b``. The original
   method estimates the Hessian-vector products on random mini-batches; this
   implementation uses exact products, so it is deterministic and its only

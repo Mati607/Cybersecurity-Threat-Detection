@@ -278,3 +278,63 @@ Cost per seed, process trees: TracIn 0.95 ± 0.10 s for all 66 units and three v
 - Three seeds, one corruption rate, one checkpoint interval (10 of 100 epochs) and one training window. Dropout is on during training and off in the TracIn gradients.
 
 **Next step.** M4: measure how agreement with the seed-averaged reference changes with the number of reference seeds (to estimate the noise-free ceiling), and with the checkpoint interval; then add influence functions on the final layer and a TRAK-style random projection, and compare cost against fidelity on the same references.
+
+## 2026-12-15 — Final-layer influence functions and representer points
+
+**Question.** TracIn (2026-12-14) needs training checkpoints. Do influence functions and representer points, which need only the fitted classifier, reproduce the seed-averaged leave-group-out deltas of the FLASH-style detector as well as TracIn does, and do they rank the planted corrupted units first?
+
+**Built.**
+- `xpids/attribution/solvers.py`: `(H + damping I)^{-1} b` by a direct solve, by conjugate gradient, and by the truncated Neumann series that LiSSA-style influence estimators use (here with exact Hessian-vector products, so the only error is truncation).
+- `xpids/attribution/influence.py`: the classifier's final `SAGEConv` layer written as a linear model `z_i = Theta^T phi_i` with `phi_i = [in-neighbour mean of h1, h1_i, 1]`. With the first layer held fixed, a node's final-layer loss gradient is `phi_i (dl_i/dz_i)^T` and its Hessian `phi_i phi_i^T (x) A_i`, where `A_i` is the 3 x 3 Hessian of the node's loss in `z_i` (central differences of the analytic gradient). The Hessian of the regularised objective, `H = (1/N) sum_i phi_i phi_i^T (x) A_i + weight_decay I`, has 195 rows for 32 hidden units and is built from one forward pass. Three estimates of `delta[u, t] = s_without_u(t) - s(t)`, all of the form `g_u^T P grad s_t`: `influence` with `P = (H + shift + damping)^{-1}`; `influence_newton` with `P = (H - H_u + shift_u + damping)^{-1}`, one Newton step on the objective without the unit; `representer` with `P = I / weight_decay`, which follows from the representer decomposition `Theta = sum_i phi_i alpha_i^T` at a stationary point and therefore ranks units exactly as a final-layer gradient inner product does. `HessianDiagnostics` reports the Hessian's extreme eigenvalues, the shift that makes it positive semi-definite, and a stationarity gap (norm of the objective's final-layer gradient over the norm of its weight-decay term; zero where the representer decomposition holds).
+- `experiments/influence_attribution.py`, `configs/influence_attribution.toml`: the 2026-12-14 benchmark, detector, units, targets and 3-seed frozen-embedding reference; influence and Newton estimates at damping 1e-4, 1e-3, 1e-2 and 1e-1, the representer estimate, and Adam-scaled TracIn and the final-checkpoint gradient product for comparison; a comparison of the three solvers at damping 1e-2.
+- Tests: solvers against hand-solved 2 x 2 systems and a scalar Neumann series; the Newton estimate against exact ridge-regression refits (equal to 1e-12, since the objective is quadratic) and a one-parameter example worked by hand; summed per-node gradients against the classifier's own final-layer gradient; the assembled Hessian against finite differences of that gradient; the identity `A_i z_i = -dl_i/dz_i` implied by L2 normalisation; the representer estimate against its kernel form `sum_i alpha_i (phi_i . phi_t)`; conjugate gradient against the direct solve end to end.
+
+**Commands.**
+```
+light python -m pytest -o addopts= -q
+/usr/bin/time -l light python -m experiments.influence_attribution --config configs/influence_attribution.toml
+```
+The load average at the start of the run was 13.39, above the limit, so no experiment was started then; before the experiment it was 2.56 with 77% of memory free, so the experiment ran. Wall time 168 s, peak resident memory 112 MB ([env.json](results/2026-12-15-influence-attribution/env.json), [time_l.txt](results/2026-12-15-influence-attribution/time_l.txt)), at commit 09444f2 with a clean tree.
+
+**Results** ([metrics.json](results/2026-12-15-influence-attribution/metrics.json), [agreement.csv](results/2026-12-15-influence-attribution/agreement.csv), [quality.csv](results/2026-12-15-influence-attribution/quality.csv), [solvers.csv](results/2026-12-15-influence-attribution/solvers.csv)). Synthetic benchmark, 3 seeds, mean ± sample standard deviation, 66 process-tree units and 79 to 81 process units per seed. The TracIn, final-checkpoint, reference and self-anomaly rows reproduce the 2026-12-14 values.
+
+Conditions of the estimates (the same for both unit kinds): the final-layer Hessian is indefinite on every seed, with smallest eigenvalue −0.0073 ± 0.0037 (−0.0115 to −0.0047) and largest 1.93 ± 0.39, so a shift of 0.0073 ± 0.0037 is applied before damping; the weight decay is 5e-4. The stationarity gap is 42.4 ± 13.4 (32.9 to 57.7): after 100 Adam epochs with dropout the final-layer gradient of the objective is about 40 times larger than its weight-decay term, so the model is far from the stationary point that both influence functions and the representer decomposition assume.
+
+Process-tree units. Agreement columns compare units' mean deltas with the 3-seed frozen-embedding reference; AP columns rank units to find the planted corruption.
+
+| Estimate | Pearson | Spearman | Top-5 overlap | Suspect AP | Contaminated AP | Poisoned AP |
+|---|---|---|---|---|---|---|
+| influence, damping 1e-4 | 0.195 ± 0.231 | 0.143 ± 0.145 | 0.333 ± 0.306 | 0.300 ± 0.085 | 0.635 ± 0.434 | 0.076 ± 0.056 |
+| influence, damping 1e-3 | 0.209 ± 0.231 | 0.138 ± 0.151 | 0.333 ± 0.306 | 0.310 ± 0.091 | 0.635 ± 0.434 | 0.084 ± 0.054 |
+| influence, damping 1e-2 | 0.254 ± 0.224 | 0.054 ± 0.108 | 0.333 ± 0.306 | 0.312 ± 0.142 | 0.534 ± 0.449 | 0.118 ± 0.034 |
+| influence, damping 1e-1 | 0.263 ± 0.278 | 0.025 ± 0.091 | 0.333 ± 0.306 | 0.277 ± 0.182 | 0.552 ± 0.465 | 0.078 ± 0.022 |
+| Newton step, damping 1e-4 | 0.120 ± 0.289 | 0.091 ± 0.153 | 0.200 ± 0.346 | 0.229 ± 0.137 | 0.432 ± 0.494 | 0.075 ± 0.053 |
+| Newton step, damping 1e-3 | 0.165 ± 0.230 | 0.141 ± 0.149 | 0.333 ± 0.306 | 0.261 ± 0.120 | 0.494 ± 0.447 | 0.083 ± 0.053 |
+| Newton step, damping 1e-2 | 0.267 ± 0.186 | 0.062 ± 0.095 | 0.400 ± 0.200 | 0.332 ± 0.130 | 0.589 ± 0.408 | 0.117 ± 0.031 |
+| Newton step, damping 1e-1 | 0.263 ± 0.271 | 0.025 ± 0.091 | 0.333 ± 0.306 | 0.277 ± 0.182 | 0.552 ± 0.465 | 0.078 ± 0.022 |
+| representer | 0.209 ± 0.305 | 0.013 ± 0.112 | 0.333 ± 0.306 | 0.268 ± 0.206 | 0.536 ± 0.489 | 0.076 ± 0.037 |
+| grad_dot_final (all layers) | 0.241 ± 0.289 | 0.022 ± 0.088 | 0.333 ± 0.306 | 0.269 ± 0.206 | 0.537 ± 0.488 | 0.076 ± 0.039 |
+| tracin_adam | 0.469 ± 0.135 | 0.083 ± 0.107 | 0.467 ± 0.115 | 0.398 ± 0.039 | 0.944 ± 0.096 | 0.065 ± 0.009 |
+| frozen LGO, one seed | 0.137 ± 0.073 (against another seed) | 0.086 ± 0.010 | 0.267 ± 0.067 | 0.249 ± 0.055 | 0.492 ± 0.158 | 0.069 ± 0.020 |
+| frozen LGO, 3-seed average | reference | reference | reference | 0.468 ± 0.071 | 0.944 ± 0.096 | 0.140 ± 0.068 |
+| held-out self-anomaly | – | – | – | 0.435 ± 0.030 | 0.889 ± 0.192 | 0.117 ± 0.045 |
+| chance | – | – | – | 0.091 | 0.032 | 0.062 |
+
+Process units show the same ordering: Pearson with the 3-seed reference is 0.268 ± 0.117 for `tracin_adam`, between 0.187 ± 0.196 and 0.244 ± 0.227 for influence, between 0.131 ± 0.135 and 0.236 ± 0.217 for the Newton step, and 0.244 ± 0.221 for the representer estimate; contaminated AP is 0.636 ± 0.093 for `tracin_adam`, at most 0.432 ± 0.250 for any influence variant (Newton step, damping 1e-2), 0.462 ± 0.107 for the 3-seed reference and 0.517 ± 0.186 for held-out self-anomaly, against chance 0.079.
+
+Cost per seed for all 66 process-tree units, excluding the one detector fit every estimate needs: influence 0.121 ± 0.026 s, Newton step 0.286 ± 0.032 s, representer 0.120 ± 0.027 s, TracIn replay over 10 checkpoints 0.391 ± 0.020 s, frozen-embedding leave-group-out over 3 seeds 22.1 ± 3.7 s. (The 2026-12-14 TracIn figure of 0.95 s included the checkpointed fit.)
+
+Solvers at damping 1e-2, process-tree units, relative Frobenius error of the influence matrix against the direct solve: conjugate gradient 3.0e-9; Neumann series with 100 terms 0.335, with 1000 terms 3.5e-3.
+
+**Interpretation and caveats.**
+- This is a negative result for final-layer influence functions on this detector. No influence, Newton-step or representer variant matches TracIn's Pearson correlation with the seed-averaged reference (best for process trees 0.267 ± 0.186 against 0.469 ± 0.135) or its top-5 overlap (0.400 ± 0.200 against 0.467 ± 0.115), and none ranks contaminated process trees as well (best AP 0.635 ± 0.434 against 0.944 ± 0.096). The spreads over three seeds are large, so the individual influence variants are not separated from each other.
+- The measured conditions explain why the second-order correction cannot be expected to help: the Hessian is indefinite and the model is far from stationary. With the spectrum shifted and damped, the inverse Hessian is a regularised reweighting of a gradient inner product rather than the curvature at a minimum. Consistent with this, the estimates move towards the plain gradient product as damping grows (at damping 1e-1 the means of influence and the Newton step differ by at most 0.002 in every column of the table), and the representer estimate, which is the final-layer gradient product, has means within 0.035 of the all-layer final-checkpoint product in every column.
+- The one place where curvature appears to matter is rank agreement at small damping: Spearman 0.143 ± 0.145 and 0.138 ± 0.151 at damping 1e-4 and 1e-3 against 0.013 and 0.022 for the two gradient products and 0.083 ± 0.107 for TracIn. The spread is as large as the mean, so this is a pattern to test with more seeds, not a finding.
+- The Newton step, which is exact for a quadratic objective (verified against ridge-regression refits in the tests), is not better than the first-order estimate here; at small damping it is worse on most columns. Subtracting a unit's own share of an indefinite Hessian can move the reduced Hessian further from positive definite.
+- TracIn's advantage is consistent with the stationarity gap: it sums gradient products along the trajectory the model actually followed and does not assume the trajectory ended at a minimum.
+- Poisoning is again found by no method (best poisoned AP 0.118 ± 0.034 among the estimates, 0.140 ± 0.068 for the reference, chance 0.062).
+- Scope: only the final layer (195 of the classifier's parameters), with the first layer and the embedding held fixed; the loss keeps its 1/N weights where a refit renormalises; evaluation-mode gradients; three seeds; one corruption rate and training window. Whether a classifier trained to convergence without dropout satisfies the assumptions, and whether influence then agrees with retraining, was not tested.
+- An exact final-layer reference (re-optimising only the final layer without each unit) would separate the error of the second-order approximation from the error of ignoring the first layer; it is not built yet.
+- The reference for the Neumann-series (LiSSA) solver could not be checked against the arXiv API or Crossref today (the arXiv API returned errors and Crossref returned only near-misses), so it is not in `paper/references.bib`.
+
+**Next step.** Train the classifier to a stationary point (no dropout, more epochs, or a final-layer re-optimisation) and repeat the comparison, to test whether the stationarity gap is what limits influence functions here; then the remaining M4 items (agreement against the number of reference seeds and the TracIn checkpoint interval) and a TRAK-style random projection.
