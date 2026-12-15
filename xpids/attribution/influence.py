@@ -63,12 +63,74 @@ Not responsible for: fitting the detector, or judging attributions (see
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+import time
+from dataclasses import asdict, dataclass, field
+from enum import Enum
+from typing import Dict, List, Sequence
 
 import numpy as np
 
-from xpids.attribution.tracin import GraphInputs
+from xpids.attribution.loo import AttributionMatrix
+from xpids.attribution.solvers import SolverConfig, extreme_eigenvalues, solve
+from xpids.attribution.tracin import GraphInputs, unit_rows
+from xpids.attribution.units import TrainingUnit
+from xpids.detectors.flash import FlashDetector
+from xpids.graph import ProvenanceGraph
 from xpids.sage import GraphSageClassifier, l2_normalize, l2_normalize_backward, softmax, softmax_backward
+
+
+class InfluenceVariant(Enum):
+    """Which matrix stands between a unit's loss gradient and a target's score gradient."""
+
+    INFLUENCE = "influence"
+    NEWTON = "influence_newton"
+    REPRESENTER = "representer"
+
+
+@dataclass(frozen=True)
+class InfluenceConfig:
+    """Damping added to the (spectrum-shifted) Hessian, finite-difference step and linear solver."""
+
+    damping: float = 1e-3
+    hessian_step: float = 1e-5
+    solver: SolverConfig = field(default_factory=SolverConfig)
+
+    def __post_init__(self) -> None:
+        if self.damping < 0 or self.hessian_step <= 0:
+            raise ValueError("damping must be non-negative and hessian_step positive")
+
+
+@dataclass(frozen=True)
+class HessianDiagnostics:
+    """Conditions under which the influence and representer estimates were computed.
+
+    ``min_eigenvalue`` and ``max_eigenvalue`` are those of the final-layer
+    Hessian of the regularised objective; ``shift`` is what was added to make
+    it positive semi-definite before ``damping``. ``stationarity_gap`` is the
+    norm of the objective's final-layer gradient divided by the norm of its
+    weight-decay term: zero at a stationary point, where the representer
+    decomposition holds exactly.
+    """
+
+    parameters: int
+    min_eigenvalue: float
+    max_eigenvalue: float
+    shift: float
+    damping: float
+    weight_decay: float
+    stationarity_gap: float
+
+    def to_dict(self) -> Dict:
+        """Plain-dict form for JSON output."""
+        return asdict(self)
+
+
+@dataclass(frozen=True)
+class InfluenceResult:
+    """Attribution matrices per variant, with the Hessian diagnostics they share."""
+
+    matrices: Dict[InfluenceVariant, AttributionMatrix]
+    diagnostics: HessianDiagnostics
 
 
 @dataclass(frozen=True)
@@ -150,3 +212,165 @@ def loss_hessian(features: np.ndarray, hessians: np.ndarray, rows: np.ndarray, t
     phi = features[rows]
     blocks = np.einsum("nf,ncd,ng->fcgd", phi, hessians[rows], phi, optimize=True)
     return blocks.reshape(size, size) / total
+
+
+def influence_scores(
+    unit_gradients: np.ndarray,
+    target_gradients: np.ndarray,
+    hessian: np.ndarray,
+    damping: float,
+    solver: SolverConfig = SolverConfig(),
+) -> np.ndarray:
+    """First-order influence ``g_u^T (H + damping I)^{-1} grad s_t``, shape ``(units, targets)``."""
+    if len(target_gradients) == 0:
+        return np.zeros((len(unit_gradients), 0))
+    return unit_gradients @ solve(hessian, target_gradients.T, damping, solver)
+
+
+def newton_scores(
+    unit_gradients: np.ndarray,
+    target_gradients: np.ndarray,
+    hessian: np.ndarray,
+    unit_hessians: Sequence[np.ndarray],
+    damping: float,
+) -> np.ndarray:
+    """One Newton step per unit: ``grad s_t^T (H - H_u + shift_u I)^{-1} g_u``.
+
+    ``shift_u`` is ``damping`` plus whatever makes ``H - H_u`` positive
+    semi-definite (zero when it already is). With ``damping = 0`` and a
+    quadratic objective this is the exact change of the minimiser.
+    """
+    out = np.zeros((len(unit_gradients), len(target_gradients)))
+    for row, (gradient, own) in enumerate(zip(unit_gradients, unit_hessians)):
+        reduced = hessian - own
+        shift = damping + max(0.0, -extreme_eigenvalues(reduced)[0])
+        out[row] = target_gradients @ solve(reduced, gradient, shift)
+    return out
+
+
+def representer_scores(unit_gradients: np.ndarray, target_gradients: np.ndarray, weight_decay: float) -> np.ndarray:
+    """Representer-point estimate ``g_u . grad s_t / weight_decay``, shape ``(units, targets)``."""
+    if weight_decay <= 0:
+        raise ValueError("representer points need weight_decay > 0")
+    return unit_gradients @ target_gradients.T / weight_decay
+
+
+def diagnose(
+    hessian: np.ndarray, gradient: np.ndarray, theta: np.ndarray, weight_decay: float, damping: float
+) -> HessianDiagnostics:
+    """:class:`HessianDiagnostics` of the regularised objective at ``theta`` (``gradient`` excludes weight decay)."""
+    low, high = extreme_eigenvalues(hessian)
+    decay = weight_decay * theta
+    decay_norm = float(np.linalg.norm(decay))
+    gap = float(np.linalg.norm(gradient + decay)) / decay_norm if decay_norm > 0 else float("inf")
+    return HessianDiagnostics(len(theta), low, high, max(0.0, -low), damping, weight_decay, gap)
+
+
+@dataclass(frozen=True)
+class LastLayerSystem:
+    """Everything the three estimates share: gradients, Hessians and the rows of each unit.
+
+    ``unit_gradients[u]`` is ``g_u``, ``target_gradients[t]`` is
+    ``grad s_t``, ``hessian`` is the regularised objective's final-layer
+    Hessian, and ``node_hessians`` with ``features`` and ``rows`` rebuild any
+    unit's own share ``H_u``.
+    """
+
+    features: np.ndarray
+    node_hessians: np.ndarray
+    rows: Sequence[np.ndarray]
+    unit_gradients: np.ndarray
+    target_gradients: np.ndarray
+    mean_gradient: np.ndarray
+    hessian: np.ndarray
+
+    def unit_hessians(self) -> List[np.ndarray]:
+        """Each unit's share ``H_u`` of the loss Hessian, in unit order."""
+        total = len(self.features)
+        return [loss_hessian(self.features, self.node_hessians, r, total) for r in self.rows]
+
+
+def target_score_gradients(classifier: GraphSageClassifier, test: GraphInputs, target_rows: np.ndarray) -> np.ndarray:
+    """Final-layer gradient of each target row's anomaly score, one flattened row per target."""
+    view = LastLayerView.of(classifier, test)
+    return view.parameter_gradients(output_score_gradients(view.outputs, view.labels))[target_rows]
+
+
+def build_system(
+    classifier: GraphSageClassifier,
+    train: GraphInputs,
+    test: GraphInputs,
+    rows: Sequence[np.ndarray],
+    target_rows: np.ndarray,
+    hessian_step: float = 1e-5,
+) -> LastLayerSystem:
+    """Gradients and Hessians of ``classifier``'s final layer for the given unit and target rows."""
+    view = LastLayerView.of(classifier, train)
+    total = len(view.labels)
+    node_gradients = view.parameter_gradients(output_loss_gradients(classifier, view.outputs, view.labels)) / total
+    size = node_gradients.shape[1]
+    unit_gradients = np.array([node_gradients[r].sum(axis=0) for r in rows]).reshape(len(rows), size)
+    node_hessians = output_hessians(classifier, view.outputs, view.labels, hessian_step)
+    hessian = loss_hessian(view.features, node_hessians, np.arange(total), total)
+    hessian += classifier.config.weight_decay * np.eye(size)
+    targets = target_score_gradients(classifier, test, target_rows)
+    return LastLayerSystem(
+        view.features, node_hessians, rows, unit_gradients, targets, node_gradients.sum(axis=0), hessian
+    )
+
+
+def estimate(
+    system: LastLayerSystem, variant: InfluenceVariant, diagnostics: HessianDiagnostics, config: InfluenceConfig
+) -> np.ndarray:
+    """One variant's ``(units, targets)`` estimates from a prepared system."""
+    g, s = system.unit_gradients, system.target_gradients
+    match variant:
+        case InfluenceVariant.INFLUENCE:
+            return influence_scores(g, s, system.hessian, diagnostics.shift + config.damping, config.solver)
+        case InfluenceVariant.NEWTON:
+            return newton_scores(g, s, system.hessian, system.unit_hessians(), config.damping)
+        case InfluenceVariant.REPRESENTER:
+            return representer_scores(g, s, diagnostics.weight_decay)
+
+
+def last_layer_influence(
+    detector: FlashDetector,
+    train: ProvenanceGraph,
+    train_labels: Sequence[int],
+    test: ProvenanceGraph,
+    targets: Sequence[str],
+    units: Sequence[TrainingUnit],
+    config: InfluenceConfig = InfluenceConfig(),
+) -> InfluenceResult:
+    """Influence, Newton-step and representer estimates of every unit's leave-group-out delta.
+
+    ``detector`` must already be fitted on ``train``. Each matrix's
+    ``baseline`` holds the fitted detector's target scores and
+    ``refit_seconds`` that variant's time per unit, including the gradients
+    and Hessian all variants share.
+    """
+    classifier = detector.classifier
+    started = time.perf_counter()
+    index = test.node_index()
+    target_rows = np.array([index[uuid] for uuid in targets], dtype=np.int64)
+    system = build_system(
+        classifier,
+        GraphInputs.of(detector, train, train_labels),
+        GraphInputs.of(detector, test, test.class_labels()),
+        [unit_rows(train, unit) for unit in units],
+        target_rows,
+        config.hessian_step,
+    )
+    theta = last_layer_parameters(classifier)
+    diagnostics = diagnose(system.hessian, system.mean_gradient, theta, classifier.config.weight_decay, config.damping)
+    shared = time.perf_counter() - started
+    scores = detector.score_by_node(test)
+    baseline = np.array([scores[uuid] for uuid in targets], dtype=float)
+    ids = tuple(unit.unit_id for unit in units)
+    matrices = {}
+    for variant in InfluenceVariant:
+        started = time.perf_counter()
+        deltas = estimate(system, variant, diagnostics, config)
+        per_unit = (shared + time.perf_counter() - started) / max(len(units), 1)
+        matrices[variant] = AttributionMatrix(ids, tuple(targets), baseline, deltas, (per_unit,) * len(units))
+    return InfluenceResult(matrices, diagnostics)
