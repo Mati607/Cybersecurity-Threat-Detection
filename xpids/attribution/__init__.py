@@ -24,6 +24,7 @@ from xpids.attribution.loo import (
     seed_averaged_leave_group_out,
 )
 from xpids.attribution.quality import RankingQuality, random_scores, ranking_quality, units_from_process_scores
+from xpids.attribution.solvers import Solver, SolverConfig
 from xpids.attribution.tracin import TracInVariant, tracin
 from xpids.attribution.units import TrainingUnit, UnitKind, remove_unit, training_units, units_containing
 
@@ -34,6 +35,8 @@ __all__ = [
     "RankingQuality",
     "RetrainingNoise",
     "SeedAveragedAttribution",
+    "Solver",
+    "SolverConfig",
     "TracInVariant",
     "TrainingUnit",
     "UnitKind",
