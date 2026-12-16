@@ -76,7 +76,7 @@ from xpids.attribution.tracin import GraphInputs, unit_rows
 from xpids.attribution.units import TrainingUnit
 from xpids.detectors.flash import FlashDetector
 from xpids.graph import ProvenanceGraph
-from xpids.sage import GraphSageClassifier, l2_normalize, l2_normalize_backward, softmax, softmax_backward
+from xpids.sage import GraphSageClassifier, softmax, softmax_backward
 
 
 class InfluenceVariant(Enum):
@@ -172,18 +172,18 @@ def last_layer_parameters(classifier: GraphSageClassifier) -> np.ndarray:
 
 def output_loss_gradients(classifier: GraphSageClassifier, outputs: np.ndarray, labels: np.ndarray) -> np.ndarray:
     """Gradient of every node's own loss term with respect to its pre-normalisation output ``z_i``."""
-    y, norms = l2_normalize(outputs)
+    y, norms = classifier.normalize_output(outputs)
     _, grad_y = classifier.output_loss_gradient(softmax(y), labels, np.ones(len(labels)))
-    return l2_normalize_backward(y, norms, grad_y)
+    return classifier.normalize_output_backward(y, norms, grad_y)
 
 
-def output_score_gradients(outputs: np.ndarray, labels: np.ndarray) -> np.ndarray:
+def output_score_gradients(classifier: GraphSageClassifier, outputs: np.ndarray, labels: np.ndarray) -> np.ndarray:
     """Gradient of every node's anomaly score ``1 - P(true type)`` with respect to ``z_i``."""
-    y, norms = l2_normalize(outputs)
+    y, norms = classifier.normalize_output(outputs)
     probabilities = softmax(y)
     grad_p = np.zeros_like(probabilities)
     grad_p[np.arange(len(labels)), labels] = -1.0
-    return l2_normalize_backward(y, norms, softmax_backward(probabilities, grad_p))
+    return classifier.normalize_output_backward(y, norms, softmax_backward(probabilities, grad_p))
 
 
 def output_hessians(
@@ -191,9 +191,9 @@ def output_hessians(
 ) -> np.ndarray:
     """Hessian ``A_i`` of every node's loss term in ``z_i``, shape ``(nodes, classes, classes)``.
 
-    Central differences of the analytic gradient, symmetrised. Because the
-    loss depends on ``z_i`` only through ``z_i / |z_i|``, each ``A_i``
-    satisfies ``A_i z_i = -dl_i/dz_i``.
+    Central differences of the analytic gradient, symmetrised. When the
+    output is L2-normalised the loss depends on ``z_i`` only through
+    ``z_i / |z_i|``, so each ``A_i`` satisfies ``A_i z_i = -dl_i/dz_i``.
     """
     classes = outputs.shape[1]
     hessians = np.zeros((len(outputs), classes, classes))
@@ -206,12 +206,20 @@ def output_hessians(
     return (hessians + hessians.transpose(0, 2, 1)) / 2
 
 
+def weighted_loss_hessian(features: np.ndarray, hessians: np.ndarray, weights: np.ndarray) -> np.ndarray:
+    """``sum_i weights_i phi_i phi_i^T (x) A_i`` as a square matrix over flattened ``Theta``."""
+    size = features.shape[1] * hessians.shape[1]
+    keep = np.flatnonzero(weights)
+    phi = features[keep]
+    blocks = np.einsum("nf,ncd,ng->fcgd", phi * weights[keep, None], hessians[keep], phi, optimize=True)
+    return blocks.reshape(size, size)
+
+
 def loss_hessian(features: np.ndarray, hessians: np.ndarray, rows: np.ndarray, total: int) -> np.ndarray:
     """``(1 / total) sum_{i in rows} phi_i phi_i^T (x) A_i`` as a square matrix over flattened ``Theta``."""
-    size = features.shape[1] * hessians.shape[1]
-    phi = features[rows]
-    blocks = np.einsum("nf,ncd,ng->fcgd", phi, hessians[rows], phi, optimize=True)
-    return blocks.reshape(size, size) / total
+    weights = np.zeros(len(features))
+    weights[np.asarray(rows, dtype=np.int64)] = 1.0 / total
+    return weighted_loss_hessian(features, hessians, weights)
 
 
 def influence_scores(
@@ -293,7 +301,7 @@ class LastLayerSystem:
 def target_score_gradients(classifier: GraphSageClassifier, test: GraphInputs, target_rows: np.ndarray) -> np.ndarray:
     """Final-layer gradient of each target row's anomaly score, one flattened row per target."""
     view = LastLayerView.of(classifier, test)
-    return view.parameter_gradients(output_score_gradients(view.outputs, view.labels))[target_rows]
+    return view.parameter_gradients(output_score_gradients(classifier, view.outputs, view.labels))[target_rows]
 
 
 def build_system(

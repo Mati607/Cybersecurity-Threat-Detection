@@ -6,7 +6,8 @@ This ports the ``GCN`` module of the FLASH notebooks
 units), ReLU and dropout 0.5 between them, and a softmax over the three node
 types. As in the notebook, the training loss applies ``CrossEntropyLoss`` to
 the softmax output, so the softmax is applied twice in the loss; this is
-kept by default (``double_softmax``) and can be switched off for ablations.
+kept by default (``double_softmax``) and can be switched off for ablations,
+as can the final layer's L2 normalisation (``normalize_output``).
 Training uses full-batch Adam (learning rate 0.01, weight decay 5e-4 added to
 the gradient as in ``torch.optim.Adam``) for 100 epochs.
 
@@ -43,7 +44,12 @@ Params = Dict[str, np.ndarray]
 
 @dataclass(frozen=True)
 class SageConfig:
-    """Hyper-parameters of :class:`GraphSageClassifier` (defaults follow the notebooks)."""
+    """Hyper-parameters of :class:`GraphSageClassifier` (defaults follow the notebooks).
+
+    ``normalize_output=False`` drops the final layer's L2 normalisation, an
+    ablation under which the final layer with a single softmax is ordinary
+    multinomial logistic regression on the layer's inputs.
+    """
 
     hidden: int = 32
     classes: int = 3
@@ -53,6 +59,7 @@ class SageConfig:
     epochs: int = 100
     double_softmax: bool = True
     symmetric: bool = False
+    normalize_output: bool = True
     seed: int = 0
 
     def __post_init__(self) -> None:
@@ -208,8 +215,20 @@ class GraphSageClassifier:
             mask = np.ones_like(y1)
         h1 = np.maximum(y1, 0.0) * mask
         agg2 = graph.mean_neighbours(h1)
-        y2, norm2 = l2_normalize(agg2 @ p["W_l2"] + p["b_l2"] + h1 @ p["W_r2"])
+        y2, norm2 = self.normalize_output(agg2 @ p["W_l2"] + p["b_l2"] + h1 @ p["W_r2"])
         return ForwardCache(x, agg1, y1, norm1, mask, h1, agg2, y2, norm2, softmax(y2))
+
+    def normalize_output(self, z: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
+        """The final layer's output transform: :func:`l2_normalize`, or the identity with unit norms."""
+        if self.config.normalize_output:
+            return l2_normalize(z)
+        return z, np.ones((len(z), 1))
+
+    def normalize_output_backward(self, y: np.ndarray, norms: np.ndarray, grad: np.ndarray) -> np.ndarray:
+        """Gradient through :meth:`normalize_output` with output ``y``."""
+        if self.config.normalize_output:
+            return l2_normalize_backward(y, norms, grad)
+        return grad
 
     def output_loss_gradient(
         self, probabilities: np.ndarray, labels: np.ndarray, weights: np.ndarray
@@ -229,7 +248,7 @@ class GraphSageClassifier:
         """Parameter gradients given the gradient at the normalised second-layer output."""
         p = self.params
         grads: Params = {}
-        dz2 = l2_normalize_backward(cache.y2, cache.norm2, grad_y2)
+        dz2 = self.normalize_output_backward(cache.y2, cache.norm2, grad_y2)
         grads["W_l2"], grads["b_l2"], grads["W_r2"] = cache.agg2.T @ dz2, dz2.sum(axis=0), cache.h1.T @ dz2
         dh1 = dz2 @ p["W_r2"].T + graph.mean_neighbours_backward(dz2 @ p["W_l2"].T)
         dy1 = dh1 * cache.mask * (cache.y1 > 0)

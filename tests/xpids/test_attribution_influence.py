@@ -176,7 +176,7 @@ def test_node_gradients_sum_to_the_classifier_loss_gradient(detector, train_inpu
 def test_score_gradients_match_the_final_layer_part_of_tracin_gradients(bench, detector):
     inputs = GraphInputs.of(detector, bench.test, bench.test.class_labels())
     test_view = LastLayerView.of(detector.classifier, inputs)
-    ours = test_view.parameter_gradients(output_score_gradients(test_view.outputs, test_view.labels))
+    ours = test_view.parameter_gradients(output_score_gradients(detector.classifier, test_view.outputs, test_view.labels))
     rows = [0, 3, len(inputs.labels) - 1]
     for row, full in zip(rows, score_gradients(detector.classifier, inputs, rows)):
         assert np.allclose(ours[row], last_layer_slice(detector.classifier, full), atol=1e-12)
@@ -275,7 +275,7 @@ def test_representer_matrix_equals_its_kernel_form(bench, detector, train_inputs
     test_view = LastLayerView.of(classifier, GraphInputs.of(detector, bench.test, bench.test.class_labels()))
     decay, total = SMALL.classifier.weight_decay, len(view.labels)
     alpha = -output_loss_gradients(classifier, view.outputs, view.labels) / (decay * total)
-    score_out = output_score_gradients(test_view.outputs, test_view.labels)
+    score_out = output_score_gradients(detector.classifier, test_view.outputs, test_view.labels)
     index = bench.test.node_index()
     unit, target = units[2], targets[0]
     t = index[target]
