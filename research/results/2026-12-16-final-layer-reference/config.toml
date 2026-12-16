@@ -1,0 +1,62 @@
+# Stationary final layers and an exact final-layer reference for influence
+# functions (milestones M3 and M4). The corrupted benchmark of
+# configs/influence_attribution.toml: full camouflage, 5% contaminated and 5%
+# poisoned training processes, a 60-session training window. Two detectors
+# differ only in the classifier's final layer: the notebooks' L2-normalised
+# layer with two softmaxes, and an ablation without either (a convex final
+# layer). All values are synthetic.
+
+seeds = [0, 1, 2]
+output_root = "research/results"
+slug = "final-layer-reference"
+
+[base]
+train_sessions = 60
+test_sessions = 40
+test_attacks = 8
+benign_noise_rate = 0.05
+camouflage = "full"
+contamination_rate = 0.05
+poison_rate = 0.05
+
+[attribution]
+unit_kinds = ["process", "process_tree"]
+# Damping added to the final-layer Hessian (after any shift that makes it
+# positive semi-definite). The classifier's weight decay is 5e-4. At the
+# convex layer's stationary point the Hessian is positive definite, so 0 is
+# allowed.
+dampings = [0.0, 1e-4, 1e-3, 1e-2]
+# Classifier seeds of the frozen-embedding retraining reference, added to the
+# benchmark seed.
+frozen_seed_offsets = [0, 100, 200]
+top_k = 5
+
+[attribution.newton]
+max_iterations = 50
+gradient_tolerance = 1e-9
+
+[detectors.normalised]
+kind = "flash"
+[detectors.normalised.embedding]
+vector_size = 30
+window = 5
+epochs = 5
+[detectors.normalised.classifier]
+hidden = 32
+dropout = 0.5
+epochs = 100
+symmetric = false
+
+[detectors.convex]
+kind = "flash"
+[detectors.convex.embedding]
+vector_size = 30
+window = 5
+epochs = 5
+[detectors.convex.classifier]
+hidden = 32
+dropout = 0.5
+epochs = 100
+symmetric = false
+normalize_output = false
+double_softmax = false

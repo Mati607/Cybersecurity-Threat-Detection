@@ -1,0 +1,31 @@
+\section{Stationary Final Layers and an Exact Final-Layer Reference}
+\label{sec:final-layer}
+
+\paragraph{Scale invariance.} Section~\ref{sec:influence} found the classifier far from a stationary point of its training objective. For the final layer this has a structural cause. The layer divides its output $z_i = \Theta^\top \phi_i$ by $\lVert z_i \rVert$, and $z_i$ is linear in $\Theta$, so every node's loss satisfies $\ell_i(c\Theta) = \ell_i(\Theta)$ for $c > 0$. Differentiating gives $\nabla \ell \cdot \Theta = 0$ and $H_\ell \Theta = -\nabla \ell$ for the loss $\ell$ and its Hessian $H_\ell$. The weight-decayed objective $\ell(\Theta) + \tfrac{\lambda}{2}\lVert\Theta\rVert^2$ therefore has gradient $\nabla\ell + \lambda\Theta$, a sum of two orthogonal vectors, and no stationary point other than $\Theta = 0$; the stationarity gap of Section~\ref{sec:influence} equals $\sqrt{1 + (\lVert\nabla\ell\rVert / \lambda\lVert\Theta\rVert)^2} \ge 1$ for every $\Theta \neq 0$. Weight decay only changes $\lVert\Theta\rVert$, which changes no prediction, and the representer decomposition cannot hold for this layer.
+
+\paragraph{Method.} We re-optimise only the final layer, with the token embedding and the first layer fixed, by damped Newton steps on the exact final-layer Hessian with an Armijo line search. For the notebooks' layer we minimise the unregularised loss over the sphere $\lVert\Theta\rVert = \text{const}$. As an ablation we also train a detector whose final layer has no normalisation and a single softmax, so that the layer is multinomial logistic regression with weight decay, a strictly convex objective with one minimiser. At that minimiser we define an exact final-layer reference: for each unit $u$, the final layer is re-optimised without $u$'s nodes (the remaining nodes re-weighted to a mean, node features $\phi_i$ held at their full-window values, exactly as in the influence estimates), and $\delta_{u,t}$ is the change in target $t$'s anomaly score. The gap between an estimate and this reference is the error of the second-order approximation alone; the gap between the reference and full retraining is the effect of everything the final layer does not see. Influence, Newton-step and representer estimates are computed at both the Adam-trained parameters and the minimiser, at damping $\mu \in \{0, 10^{-4}, 10^{-3}, 10^{-2}\}$; the full-retraining reference is the three-seed frozen-embedding leave-group-out of Section~\ref{sec:tracin}, with the ablated configuration.
+
+\paragraph{Results.} All values are on the synthetic benchmark of Section~\ref{sec:tracin}, three seeds (\texttt{research/results/2026-12-16-final-layer-reference}). For the notebooks' layer the measured cosine between $\nabla\ell$ and $\Theta$ is below $4\times10^{-17}$ in magnitude on every seed. Newton descent on the unregularised loss did not converge on any seed: the gradient norm grew from $0.045 \pm 0.014$ to $7.6 \pm 11$ while the smallest ratio $\lVert z_i\rVert / (\lVert\phi_i\rVert\,\lVert\Theta\rVert)$ fell from $0.041 \pm 0.026$ to $(2.5 \pm 1.5)\times10^{-5}$: the loss is lowered by driving single nodes' outputs towards the normalisation singularity, so there is no interior minimum. The convex ablation detects as well on this benchmark (process ROC AUC $0.609 \pm 0.012$ against $0.591 \pm 0.056$), reaches its minimiser in six Newton steps (gap $1.2\times10^{-12}$), and has a positive definite final-layer Hessian. Table~\ref{tab:final-layer} summarises process-tree units. At the minimiser with $\mu = 0$, influence functions reproduce the exact final-layer reference with Pearson correlation $0.992 \pm 0.005$ and the Newton step with $0.997 \pm 0.003$; damping degrades both quickly. The exact final-layer reference, however, agrees with full retraining only at $0.476 \pm 0.079$ and finds contaminated process trees with average precision $0.475 \pm 0.098$, against $0.944 \pm 0.096$ for full retraining. Influence at the Adam-trained parameters agrees with full retraining better than at the minimiser ($0.664 \pm 0.180$ against $0.494 \pm 0.086$; contaminated AP $0.944 \pm 0.096$ against $0.567 \pm 0.109$), on every seed. No method finds poisoned trees. Process units show the same pattern.
+
+\paragraph{Discussion.} When its assumptions hold, the second-order approximation is accurate on this layer; what limits final-layer influence on this detector is the restriction to the final layer, which carries less than half of what retraining changes. Because these numbers come from an ablated detector with its own retraining reference, they are not comparable with Table~\ref{tab:influence}.
+
+\begin{table}[t]
+\centering
+\caption{Convex final-layer ablation of the FLASH-style detector, process-tree units, synthetic benchmark (full camouflage, 5\% contamination, 5\% poisoning), mean $\pm$ sample standard deviation over three seeds. Pearson correlation of units' mean deltas with the exact final-layer reference and with three-seed frozen-embedding leave-group-out (LGO) retraining; average precision for contaminated process trees (chance 0.032).}
+\label{tab:final-layer}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Method & vs final-layer exact & vs LGO & Contam.\ AP \\
+\midrule
+Influence at minimiser, $\mu = 0$ & $0.992 \pm 0.005$ & $0.494 \pm 0.086$ & $0.567 \pm 0.109$ \\
+Newton step at minimiser, $\mu = 0$ & $0.997 \pm 0.003$ & $0.484 \pm 0.061$ & $0.483 \pm 0.088$ \\
+Influence at minimiser, $\mu = 10^{-2}$ & $0.726 \pm 0.019$ & $0.232 \pm 0.104$ & $0.208 \pm 0.036$ \\
+Representer at minimiser & $0.576 \pm 0.070$ & $0.139 \pm 0.135$ & $0.180 \pm 0.013$ \\
+Influence at Adam point, $\mu = 0$ & $0.864 \pm 0.095$ & $0.664 \pm 0.180$ & $0.944 \pm 0.096$ \\
+Newton step at Adam point, $\mu = 0$ & $0.842 \pm 0.111$ & $0.702 \pm 0.150$ & $0.944 \pm 0.096$ \\
+Exact final-layer reference & -- & $0.476 \pm 0.079$ & $0.475 \pm 0.098$ \\
+LGO, three-seed average & -- & reference & $0.944 \pm 0.096$ \\
+\bottomrule
+\end{tabular}
+\end{table}

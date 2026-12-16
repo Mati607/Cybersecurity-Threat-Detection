@@ -57,9 +57,10 @@ def numeric_gradient(model, x, graph, labels, nodes, mask, name, index, step=1e-
 
 @pytest.mark.parametrize("double_softmax", [True, False])
 @pytest.mark.parametrize("symmetric", [True, False])
-def test_gradients_match_finite_differences(double_softmax, symmetric):
+@pytest.mark.parametrize("normalize_output", [True, False])
+def test_gradients_match_finite_differences(double_softmax, symmetric, normalize_output):
     rng = np.random.default_rng(7)
-    config = SageConfig(hidden=5, double_softmax=double_softmax, symmetric=symmetric)
+    config = SageConfig(hidden=5, double_softmax=double_softmax, symmetric=symmetric, normalize_output=normalize_output)
     model = GraphSageClassifier(config)
     model.params = init_params(4, config, rng)
     x = rng.normal(size=(7, 4))
@@ -116,3 +117,14 @@ def test_config_validation():
         SageConfig(dropout=1.0)
     with pytest.raises(ValueError):
         SageConfig(classes=1)
+
+
+def test_unnormalised_output_passes_logits_through_unchanged():
+    model = GraphSageClassifier(SageConfig(normalize_output=False))
+    z = np.array([[3.0, 4.0, 0.0], [0.0, 0.0, 0.0]])
+    y, norms = model.normalize_output(z)
+    assert y is z and norms.tolist() == [[1.0], [1.0]]
+    grad = np.array([[1.0, -2.0, 0.5], [0.0, 1.0, 0.0]])
+    assert model.normalize_output_backward(y, norms, grad) is grad
+    normalised = GraphSageClassifier(SageConfig())
+    assert normalised.normalize_output(z)[0][0].tolist() == pytest.approx([0.6, 0.8, 0.0])
