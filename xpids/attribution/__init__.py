@@ -8,7 +8,9 @@ attributions and the retraining-noise floor they must exceed;
 checkpoints without refitting; :mod:`xpids.attribution.influence` estimates
 them from the fitted classifier's final layer with influence functions and
 representer points, using the linear solvers of
-:mod:`xpids.attribution.solvers`; :mod:`xpids.attribution.agreement` compares
+:mod:`xpids.attribution.solvers`; :mod:`xpids.attribution.reoptimise`
+re-optimises the final layer exactly, to a stationary point and without each
+unit, as the reference those estimates approximate; :mod:`xpids.attribution.agreement` compares
 an estimate with an exact reference; :mod:`xpids.attribution.quality`
 judges unit rankings against the benchmark's planted contamination and
 poisoning.
@@ -34,6 +36,15 @@ from xpids.attribution.loo import (
     seed_averaged_leave_group_out,
 )
 from xpids.attribution.quality import RankingQuality, random_scores, ranking_quality, units_from_process_scores
+from xpids.attribution.reoptimise import (
+    NewtonConfig,
+    OptimisationTrace,
+    ReoptimisedAttribution,
+    ScaleDiagnostics,
+    final_layer_leave_group_out,
+    scale_diagnostics,
+    stationary_detector,
+)
 from xpids.attribution.solvers import Solver, SolverConfig
 from xpids.attribution.tracin import TracInVariant, tracin
 from xpids.attribution.units import TrainingUnit, UnitKind, remove_unit, training_units, units_containing
@@ -46,8 +57,12 @@ __all__ = [
     "InfluenceConfig",
     "InfluenceResult",
     "InfluenceVariant",
+    "NewtonConfig",
+    "OptimisationTrace",
     "RankingQuality",
+    "ReoptimisedAttribution",
     "RetrainingNoise",
+    "ScaleDiagnostics",
     "SeedAveragedAttribution",
     "Solver",
     "SolverConfig",
@@ -55,6 +70,7 @@ __all__ = [
     "TrainingUnit",
     "UnitKind",
     "agreement",
+    "final_layer_leave_group_out",
     "fraction_above",
     "labels_from",
     "last_layer_influence",
@@ -63,7 +79,9 @@ __all__ = [
     "ranking_quality",
     "remove_unit",
     "retraining_noise",
+    "scale_diagnostics",
     "seed_averaged_leave_group_out",
+    "stationary_detector",
     "tracin",
     "training_units",
     "units_containing",
