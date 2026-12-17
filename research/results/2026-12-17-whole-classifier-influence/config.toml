@@ -1,0 +1,47 @@
+# Influence functions over every classifier parameter (milestones M3 and M4).
+# The corrupted benchmark of configs/final_layer_reference.toml: full
+# camouflage, 5% contaminated and 5% poisoned training processes, a 60-session
+# training window. One detector, the convex final-layer ablation of
+# 2026-12-16 (no output normalisation, single softmax); its first layer keeps
+# the notebooks' L2 normalisation and ReLU. All values are synthetic.
+
+seeds = [0, 1, 2]
+output_root = "research/results"
+slug = "whole-classifier-influence"
+
+[base]
+train_sessions = 60
+test_sessions = 40
+test_attacks = 8
+benign_noise_rate = 0.05
+camouflage = "full"
+contamination_rate = 0.05
+poison_rate = 0.05
+
+[attribution]
+unit_kinds = ["process", "process_tree"]
+# Damping added after the shift that makes the Hessian positive
+# semi-definite. The classifier's weight decay is 5e-4; the Gauss-Newton
+# matrix is at least that, so damping 0 is allowed for both.
+dampings = [0.0, 1e-3, 1e-2]
+# Classifier seeds of the frozen-embedding retraining reference, added to the
+# benchmark seed.
+frozen_seed_offsets = [0, 100, 200]
+# TracIn checkpoints: every tenth of the 100 Adam epochs.
+checkpoint_every = 10
+top_k = 5
+
+[detector]
+name = "convex"
+kind = "flash"
+[detector.embedding]
+vector_size = 30
+window = 5
+epochs = 5
+[detector.classifier]
+hidden = 32
+dropout = 0.5
+epochs = 100
+symmetric = false
+normalize_output = false
+double_softmax = false

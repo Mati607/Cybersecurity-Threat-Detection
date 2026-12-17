@@ -1,0 +1,32 @@
+\section{Influence over Every Classifier Parameter}
+\label{sec:whole-classifier}
+
+\paragraph{Motivation.} Section~\ref{sec:final-layer} found that the second-order approximation is accurate on a convex final layer, but that the final layer carries less than half of what leave-group-out retraining changes. We therefore extend influence estimates to all $P = 2147$ parameters of the classifier (both \texttt{SAGEConv} layers), with the token embedding held fixed as in the reference.
+
+\paragraph{No stationary point for the notebooks' first layer.} The first \texttt{SAGEConv} layer of the notebooks is also L2-normalised, so the argument of Section~\ref{sec:final-layer} applies to its parameters $W^{(1)}$: the loss satisfies $\ell(cW^{(1)}) = \ell(W^{(1)})$ for $c > 0$, its gradient is orthogonal to $W^{(1)}$, and the weight-decayed objective has no stationary point with $W^{(1)} \neq 0$. This holds for the convex final-layer ablation as well, so the influence estimates below are taken at the Adam-trained parameters, where Section~\ref{sec:final-layer} found final-layer influence closest to retraining. Our implementation also provides an exact whole-classifier reference, which re-optimises every parameter without a unit from a stationary point, for variants without the first layer's normalisation; at benchmark scale it is left to future work.
+
+\paragraph{Method.} Let $L(\theta) = \sum_i w_i \ell_i(\theta) + \tfrac{\lambda}{2}\lVert\theta\rVert^2$ be the classifier's training objective in evaluation mode, with $w_i = 1/N$. We estimate $\delta_{u,t}$ by $\tilde g_u^\top (M + \mu I)^{-1} \nabla s_t$, where $\nabla s_t$ is the gradient of target $t$'s anomaly score and $M$ is either the Hessian of $L$, computed by central differences of the analytic gradient and shifted to be positive semi-definite, or the generalised Gauss-Newton matrix $\sum_i w_i J_i^\top A_i J_i + \lambda I$, with $J_i$ the Jacobian of node $i$'s pre-softmax output and $A_i$ the Hessian of its loss in that output, which is positive definite for a single softmax. Because a refit re-weights the remaining loss terms to a mean, the unit gradient is $\tilde g_u = \tfrac{N}{N-k} g_u + \tfrac{k}{N-k} \lambda\theta$ for a unit with $k$ loss terms, where $g_u$ is the gradient of its share of the loss; at a stationary point this is the exact first-order change. We compare with final-layer influence at $\mu = 0$ (Section~\ref{sec:final-layer}) and with TracIn (Section~\ref{sec:tracin}) on the same detector, the convex final-layer ablation, and against the same reference, three-seed frozen-embedding leave-group-out retraining.
+
+\paragraph{Results.} All values are on the synthetic benchmark of Section~\ref{sec:tracin}, three seeds (\texttt{research/results/2026-12-17-whole-classifier-influence}); Table~\ref{tab:whole-classifier} summarises process-tree units. The measured cosine between the first layer's loss gradient and its parameters is below $2\times10^{-17}$ in magnitude on every seed. At the trained parameters the Hessian has $104 \pm 6$ negative eigenvalues, and influence with the shifted Hessian agrees poorly with retraining (Pearson $0.233 \pm 0.288$ at $\mu = 0$). With the Gauss-Newton matrix, influence over every parameter agrees with retraining at $0.724 \pm 0.152$, against $0.664 \pm 0.180$ for final-layer influence and $0.565 \pm 0.099$ for Adam-scaled TracIn; it is above final-layer influence on each of the three seeds, by 0.03 to 0.09, and it ranks contaminated process trees first on every seed. For single-process units the ordering of the first two is reversed ($0.531 \pm 0.037$ against $0.602 \pm 0.126$), although Gauss-Newton influence still finds contaminated processes with higher average precision ($0.644 \pm 0.029$ against $0.548 \pm 0.090$). The renormalisation of the unit gradient makes no measurable difference at $\lambda = 5\times10^{-4}$. No estimate, and not the reference, finds poisoned units. Gauss-Newton influence costs about $0.01$\,s per unit, about 35 times less than the reference.
+
+\paragraph{Discussion.} On this benchmark, going beyond the final layer helps only with a positive definite curvature: the exact Hessian at a non-stationary point is too indefinite to invert usefully, while the Gauss-Newton matrix improves agreement on process trees by a small margin that is consistent across three seeds. That a smooth estimate ranks the planted contamination better than the three-seed reference it approximates reflects how noisy the reference is (14\% of process-tree deltas are resolved beyond two standard errors), which motivates the agreement-versus-reference-seeds evaluation that follows.
+
+\begin{table}[t]
+\centering
+\caption{Whole-classifier influence on the convex final-layer ablation of the FLASH-style detector, process-tree units, synthetic benchmark (full camouflage, 5\% contamination, 5\% poisoning), mean $\pm$ sample standard deviation over three seeds. Pearson correlation of units' mean deltas with three-seed frozen-embedding leave-group-out (LGO) retraining, average precision for contaminated process trees (chance 0.032), and time per unit.}
+\label{tab:whole-classifier}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Method & Pearson vs LGO & Contam.\ AP & s/unit \\
+\midrule
+Whole classifier, Gauss-Newton, $\mu = 0$ & $0.724 \pm 0.152$ & $1.000 \pm 0.000$ & 0.010 \\
+Whole classifier, Gauss-Newton, $\mu = 10^{-2}$ & $0.734 \pm 0.169$ & $1.000 \pm 0.000$ & 0.010 \\
+Whole classifier, Hessian, $\mu = 0$ & $0.233 \pm 0.288$ & $0.201 \pm 0.170$ & 0.062 \\
+Whole classifier, Hessian, $\mu = 10^{-2}$ & $0.474 \pm 0.029$ & $0.539 \pm 0.404$ & 0.061 \\
+Final layer, $\mu = 0$ & $0.664 \pm 0.180$ & $0.944 \pm 0.096$ & 0.002 \\
+TracIn, Adam-scaled & $0.565 \pm 0.099$ & $0.681 \pm 0.134$ & 0.005 \\
+LGO, three-seed average & reference & $0.944 \pm 0.096$ & 0.357 \\
+\bottomrule
+\end{tabular}
+\end{table}

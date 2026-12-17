@@ -7,7 +7,9 @@ units), ReLU and dropout 0.5 between them, and a softmax over the three node
 types. As in the notebook, the training loss applies ``CrossEntropyLoss`` to
 the softmax output, so the softmax is applied twice in the loss; this is
 kept by default (``double_softmax``) and can be switched off for ablations,
-as can the final layer's L2 normalisation (``normalize_output``).
+as can the final layer's L2 normalisation (``normalize_output``), the first
+layer's L2 normalisation (``normalize_hidden``), and the ReLU, which
+``activation`` can replace by the smooth softplus ``log(1 + e^x)``.
 Training uses full-batch Adam (learning rate 0.01, weight decay 5e-4 added to
 the gradient as in ``torch.optim.Adam``) for 100 epochs.
 
@@ -32,6 +34,7 @@ every ``checkpoint_every``-th epoch, which TracIn
 from __future__ import annotations
 
 from dataclasses import dataclass
+from enum import Enum
 from typing import Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
@@ -42,6 +45,29 @@ NORM_EPS = 1e-12
 Params = Dict[str, np.ndarray]
 
 
+class Activation(Enum):
+    """The non-linearity between the two layers."""
+
+    RELU = "relu"
+    SOFTPLUS = "softplus"
+
+    def apply(self, y: np.ndarray) -> np.ndarray:
+        """The activation of every entry of ``y``."""
+        match self:
+            case Activation.RELU:
+                return np.maximum(y, 0.0)
+            case Activation.SOFTPLUS:
+                return np.logaddexp(0.0, y)
+
+    def derivative(self, y: np.ndarray) -> np.ndarray:
+        """The activation's derivative at every entry of ``y`` (zero at the ReLU's kink)."""
+        match self:
+            case Activation.RELU:
+                return (y > 0).astype(float)
+            case Activation.SOFTPLUS:
+                return 0.5 * (1.0 + np.tanh(0.5 * y))
+
+
 @dataclass(frozen=True)
 class SageConfig:
     """Hyper-parameters of :class:`GraphSageClassifier` (defaults follow the notebooks).
@@ -49,6 +75,10 @@ class SageConfig:
     ``normalize_output=False`` drops the final layer's L2 normalisation, an
     ablation under which the final layer with a single softmax is ordinary
     multinomial logistic regression on the layer's inputs.
+    ``normalize_hidden=False`` drops the first layer's L2 normalisation, so
+    that the loss is no longer invariant to rescaling the first layer's
+    parameters; ``activation`` may be given as an :class:`Activation` or its
+    value (``"relu"``, ``"softplus"``).
     """
 
     hidden: int = 32
@@ -60,9 +90,12 @@ class SageConfig:
     double_softmax: bool = True
     symmetric: bool = False
     normalize_output: bool = True
+    normalize_hidden: bool = True
+    activation: Activation = Activation.RELU
     seed: int = 0
 
     def __post_init__(self) -> None:
+        object.__setattr__(self, "activation", Activation(self.activation))
         if not 0.0 <= self.dropout < 1.0:
             raise ValueError("dropout must be in [0, 1)")
         if self.hidden < 1 or self.classes < 2 or self.epochs < 0:
@@ -210,13 +243,19 @@ class GraphSageClassifier:
         """Forward pass; ``mask`` is the dropout multiplier (all ones in evaluation)."""
         p = self.params
         agg1 = graph.mean_neighbours(x)
-        y1, norm1 = l2_normalize(agg1 @ p["W_l1"] + p["b_l1"] + x @ p["W_r1"])
+        y1, norm1 = self.normalize_hidden(agg1 @ p["W_l1"] + p["b_l1"] + x @ p["W_r1"])
         if mask is None:
             mask = np.ones_like(y1)
-        h1 = np.maximum(y1, 0.0) * mask
+        h1 = self.config.activation.apply(y1) * mask
         agg2 = graph.mean_neighbours(h1)
         y2, norm2 = self.normalize_output(agg2 @ p["W_l2"] + p["b_l2"] + h1 @ p["W_r2"])
         return ForwardCache(x, agg1, y1, norm1, mask, h1, agg2, y2, norm2, softmax(y2))
+
+    def normalize_hidden(self, z: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
+        """The first layer's output transform: :func:`l2_normalize`, or the identity with unit norms."""
+        if self.config.normalize_hidden:
+            return l2_normalize(z)
+        return z, np.ones((len(z), 1))
 
     def normalize_output(self, z: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
         """The final layer's output transform: :func:`l2_normalize`, or the identity with unit norms."""
@@ -251,8 +290,8 @@ class GraphSageClassifier:
         dz2 = self.normalize_output_backward(cache.y2, cache.norm2, grad_y2)
         grads["W_l2"], grads["b_l2"], grads["W_r2"] = cache.agg2.T @ dz2, dz2.sum(axis=0), cache.h1.T @ dz2
         dh1 = dz2 @ p["W_r2"].T + graph.mean_neighbours_backward(dz2 @ p["W_l2"].T)
-        dy1 = dh1 * cache.mask * (cache.y1 > 0)
-        dz1 = l2_normalize_backward(cache.y1, cache.norm1, dy1)
+        dy1 = dh1 * cache.mask * self.config.activation.derivative(cache.y1)
+        dz1 = l2_normalize_backward(cache.y1, cache.norm1, dy1) if self.config.normalize_hidden else dy1
         grads["W_l1"], grads["b_l1"], grads["W_r1"] = cache.agg1.T @ dz1, dz1.sum(axis=0), cache.x.T @ dz1
         return grads
 

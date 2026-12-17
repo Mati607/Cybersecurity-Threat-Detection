@@ -7,6 +7,7 @@ import pytest
 np = pytest.importorskip("numpy")
 
 from xpids.sage import (  # noqa: E402
+    Activation,
     AdamState,
     GraphSageClassifier,
     GraphStructure,
@@ -128,3 +129,46 @@ def test_unnormalised_output_passes_logits_through_unchanged():
     assert model.normalize_output_backward(y, norms, grad) is grad
     normalised = GraphSageClassifier(SageConfig())
     assert normalised.normalize_output(z)[0][0].tolist() == pytest.approx([0.6, 0.8, 0.0])
+
+
+@pytest.mark.parametrize("activation", ["relu", "softplus"])
+def test_gradients_match_finite_differences_without_hidden_normalisation(activation):
+    rng = np.random.default_rng(11)
+    config = SageConfig(hidden=4, double_softmax=False, normalize_output=False, normalize_hidden=False, activation=activation)
+    model = GraphSageClassifier(config)
+    model.params = init_params(3, config, rng)
+    x = rng.normal(size=(6, 3))
+    graph = model.structure(6, [0, 1, 1, 2, 4], [1, 2, 3, 5, 5])
+    labels = [0, 1, 2, 0, 1, 2]
+    mask = (rng.random((6, 4)) < 0.8) / 0.8
+    _, grads = model.loss_and_gradients(x, graph, labels, None, mask)
+    for name, value in model.params.items():
+        for index in [tuple(i) for i in np.ndindex(value.shape)][::2]:
+            expected = numeric_gradient(model, x, graph, labels, None, mask, name, index)
+            assert grads[name][index] == pytest.approx(expected, rel=1e-4, abs=1e-8), (name, index)
+
+
+def test_unnormalised_hidden_layer_passes_activations_through():
+    config = SageConfig(hidden=2, classes=2, normalize_hidden=False, normalize_output=False, double_softmax=False)
+    model = GraphSageClassifier(config)
+    model.params = {
+        "W_l1": np.zeros((1, 2)),
+        "b_l1": np.array([0.0, 0.0]),
+        "W_r1": np.array([[2.0, -3.0]]),
+        "W_l2": np.zeros((2, 2)),
+        "b_l2": np.zeros(2),
+        "W_r2": np.eye(2),
+    }
+    cache = model.forward(np.array([[1.5]]), model.structure(1, [], []))
+    assert cache.h1.tolist() == [[3.0, 0.0]]
+    assert cache.y2.tolist() == [[3.0, 0.0]]
+
+
+def test_softplus_and_its_derivative():
+    y = np.array([-30.0, -1.0, 0.0, 2.0, 40.0])
+    assert Activation.SOFTPLUS.apply(y) == pytest.approx(np.log1p(np.exp(y)))
+    step = 1e-6
+    numeric = (Activation.SOFTPLUS.apply(y + step) - Activation.SOFTPLUS.apply(y - step)) / (2 * step)
+    assert Activation.SOFTPLUS.derivative(y) == pytest.approx(numeric, abs=1e-8)
+    assert Activation.RELU.derivative(y).tolist() == [0.0, 0.0, 0.0, 1.0, 1.0]
+    assert SageConfig(activation="softplus").activation is Activation.SOFTPLUS
