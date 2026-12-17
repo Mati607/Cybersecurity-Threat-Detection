@@ -89,7 +89,8 @@ import numpy as np
 
 from xpids.attribution.loo import AttributionMatrix
 from xpids.attribution.reoptimise import NewtonConfig, OptimisationTrace, ReoptimisedAttribution, newton_minimise
-from xpids.attribution.tracin import GraphInputs, flatten, unit_rows
+from xpids.attribution.solvers import solve
+from xpids.attribution.tracin import GraphInputs, flatten, score_gradients, unit_loss_gradients, unit_rows
 from xpids.attribution.units import TrainingUnit, remove_unit
 from xpids.detectors.flash import FlashDetector
 from xpids.graph import ProvenanceGraph
@@ -428,3 +429,109 @@ def layer_scale(classifier: GraphSageClassifier, train: GraphInputs, names: Sequ
     decay = classifier.config.weight_decay * weights
     gap = float(np.linalg.norm(gradient + decay)) / max(float(np.linalg.norm(decay)), 1e-300)
     return LayerScale(w_norm, g_norm, cosine, gap)
+
+
+@dataclass(frozen=True)
+class CurvatureSystem:
+    """Both curvature matrices of one fitted classifier on its training window, with their spectra.
+
+    ``matrices`` holds the regularised Hessian and the Gauss-Newton matrix
+    at the classifier's parameters, ``diagnostics`` their spectra and the
+    distance from a stationary point, and ``seconds`` each matrix's time.
+    """
+
+    matrices: Dict[Curvature, np.ndarray]
+    diagnostics: Dict[Curvature, CurvatureDiagnostics]
+    seconds: Dict[Curvature, float]
+
+
+def curvature_system(classifier: GraphSageClassifier, train: GraphInputs) -> CurvatureSystem:
+    """The Hessian and Gauss-Newton matrix of the mean-loss objective at ``classifier``'s parameters."""
+    objective = ClassifierObjective.mean(classifier, train)
+    theta = flatten(classifier.params)
+    gradient = objective.value_and_gradient(theta)[1]
+    matrices: Dict[Curvature, np.ndarray] = {}
+    seconds: Dict[Curvature, float] = {}
+    for curvature, build in ((Curvature.HESSIAN, objective.hessian), (Curvature.GAUSS_NEWTON, objective.gauss_newton)):
+        started = time.perf_counter()
+        matrices[curvature] = build(theta)
+        seconds[curvature] = time.perf_counter() - started
+    decay = classifier.config.weight_decay
+    diagnostics = {c: diagnose(m, gradient, theta, decay) for c, m in matrices.items()}
+    return CurvatureSystem(matrices, diagnostics, seconds)
+
+
+def influence_matrix(
+    unit_gradients: np.ndarray, target_gradients: np.ndarray, system: CurvatureSystem, curvature: Curvature, damping: float
+) -> np.ndarray:
+    """``g_u^T (M + shift + damping)^{-1} grad s_t``; ``shift`` makes ``M`` positive semi-definite."""
+    if len(target_gradients) == 0:
+        return np.zeros((len(unit_gradients), 0))
+    shift = max(0.0, -system.diagnostics[curvature].min_eigenvalue)
+    return unit_gradients @ solve(system.matrices[curvature], target_gradients.T, shift + damping)
+
+
+def renormalised_gradients(
+    unit_gradients: np.ndarray, sizes: Sequence[int], total: int, theta: np.ndarray, weight_decay: float
+) -> np.ndarray:
+    """Unit gradients corrected for re-weighting the remaining loss terms to a mean.
+
+    Without ``u``'s ``k`` rows the objective is
+    ``(N / (N - k)) (D - D_u) + (weight_decay / 2) |theta|^2`` with ``D`` the
+    mean loss and ``D_u`` the unit's share. At a stationary point of the full
+    objective (``grad D = -weight_decay * theta``) its gradient is
+    ``-(N / (N - k)) g_u - (k / (N - k)) weight_decay * theta``, so the
+    first-order parameter change is ``H^{-1}`` times
+    ``(N / (N - k)) g_u + (k / (N - k)) weight_decay * theta``.
+    """
+    k = np.asarray(sizes, dtype=float)[:, None]
+    return (total / (total - k)) * unit_gradients + (k / (total - k)) * weight_decay * theta[None, :]
+
+
+def whole_classifier_influence(
+    detector: FlashDetector,
+    train: ProvenanceGraph,
+    train_labels: Sequence[int],
+    test: ProvenanceGraph,
+    targets: Sequence[str],
+    units: Sequence[TrainingUnit],
+    system: CurvatureSystem,
+    dampings: Sequence[float],
+    renormalise: bool = True,
+) -> Dict[Tuple[Curvature, float], AttributionMatrix]:
+    """Influence estimates for both curvature matrices and every damping, keyed ``(curvature, damping)``.
+
+    ``system`` must come from ``detector``'s classifier on ``train``. With
+    ``renormalise`` the unit gradients include the re-weighting of the
+    remaining loss terms to a mean (:func:`renormalised_gradients`), as in
+    every refit; without it each unit keeps its ``1/N`` share, as in
+    :mod:`xpids.attribution.influence`. Each matrix's ``refit_seconds`` is
+    the time of the gradients, the curvature matrix and the solve, shared
+    evenly across units.
+    """
+    classifier = detector.classifier
+    index = test.node_index()
+    started = time.perf_counter()
+    rows = [unit_rows(train, unit) for unit in units]
+    inputs = GraphInputs.of(detector, train, train_labels)
+    unit_grads = unit_loss_gradients(classifier, inputs, rows)
+    if renormalise:
+        theta = flatten(classifier.params)
+        sizes = [len(r) for r in rows]
+        unit_grads = renormalised_gradients(unit_grads, sizes, len(inputs.labels), theta, classifier.config.weight_decay)
+    target_grads = score_gradients(
+        classifier, GraphInputs.of(detector, test, test.class_labels()), [index[uuid] for uuid in targets]
+    )
+    gradient_seconds = time.perf_counter() - started
+    scores = detector.score_by_node(test)
+    baseline = np.array([scores[uuid] for uuid in targets], dtype=float)
+    ids = tuple(unit.unit_id for unit in units)
+    out: Dict[Tuple[Curvature, float], AttributionMatrix] = {}
+    for curvature in Curvature:
+        for damping in dampings:
+            started = time.perf_counter()
+            deltas = influence_matrix(unit_grads, target_grads, system, curvature, damping)
+            spent = gradient_seconds + system.seconds[curvature] + time.perf_counter() - started
+            per_unit = spent / max(len(units), 1)
+            out[(curvature, damping)] = AttributionMatrix(ids, tuple(targets), baseline, deltas, (per_unit,) * len(units))
+    return out

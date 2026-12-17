@@ -11,15 +11,19 @@ from xpids.attribution.tracin import GraphInputs, flatten, unit_rows  # noqa: E4
 from xpids.attribution.units import UnitKind, remove_unit, training_units  # noqa: E402
 from xpids.attribution.whole_classifier import (  # noqa: E402
     ClassifierObjective,
+    Curvature,
     FixedMetric,
     Removal,
     classifier_leave_group_out,
+    curvature_system,
     diagnose,
     fixed_metric_minimise,
     layer_scale,
     mean_weights,
+    renormalised_gradients,
     stationary_detector,
     unflatten,
+    whole_classifier_influence,
     with_parameters,
 )
 from xpids.detectors import FlashConfig, FlashDetector  # noqa: E402
@@ -246,6 +250,16 @@ def test_unnormalised_first_layer_is_not_scale_invariant(bench, labels, smooth):
 # The exact reference and influence at a stationary point
 
 
+def test_curvature_system_at_a_stationary_minimum(bench, labels, smooth):
+    stationary, _ = smooth
+    system = curvature_system(stationary.classifier, GraphInputs.of(stationary, bench.train, labels))
+    for curvature in Curvature:
+        diagnostics = system.diagnostics[curvature]
+        assert diagnostics.min_eigenvalue > 0 and diagnostics.negative_eigenvalues == 0
+        assert diagnostics.stationarity_gap < 1e-6
+        assert system.seconds[curvature] >= 0
+
+
 def test_exact_reference_matches_independent_newton_refits(bench, labels, smooth, setting):
     stationary, _ = smooth
     units, targets = setting
@@ -273,3 +287,39 @@ def test_exact_reference_matches_independent_newton_refits(bench, labels, smooth
             scores = with_parameters(stationary, refit).score_by_node(bench.test)
             expected = [scores[t] - full[t] for t in targets]
             assert result.matrix.deltas[row].tolist() == pytest.approx(expected, abs=1e-8)
+
+
+def test_influence_approximates_the_loss_term_reference_at_a_stationary_minimum(bench, labels, smooth, setting):
+    stationary, _ = smooth
+    units, targets = setting
+    system = curvature_system(stationary.classifier, GraphInputs.of(stationary, bench.train, labels))
+    metric = FixedMetric.of(system.matrices[Curvature.HESSIAN], 1e-6)
+    exact = classifier_leave_group_out(
+        stationary,
+        bench.train,
+        labels,
+        bench.test,
+        targets,
+        units,
+        Removal.LOSS_TERMS,
+        metric,
+        NewtonConfig(max_iterations=200, gradient_tolerance=1e-10),
+    ).matrix.deltas
+    estimates = whole_classifier_influence(stationary, bench.train, labels, bench.test, targets, units, system, [0.0])
+    assert set(estimates) == {(Curvature.HESSIAN, 0.0), (Curvature.GAUSS_NEWTON, 0.0)}
+    hessian = estimates[(Curvature.HESSIAN, 0.0)].deltas
+    assert np.corrcoef(hessian.ravel(), exact.ravel())[0, 1] > 0.95
+    assert np.abs(hessian - exact).max() < 0.2 * np.abs(exact).max()
+    plain = whole_classifier_influence(
+        stationary, bench.train, labels, bench.test, targets, units, system, [0.0], renormalise=False
+    )[(Curvature.HESSIAN, 0.0)].deltas
+    assert np.abs(plain - exact).max() > np.abs(hessian - exact).max()
+    matrix = estimates[(Curvature.HESSIAN, 0.0)]
+    assert matrix.units == tuple(u.unit_id for u in units) and len(set(matrix.refit_seconds)) == 1
+
+
+def test_renormalised_gradients_by_hand():
+    gradients = np.array([[1.0, 2.0], [0.0, -4.0]])
+    corrected = renormalised_gradients(gradients, [1, 2], 4, np.array([10.0, 0.0]), 0.5)
+    # Unit 0: (4/3) g + (1/3) * 0.5 * theta; unit 1: 2 g + 1 * 0.5 * theta.
+    assert corrected.ravel().tolist() == pytest.approx([4 / 3 + 5 / 3, 8 / 3, 5.0, -8.0])

@@ -10,7 +10,9 @@ them from the fitted classifier's final layer with influence functions and
 representer points, using the linear solvers of
 :mod:`xpids.attribution.solvers`; :mod:`xpids.attribution.reoptimise`
 re-optimises the final layer exactly, to a stationary point and without each
-unit, as the reference those estimates approximate; :mod:`xpids.attribution.agreement` compares
+unit, as the reference those estimates approximate;
+:mod:`xpids.attribution.whole_classifier` does both over every classifier
+parameter, with Hessian and Gauss-Newton influence; :mod:`xpids.attribution.agreement` compares
 an estimate with an exact reference; :mod:`xpids.attribution.quality`
 judges unit rankings against the benchmark's planted contamination and
 poisoning.
@@ -48,11 +50,21 @@ from xpids.attribution.reoptimise import (
 from xpids.attribution.solvers import Solver, SolverConfig
 from xpids.attribution.tracin import TracInVariant, tracin
 from xpids.attribution.units import TrainingUnit, UnitKind, remove_unit, training_units, units_containing
+from xpids.attribution.whole_classifier import (
+    Curvature,
+    CurvatureSystem,
+    Removal,
+    classifier_leave_group_out,
+    curvature_system,
+    whole_classifier_influence,
+)
 
 __all__ = [
     "Aggregate",
     "Agreement",
     "AttributionMatrix",
+    "Curvature",
+    "CurvatureSystem",
     "HessianDiagnostics",
     "InfluenceConfig",
     "InfluenceResult",
@@ -60,6 +72,7 @@ __all__ = [
     "NewtonConfig",
     "OptimisationTrace",
     "RankingQuality",
+    "Removal",
     "ReoptimisedAttribution",
     "RetrainingNoise",
     "ScaleDiagnostics",
@@ -70,6 +83,8 @@ __all__ = [
     "TrainingUnit",
     "UnitKind",
     "agreement",
+    "classifier_leave_group_out",
+    "curvature_system",
     "final_layer_leave_group_out",
     "fraction_above",
     "labels_from",
@@ -86,4 +101,5 @@ __all__ = [
     "training_units",
     "units_containing",
     "units_from_process_scores",
+    "whole_classifier_influence",
 ]
