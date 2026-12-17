@@ -1,0 +1,302 @@
+"""Influence functions and an exact re-optimisation reference over all classifier parameters.
+
+On 2026-12-16 influence functions restricted to the final layer reproduced an
+exact re-optimisation of that layer almost perfectly, but the re-optimised
+final layer itself agreed with leave-group-out retraining only at about
+0.48: the restriction to the final layer, not the second-order
+approximation, was the bottleneck. This module lifts the restriction. Its
+objects cover every parameter of :class:`~xpids.sage.GraphSageClassifier`
+(both ``SAGEConv`` layers, 2147 parameters for 30-dimensional features and
+32 hidden units), with the token embedding held fixed as in
+:class:`~xpids.detectors.flash.FrozenEmbeddingFlash`.
+
+**Objective.** :meth:`~xpids.sage.GraphSageClassifier.fit` descends
+``L(theta) = sum_i w_i l_i(theta) + (weight_decay / 2) |theta|^2`` with
+``w_i = 1/N``, on dropout-masked forward passes. :class:`ClassifierObjective`
+is the same objective in evaluation mode (no dropout), with arbitrary node
+weights. Its gradient is the classifier's own backward pass; its Hessian is
+taken by central differences of that gradient, ``2P`` gradient evaluations
+for ``P`` parameters, and symmetrised. The first layer's ReLU makes ``L``
+piecewise smooth, so the Hessian exists almost everywhere and the
+difference quotient averages the two sides of a kink it straddles.
+:meth:`ClassifierObjective.gauss_newton` gives the generalised Gauss-Newton
+matrix ``sum_i w_i J_i^T A_i J_i + weight_decay * I``, with ``J_i`` the
+Jacobian of node ``i``'s pre-softmax output and ``A_i`` the Hessian of its
+loss in that output, which is positive semi-definite whenever every ``A_i``
+is (single softmax with cross-entropy).
+
+**No stationary point for the notebooks' first layer.** The first
+``SAGEConv`` layer is L2-normalised (``normalize=True``), so the loss is
+invariant to rescaling the first layer's parameters, its gradient there is
+orthogonal to them, and weight decay can always lower the objective by
+shrinking them: as for the normalised final layer
+(:mod:`xpids.attribution.reoptimise`), the stationarity gap restricted to
+the first layer is at least 1 (:func:`layer_scale`). A stationary point of
+the whole objective exists only without that normalisation
+(``SageConfig.normalize_hidden=False``), and Newton-type methods converge
+quickly only with a smooth activation (``activation="softplus"``), because
+the ReLU's kinks make the Hessian jump.
+
+**Exact reference.** :func:`classifier_leave_group_out` re-optimises all
+parameters without each unit, warm-started at a stationary point of the
+full-window objective (:func:`stationary_detector`), and records the change
+in each target's anomaly score ``1 - P(true type)``. Two ways to remove a
+unit (:class:`Removal`):
+
+* :attr:`Removal.LOSS_TERMS` drops the unit's loss terms (the rows of
+  :func:`~xpids.attribution.tracin.unit_rows`) and re-weights the rest to a
+  mean, keeping the graph, and so every remaining node's neighbourhood
+  average, as it was. This is the quantity influence functions linearise.
+* :attr:`Removal.GRAPH` removes the unit from the provenance graph
+  (:func:`~xpids.attribution.units.remove_unit`) and recomputes features,
+  edges and labels, exactly as a leave-group-out refit sees it.
+
+Each re-optimisation is a quasi-Newton descent with the full-window Hessian
+as a fixed metric (:func:`fixed_metric_minimise`): the metric is
+factorised once and every unit's descent needs only gradients. It converges
+to the same stationary point as Newton's method, only more slowly when the
+unit's removal changes the curvature much; each unit's
+:class:`~xpids.attribution.reoptimise.OptimisationTrace` records whether the
+gradient tolerance was met.
+
+**Estimates.** With ``g_u`` the gradient of unit ``u``'s share
+``(1/N) sum_{i in u} l_i`` of the loss (:func:`~xpids.attribution.tracin.unit_loss_gradients`)
+and ``grad s_t`` the gradient of target ``t``'s anomaly score, the
+influence estimate of ``delta[u, t] = s_without_u(t) - s(t)`` is
+``g_u^T (M + damping I)^{-1} grad s_t`` with ``M`` the Hessian
+(:attr:`Curvature.HESSIAN`, shifted to be positive semi-definite where it is
+not) or the Gauss-Newton matrix (:attr:`Curvature.GAUSS_NEWTON`). Because
+every refit re-weights the remaining loss terms to a mean, the unit
+gradient is by default corrected for that re-weighting
+(:func:`renormalised_gradients`); the correction is proportional to the
+weight decay times the parameters and grows with the unit's size.
+
+Not responsible for: fitting the detector or the token embedding,
+retraining from scratch (see :mod:`xpids.attribution.loo`), or judging
+attributions (see :mod:`xpids.attribution.agreement` and
+:mod:`xpids.attribution.quality`).
+"""
+
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass
+from enum import Enum
+from typing import Dict, Optional, Tuple
+
+import numpy as np
+
+from xpids.attribution.reoptimise import NewtonConfig, OptimisationTrace
+from xpids.attribution.tracin import GraphInputs, flatten
+from xpids.sage import GraphSageClassifier, Params, softmax
+
+
+class Removal(Enum):
+    """How the exact reference takes a unit out of the training window."""
+
+    LOSS_TERMS = "loss_terms"
+    GRAPH = "graph"
+
+
+class Curvature(Enum):
+    """Which curvature matrix an influence estimate inverts."""
+
+    HESSIAN = "hessian"
+    GAUSS_NEWTON = "gauss_newton"
+
+
+def unflatten(vector: np.ndarray, like: Params) -> Params:
+    """Inverse of :func:`~xpids.attribution.tracin.flatten`: a parameter dict shaped like ``like``."""
+    params: Params = {}
+    offset = 0
+    for name in sorted(like):
+        size = like[name].size
+        params[name] = np.asarray(vector[offset : offset + size], dtype=float).reshape(like[name].shape).copy()
+        offset += size
+    if offset != len(vector):
+        raise ValueError(f"vector has {len(vector)} entries, parameters need {offset}")
+    return params
+
+
+def mean_weights(total: int, removed: np.ndarray) -> np.ndarray:
+    """Weights ``1 / (total - |removed|)`` on every row not in ``removed``, zero on the removed rows."""
+    weights = np.ones(total)
+    weights[np.asarray(removed, dtype=np.int64)] = 0.0
+    kept = weights.sum()
+    if kept == 0:
+        raise ValueError("cannot remove every training node")
+    return weights / kept
+
+
+class ClassifierObjective:
+    """The classifier's regularised training objective in evaluation mode, over all parameters.
+
+    ``theta`` is the flattened parameter vector (sorted parameter names).
+    Satisfies :class:`xpids.attribution.reoptimise.Objective`.
+
+    Not responsible for: dropout (the objective is deterministic) or the
+    token embedding (``inputs`` holds fixed node features).
+    """
+
+    def __init__(
+        self,
+        classifier: GraphSageClassifier,
+        inputs: GraphInputs,
+        weights: np.ndarray,
+        hessian_step: float = 1e-5,
+    ) -> None:
+        if len(weights) != len(inputs.labels):
+            raise ValueError("one weight per node is required")
+        self.classifier = classifier
+        self.inputs = inputs
+        self.weights = np.asarray(weights, dtype=float)
+        self.hessian_step = hessian_step
+
+    @classmethod
+    def mean(
+        cls, classifier: GraphSageClassifier, inputs: GraphInputs, removed: Optional[np.ndarray] = None
+    ) -> "ClassifierObjective":
+        """The mean loss over every node not in ``removed`` (all nodes by default)."""
+        rows = np.array([], dtype=np.int64) if removed is None else removed
+        return cls(classifier, inputs, mean_weights(len(inputs.labels), rows))
+
+    def twin(self, theta: np.ndarray) -> GraphSageClassifier:
+        """The classifier with parameters ``theta``."""
+        return self.classifier.at(unflatten(theta, self.classifier.params))
+
+    def value_and_gradient(self, theta: np.ndarray) -> Tuple[float, np.ndarray]:
+        twin = self.twin(theta)
+        cache = twin.forward(self.inputs.features, self.inputs.structure)
+        loss, grad_y2 = twin.output_loss_gradient(cache.probabilities, self.inputs.labels, self.weights)
+        gradient = flatten(twin.backward(cache, self.inputs.structure, grad_y2))
+        decay = self.classifier.config.weight_decay
+        return loss + 0.5 * decay * float(theta @ theta), gradient + decay * theta
+
+    def hessian(self, theta: np.ndarray) -> np.ndarray:
+        """Central-difference Hessian of the gradient, symmetrised."""
+        size, step = len(theta), self.hessian_step
+        columns = np.zeros((size, size))
+        for j in range(size):
+            offset = np.zeros(size)
+            offset[j] = step
+            plus = self.value_and_gradient(theta + offset)[1]
+            minus = self.value_and_gradient(theta - offset)[1]
+            columns[:, j] = (plus - minus) / (2 * step)
+        return (columns + columns.T) / 2
+
+    def output_jacobians(self, theta: np.ndarray, rows: np.ndarray) -> np.ndarray:
+        """``d y2_i / d theta`` of every row, shape ``(rows, classes, parameters)``."""
+        twin = self.twin(theta)
+        cache = twin.forward(self.inputs.features, self.inputs.structure)
+        classes = cache.y2.shape[1]
+        out = np.zeros((len(rows), classes, len(theta)))
+        for n, row in enumerate(rows):
+            for c in range(classes):
+                seed = np.zeros_like(cache.y2)
+                seed[row, c] = 1.0
+                out[n, c] = flatten(twin.backward(cache, self.inputs.structure, seed))
+        return out
+
+    def output_hessians(self, theta: np.ndarray, rows: np.ndarray, step: float = 1e-5) -> np.ndarray:
+        """Hessian of each row's loss term in its pre-softmax output ``y2_i``, central differences."""
+        twin = self.twin(theta)
+        y2 = twin.forward(self.inputs.features, self.inputs.structure).y2[rows]
+        labels, ones = self.inputs.labels[rows], np.ones(len(rows))
+        classes = y2.shape[1]
+        hessians = np.zeros((len(rows), classes, classes))
+        for c in range(classes):
+            offset = np.zeros(classes)
+            offset[c] = step
+            plus = twin.output_loss_gradient(softmax(y2 + offset), labels, ones)[1]
+            minus = twin.output_loss_gradient(softmax(y2 - offset), labels, ones)[1]
+            hessians[:, :, c] = (plus - minus) / (2 * step)
+        return (hessians + hessians.transpose(0, 2, 1)) / 2
+
+    def gauss_newton(self, theta: np.ndarray) -> np.ndarray:
+        """``sum_i w_i J_i^T A_i J_i + weight_decay * I`` over the rows with non-zero weight."""
+        rows = np.flatnonzero(self.weights)
+        jacobians = self.output_jacobians(theta, rows)
+        hessians = self.output_hessians(theta, rows)
+        matrix = np.einsum("n,ncp,ncd,ndq->pq", self.weights[rows], jacobians, hessians, jacobians, optimize=True)
+        return (matrix + matrix.T) / 2 + self.classifier.config.weight_decay * np.eye(len(theta))
+
+    def retract(self, theta: np.ndarray) -> np.ndarray:
+        return theta
+
+
+@dataclass(frozen=True)
+class FixedMetric:
+    """A symmetric matrix factorised once, with eigenvalues raised to at least ``min_curvature``.
+
+    ``direction(g)`` is ``-M^{-1} g`` for the raised matrix ``M``, which is
+    positive definite, so the direction descends whenever ``g`` is non-zero.
+    """
+
+    eigenvalues: np.ndarray
+    eigenvectors: np.ndarray
+
+    @classmethod
+    def of(cls, matrix: np.ndarray, min_curvature: float) -> "FixedMetric":
+        values, vectors = np.linalg.eigh(matrix)
+        return cls(np.maximum(values, min_curvature), vectors)
+
+    def direction(self, gradient: np.ndarray) -> np.ndarray:
+        return -self.eigenvectors @ ((self.eigenvectors.T @ gradient) / self.eigenvalues)
+
+
+def fixed_metric_minimise(
+    objective: ClassifierObjective, theta: np.ndarray, metric: FixedMetric, config: NewtonConfig = NewtonConfig()
+) -> Tuple[np.ndarray, OptimisationTrace]:
+    """Descent along ``-M^{-1} g`` for a fixed metric ``M``, with an Armijo backtracking line search.
+
+    Stops when the gradient norm is at most ``config.gradient_tolerance``,
+    after ``config.max_iterations`` steps, or when the line search fails.
+    """
+    theta = np.array(theta, dtype=float)
+    value, gradient = objective.value_and_gradient(theta)
+    for iteration in range(config.max_iterations + 1):
+        norm = float(np.linalg.norm(gradient))
+        if norm <= config.gradient_tolerance:
+            return theta, OptimisationTrace(iteration, value, norm, True)
+        if iteration == config.max_iterations:
+            break
+        direction = metric.direction(gradient)
+        slope, t, accepted = float(gradient @ direction), 1.0, None
+        for _ in range(config.max_backtracks):
+            candidate_value, candidate_gradient = objective.value_and_gradient(theta + t * direction)
+            if candidate_value <= value + config.armijo * t * slope:
+                accepted = (theta + t * direction, candidate_value, candidate_gradient)
+                break
+            t *= config.backtrack
+        if accepted is None:
+            break
+        theta, value, gradient = accepted
+    return theta, OptimisationTrace(iteration, value, norm, False)
+
+
+@dataclass(frozen=True)
+class CurvatureDiagnostics:
+    """Spectrum of a curvature matrix and how far the parameters are from a stationary point.
+
+    ``stationarity_gap`` is ``|grad L| / |weight_decay * theta|`` of the full
+    regularised objective: zero at a stationary point.
+    """
+
+    parameters: int
+    min_eigenvalue: float
+    max_eigenvalue: float
+    negative_eigenvalues: int
+    gradient_norm: float
+    stationarity_gap: float
+
+    def to_dict(self) -> Dict:
+        """Plain-dict form for JSON output."""
+        return asdict(self)
+
+
+def diagnose(matrix: np.ndarray, gradient: np.ndarray, theta: np.ndarray, weight_decay: float) -> CurvatureDiagnostics:
+    """:class:`CurvatureDiagnostics` of ``matrix`` with the full objective's ``gradient`` at ``theta``."""
+    values = np.linalg.eigvalsh(matrix)
+    decay = float(np.linalg.norm(weight_decay * theta))
+    norm = float(np.linalg.norm(gradient))
+    gap = norm / decay if decay > 0 else float("inf")
+    return CurvatureDiagnostics(len(theta), float(values[0]), float(values[-1]), int((values < 0).sum()), norm, gap)
