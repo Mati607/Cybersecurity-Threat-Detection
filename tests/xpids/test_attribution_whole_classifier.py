@@ -6,20 +6,27 @@ import pytest
 
 np = pytest.importorskip("numpy")
 
-from xpids.attribution.reoptimise import NewtonConfig  # noqa: E402
-from xpids.attribution.tracin import GraphInputs, flatten  # noqa: E402
+from xpids.attribution.reoptimise import NewtonConfig, newton_minimise  # noqa: E402
+from xpids.attribution.tracin import GraphInputs, flatten, unit_rows  # noqa: E402
+from xpids.attribution.units import UnitKind, remove_unit, training_units  # noqa: E402
 from xpids.attribution.whole_classifier import (  # noqa: E402
     ClassifierObjective,
     FixedMetric,
+    Removal,
+    classifier_leave_group_out,
     diagnose,
     fixed_metric_minimise,
+    layer_scale,
     mean_weights,
+    stationary_detector,
     unflatten,
+    with_parameters,
 )
 from xpids.detectors import FlashConfig, FlashDetector  # noqa: E402
 from xpids.embeddings import SkipGramConfig  # noqa: E402
 from xpids.sage import SageConfig  # noqa: E402
 from xpids.synth import BenchmarkConfig, generate_benchmark  # noqa: E402
+from xpids.truth import Split  # noqa: E402
 
 EMBEDDING = SkipGramConfig(vector_size=6, epochs=1)
 CONVEX = FlashConfig(
@@ -54,6 +61,18 @@ def labels(bench):
 def convex(bench, labels):
     detector = FlashDetector(CONVEX).fit(bench.train, labels)
     return detector, GraphInputs.of(detector, bench.train, labels)
+
+
+@pytest.fixture(scope="module")
+def smooth(bench, labels):
+    detector = FlashDetector(SMOOTH).fit(bench.train, labels)
+    stationary, trace = stationary_detector(detector, bench.train, labels, NewtonConfig(gradient_tolerance=1e-10))
+    return stationary, trace
+
+
+@pytest.fixture(scope="module")
+def setting(bench):
+    return training_units(bench.train, UnitKind.PROCESS_TREE), sorted(bench.truth.malicious_processes(Split.TEST))
 
 
 class Quadratic:
@@ -199,3 +218,58 @@ def test_fixed_metric_converges_with_a_wrong_metric_and_reports_running_out():
     assert trace.converged and theta == pytest.approx([1.0, 1.0], abs=1e-9)
     _, short = fixed_metric_minimise(objective, np.zeros(2), metric, NewtonConfig(max_iterations=2))
     assert not short.converged and short.iterations == 2
+
+
+# Scale invariance of the notebooks' first layer
+
+
+def test_normalised_first_layer_is_scale_invariant(convex):
+    detector, inputs = convex
+    scale = layer_scale(detector.classifier, inputs)
+    assert abs(scale.cosine) < 1e-8
+    assert scale.stationarity_gap >= 1.0
+    classifier = detector.classifier
+    loss = classifier.loss_and_gradients(inputs.features, inputs.structure, inputs.labels)[0]
+    scaled = {n: v * (3.0 if n.endswith("1") else 1.0) for n, v in classifier.params.items()}
+    rescaled = classifier.at(scaled).loss_and_gradients(inputs.features, inputs.structure, inputs.labels)[0]
+    assert rescaled == pytest.approx(loss, rel=1e-12)
+
+
+def test_unnormalised_first_layer_is_not_scale_invariant(bench, labels, smooth):
+    stationary, trace = smooth
+    assert trace.converged
+    scale = layer_scale(stationary.classifier, GraphInputs.of(stationary, bench.train, labels))
+    assert abs(scale.cosine) > 0.5
+    assert scale.stationarity_gap < 1e-6
+
+
+# The exact reference and influence at a stationary point
+
+
+def test_exact_reference_matches_independent_newton_refits(bench, labels, smooth, setting):
+    stationary, _ = smooth
+    units, targets = setting
+    inputs = GraphInputs.of(stationary, bench.train, labels)
+    theta = flatten(stationary.classifier.params)
+    metric = FixedMetric.of(ClassifierObjective.mean(stationary.classifier, inputs).hessian(theta), 1e-6)
+    config = NewtonConfig(max_iterations=200, gradient_tolerance=1e-10)
+    full = stationary.score_by_node(bench.test)
+    observed = dict(zip(bench.train.node_order(), labels))
+    for removal in Removal:
+        result = classifier_leave_group_out(
+            stationary, bench.train, labels, bench.test, targets, units[:3], removal, metric, config
+        )
+        assert result.summary()["converged_fraction"] == 1.0
+        assert result.matrix.baseline.tolist() == pytest.approx([full[t] for t in targets], abs=1e-12)
+        for row, unit in enumerate(units[:3]):
+            if removal is Removal.LOSS_TERMS:
+                objective = ClassifierObjective.mean(stationary.classifier, inputs, unit_rows(bench.train, unit))
+            else:
+                reduced = remove_unit(bench.train, unit)
+                reduced_inputs = GraphInputs.of(stationary, reduced, [observed[u] for u in reduced.node_order()])
+                objective = ClassifierObjective.mean(stationary.classifier, reduced_inputs)
+            refit, trace = newton_minimise(objective, theta, config)
+            assert trace.converged
+            scores = with_parameters(stationary, refit).score_by_node(bench.test)
+            expected = [scores[t] - full[t] for t in targets]
+            assert result.matrix.deltas[row].tolist() == pytest.approx(expected, abs=1e-8)

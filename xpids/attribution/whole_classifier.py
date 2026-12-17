@@ -79,14 +79,20 @@ attributions (see :mod:`xpids.attribution.agreement` and
 
 from __future__ import annotations
 
+import copy
+import time
 from dataclasses import asdict, dataclass
 from enum import Enum
-from typing import Dict, Optional, Tuple
+from typing import Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 
-from xpids.attribution.reoptimise import NewtonConfig, OptimisationTrace
-from xpids.attribution.tracin import GraphInputs, flatten
+from xpids.attribution.loo import AttributionMatrix
+from xpids.attribution.reoptimise import NewtonConfig, OptimisationTrace, ReoptimisedAttribution, newton_minimise
+from xpids.attribution.tracin import GraphInputs, flatten, unit_rows
+from xpids.attribution.units import TrainingUnit, remove_unit
+from xpids.detectors.flash import FlashDetector
+from xpids.graph import ProvenanceGraph
 from xpids.sage import GraphSageClassifier, Params, softmax
 
 
@@ -300,3 +306,125 @@ def diagnose(matrix: np.ndarray, gradient: np.ndarray, theta: np.ndarray, weight
     norm = float(np.linalg.norm(gradient))
     gap = norm / decay if decay > 0 else float("inf")
     return CurvatureDiagnostics(len(theta), float(values[0]), float(values[-1]), int((values < 0).sum()), norm, gap)
+
+
+def detector_inputs(detector: FlashDetector, graph: ProvenanceGraph, observed: Dict[str, int]) -> GraphInputs:
+    """Classifier inputs of ``graph`` under ``detector``'s embedding, labelled from ``observed``."""
+    return GraphInputs.of(detector, graph, [observed[uuid] for uuid in graph.node_order()])
+
+
+def with_parameters(detector: FlashDetector, theta: np.ndarray) -> FlashDetector:
+    """A shallow copy of ``detector`` whose classifier has the flattened parameters ``theta``."""
+    twin = copy.copy(detector)
+    twin.classifier = detector.classifier.at(unflatten(theta, detector.classifier.params))
+    return twin
+
+
+def stationary_detector(
+    detector: FlashDetector, train: ProvenanceGraph, labels: Sequence[int], config: NewtonConfig = NewtonConfig()
+) -> Tuple[FlashDetector, OptimisationTrace]:
+    """``detector`` with every classifier parameter moved to a stationary point of the full-window objective.
+
+    Newton's method from the fitted parameters, with the central-difference
+    Hessian shifted to be positive definite where it is not.
+    """
+    objective = ClassifierObjective.mean(detector.classifier, GraphInputs.of(detector, train, labels))
+    theta, trace = newton_minimise(objective, flatten(detector.classifier.params), config)
+    return with_parameters(detector, theta), trace
+
+
+def target_scores(classifier: GraphSageClassifier, test: GraphInputs, rows: np.ndarray) -> np.ndarray:
+    """Anomaly scores ``1 - P(true type)`` of the target rows."""
+    probabilities = classifier.forward(test.features, test.structure).probabilities
+    return 1.0 - probabilities[rows, test.labels[rows]]
+
+
+def removal_objective(
+    detector: FlashDetector,
+    train: ProvenanceGraph,
+    observed: Dict[str, int],
+    full: GraphInputs,
+    unit: TrainingUnit,
+    removal: Removal,
+) -> ClassifierObjective:
+    """The objective a unit's exact re-optimisation minimises under ``removal``."""
+    match removal:
+        case Removal.LOSS_TERMS:
+            return ClassifierObjective.mean(detector.classifier, full, unit_rows(train, unit))
+        case Removal.GRAPH:
+            reduced = remove_unit(train, unit)
+            return ClassifierObjective.mean(detector.classifier, detector_inputs(detector, reduced, observed))
+
+
+def classifier_leave_group_out(
+    detector: FlashDetector,
+    train: ProvenanceGraph,
+    train_labels: Sequence[int],
+    test: ProvenanceGraph,
+    targets: Sequence[str],
+    units: Sequence[TrainingUnit],
+    removal: Removal,
+    metric: FixedMetric,
+    config: NewtonConfig = NewtonConfig(),
+) -> ReoptimisedAttribution:
+    """Exact deltas ``s_{-u}(t) - s(t)`` from re-optimising every classifier parameter without each unit.
+
+    ``detector``'s classifier should be stationary on ``train`` (see
+    :func:`stationary_detector`); its parameters are every unit's starting
+    point and its scores the baseline. ``metric`` is usually the full-window
+    Hessian there. ``refit_seconds`` holds each unit's re-optimisation time.
+    """
+    observed = dict(zip(train.node_order(), train_labels))
+    full = GraphInputs.of(detector, train, train_labels)
+    test_inputs = GraphInputs.of(detector, test, test.class_labels())
+    index = test.node_index()
+    rows = np.array([index[uuid] for uuid in targets], dtype=np.int64)
+    theta = flatten(detector.classifier.params)
+    baseline = target_scores(detector.classifier, test_inputs, rows)
+    deltas = np.zeros((len(units), len(targets)))
+    seconds: List[float] = []
+    traces: List[OptimisationTrace] = []
+    for u, unit in enumerate(units):
+        started = time.perf_counter()
+        objective = removal_objective(detector, train, observed, full, unit, removal)
+        reduced, trace = fixed_metric_minimise(objective, theta, metric, config)
+        deltas[u] = target_scores(objective.twin(reduced), test_inputs, rows) - baseline
+        seconds.append(time.perf_counter() - started)
+        traces.append(trace)
+    ids = tuple(unit.unit_id for unit in units)
+    return ReoptimisedAttribution(AttributionMatrix(ids, tuple(targets), baseline, deltas, tuple(seconds)), traces)
+
+
+FIRST_LAYER = ("W_l1", "W_r1", "b_l1")
+
+
+@dataclass(frozen=True)
+class LayerScale:
+    """Whether the loss is invariant to rescaling one layer, and what that does to weight decay.
+
+    ``cosine`` is between the layer's mean-loss gradient (without weight
+    decay) and its parameters: zero when the loss is invariant to rescaling
+    them. ``stationarity_gap`` is ``|g + weight_decay * w| / |weight_decay * w|``
+    restricted to the layer, which is at least 1 whenever ``cosine`` is zero.
+    """
+
+    parameter_norm: float
+    gradient_norm: float
+    cosine: float
+    stationarity_gap: float
+
+    def to_dict(self) -> Dict:
+        """Plain-dict form for JSON output."""
+        return asdict(self)
+
+
+def layer_scale(classifier: GraphSageClassifier, train: GraphInputs, names: Sequence[str] = FIRST_LAYER) -> LayerScale:
+    """:class:`LayerScale` of the parameters ``names`` (the first layer by default)."""
+    _, grads = classifier.loss_and_gradients(train.features, train.structure, train.labels)
+    weights = np.concatenate([classifier.params[n].ravel() for n in names])
+    gradient = np.concatenate([grads[n].ravel() for n in names])
+    w_norm, g_norm = float(np.linalg.norm(weights)), float(np.linalg.norm(gradient))
+    cosine = float(gradient @ weights) / max(w_norm * g_norm, 1e-300)
+    decay = classifier.config.weight_decay * weights
+    gap = float(np.linalg.norm(gradient + decay)) / max(float(np.linalg.norm(decay)), 1e-300)
+    return LayerScale(w_norm, g_norm, cosine, gap)
