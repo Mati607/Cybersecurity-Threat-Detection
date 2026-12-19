@@ -504,3 +504,51 @@ The 50% datamodel also ranks contaminated trees first on every seed (AP 1.000; c
 - Scope: one benchmark configuration, process-tree units only, three seeds, 40 evaluation subsets per fraction, embedding fixed in every refit.
 
 **Next step.** TRAK-style random projections (milestone M3), evaluated directly with today's LDS harness; then agreement as a function of the number of reference seeds, and the first M6 experiment: cleaning the training window with these rankings and measuring detection and false alarms on held-out attacks.
+
+## 2026-12-19 — TRAK-style random-projection attribution
+
+**Question.** TRAK was the last gradient-based method on the M3 list. On the corrupted benchmark and convex final-layer detector of 2026-12-18, how well do TRAK estimates (random projections of per-node margin gradients, a Newton step of the logistic regression on them, averaged over an ensemble of refits) predict retraining on random subsets of the process trees, measured by the linear datamodeling score (LDS) on the same held-out subsets as the earlier estimates? How do the projection dimension, the ensemble size, TRAK's `1 - p` re-weighting, the Gram weighting and the damping matter?
+
+**Built.**
+- `xpids/attribution/margins.py`: correct-class margins `log p[y] - log(1 - p[y])` of the GraphSAGE classifier, their closed-form gradient with respect to the pre-softmax output, `d s / d f = -p (1 - p)` for the anomaly score `s = 1 - p[y]`, and per-node parameter gradients of the margin (one backward pass through the whole graph per node).
+- `xpids/attribution/trak.py`: `TrakConfig` (projection dimension, 0 for none; ensemble size; the `1 - p` re-weighting; uniform Gram matrix as in TRAK or the logistic regression's Fisher weighting `p (1 - p)`; damping relative to the Gram matrix's mean diagonal entry or absolute), Gaussian projections with one seed per ensemble member, the kernel `psi_t^T (Phi^T W Phi + lambda I)^{-1} phi_i`, ensemble averaging of the kernel and of `1 - p` taken separately as in the original method, unit sums over the nodes a unit's removal takes away, conversion to anomaly-score deltas, and `trak`, which applies all of it to a `TrakEnsemble` of the explained detector plus classifier-only refits that share its token embedding. TRAK's soft-thresholding step is not implemented.
+- `experiments/trak_attribution.py`, `configs/trak_attribution.toml`: every estimate of 2026-12-18, a grid of projection dimensions (16, 32, 64, 128, 512, none) by ensemble sizes (1, 3, 5), and ablations of a primary setting fixed in the configuration before the run (k = 64, 5 models, re-weighting on, uniform Gram, relative damping 1e-3): no re-weighting, Fisher weighting, and dampings 1e-6, 1e-2 and 1e-1. The ensemble's refits use classifier seed offsets 900 to 1200, which no other part of the comparison uses. LDS is measured on the 2026-12-18 evaluation subsets only (same design seed, rows 60 to 99, same refit seeds); agreement with the 3-seed leave-group-out reference, ranking quality against the planted corruption, cost per unit, and a removal-and-retrain curve for the primary setting with the 2026-12-18 curve seeds.
+- Tests with hand-computed values: margins and their output gradient by hand and against finite differences, the loss-gradient identity `p - e_y = -(1 - p[y]) d f / d y2` under a single softmax, per-node parameter gradients against finite differences of the classifier; the kernel, re-weighting, ensemble averaging (mean kernel times mean `q`, which differs from the mean of the products) and Fisher weighting on 2-by-2 examples; a square projection reproducing the unprojected scores exactly without damping; on an L2-regularised logistic regression, Fisher-weighted TRAK against exact leave-one-out refits (correlation above 0.999 with 200 examples, and the largest error shrinking by more than half from 60 to 200 examples); the detector-level estimate against a computation by hand from the margin gradients; and a check that the experiment reproduces the datamodeling-score experiment's LDS values for the shared estimates exactly.
+
+**Commands.**
+```
+light python -m pytest -o addopts= -q
+/usr/bin/time -l light python -m experiments.trak_attribution --config configs/trak_attribution.toml
+```
+Load average 1.22 and 77% of memory free before the experiment. Wall time 195 s, peak resident memory 388 MB ([env.json](results/2026-12-19-trak-attribution/env.json), [time_l.txt](results/2026-12-19-trak-attribution/time_l.txt)), at commit d04d9cd with a clean tree.
+
+**Results** ([metrics.json](results/2026-12-19-trak-attribution/metrics.json), [trak.csv](results/2026-12-19-trak-attribution/trak.csv), [lds.csv](results/2026-12-19-trak-attribution/lds.csv)). Synthetic benchmark, 3 seeds, mean ± sample standard deviation; 66 process-tree units, 20 malicious test targets, 208 to 231 training nodes and 2147 classifier parameters per seed. Every estimate shared with 2026-12-18, and the seed-to-seed LDS, reproduces that day's LDS values exactly on every seed and both fractions.
+
+LDS on 40 held-out subsets per seed (50% of the trees kept unless stated), agreement with the 3-seed reference, and contaminated-tree average precision (chance 0.032):
+
+| Estimate | LDS | LDS of mean score | LDS, 90% kept | Pearson with reference | Contaminated AP | Seconds per unit |
+|---|---|---|---|---|---|---|
+| TRAK, k = 64, 5 models (primary) | 0.398 ± 0.038 | 0.763 ± 0.123 | 0.306 ± 0.047 | 0.646 ± 0.194 | 1.000 ± 0.000 | 0.013 |
+| TRAK, k = 64, 1 model | 0.319 ± 0.059 | 0.697 ± 0.207 | 0.214 ± 0.038 | 0.655 ± 0.219 | 1.000 ± 0.000 | 0.001 |
+| TRAK, k = 32, 5 models | 0.459 ± 0.076 | 0.782 ± 0.085 | 0.329 ± 0.060 | 0.682 ± 0.150 | 0.917 ± 0.144 | 0.013 |
+| TRAK, no projection, 5 models | 0.245 ± 0.082 | 0.610 ± 0.112 | 0.165 ± 0.066 | 0.486 ± 0.185 | 0.778 ± 0.255 | 0.057 |
+| leave-group-out, 3-seed average | 0.531 ± 0.067 | 0.811 ± 0.099 | 0.451 ± 0.023 | — | 0.944 ± 0.096 | 0.351 |
+| whole classifier, Gauss-Newton, damping 1e-2 | 0.525 ± 0.067 | 0.850 ± 0.078 | 0.341 ± 0.066 | 0.734 ± 0.169 | 1.000 ± 0.000 | 0.011 |
+| final layer, damping 0 | 0.511 ± 0.084 | 0.866 ± 0.028 | 0.388 ± 0.089 | 0.664 ± 0.180 | 0.944 ± 0.096 | 0.002 |
+| TracIn, Adam-scaled | 0.429 ± 0.059 | 0.741 ± 0.022 | 0.287 ± 0.092 | 0.565 ± 0.099 | 0.681 ± 0.134 | 0.005 |
+
+The full grid is in `trak.csv`. LDS at 50% kept, by projection dimension, for 1 and 5 models: k = 16, 0.292 and 0.425; k = 32, 0.334 and 0.459; k = 64, 0.319 and 0.398; k = 128, 0.229 and 0.301; k = 512, 0.256 and 0.286; no projection, 0.243 and 0.245. Five models score higher than one on every seed for k up to 128, and on two seeds of three for k = 512 and no projection. The primary setting is above the unprojected 5-model estimate on every seed.
+
+Ablations of the primary setting (LDS at 50% kept): without the `1 - p` re-weighting 0.295 ± 0.128 (above the primary on one seed of three); Fisher weighting 0.346 ± 0.119 (one seed of three); relative damping 1e-6 0.391 ± 0.040, 1e-2 0.440 ± 0.019 and 1e-1 0.504 ± 0.042, the last two above the primary (1e-3) on every seed.
+
+The primary setting is below the 3-seed leave-group-out reference and Gauss-Newton influence on every seed (0.397, 0.436, 0.361 against 0.495, 0.608, 0.489 and 0.565, 0.448, 0.563), and above Adam-scaled TracIn on one seed of three. It ranks both contaminated trees first on every seed and does not find poisoned trees (AP 0.116 ± 0.024; chance 0.062). Its removal curve, shift of the targets' mean score after removing the top k trees: 0.084 ± 0.059 (k = 1), 0.166 ± 0.033 (2), 0.218 ± 0.046 (4), 0.284 ± 0.048 (8), 0.290 ± 0.050 (16); its own additive prediction is about a tenth of that (0.021 ± 0.002 at k = 4), so only its ranking is on the score scale's order, not its magnitudes.
+
+**Interpretation and caveats.**
+- On this benchmark TRAK is a cheap estimate that orders subsets above chance and finds the planted contamination, but at the pre-declared setting it does not reach the leave-group-out reference or Gauss-Newton influence. The training window has only 208 to 231 nodes, far fewer than the classifier's 2147 parameters, which is not the regime TRAK was designed for (many examples, a projection much smaller than the parameter count but comparable to or below the number of examples).
+- Projection helps here rather than only saving cost: every projected 5-model setting with k up to 128 has a higher mean LDS than the unprojected one. With k at or above the number of training nodes the Gram matrix is singular and the estimate depends on the damping, and the unprojected estimate behaves like a kernel interpolation of the training gradients. A plausible reading is that projection and damping both regularise this solve; the damping ablation points the same way. This is an interpretation, not something the experiment isolates.
+- Ensembling is the most consistent effect in the grid, as in the original method's motivation: more models help on every seed for k up to 128.
+- The damping trend (1e-1 best, 0.504 ± 0.042) and the best grid point (k = 32, 0.459 ± 0.076) were observed on the evaluation subsets themselves, so they are not tuned results. A fair comparison needs the damping and k chosen on separate subsets, for example the 60 datamodel-fitting subsets of 2026-12-18; that is left for a later run.
+- TRAK's estimates are not on the score scale: they omit the `1/N` weighting and weight decay of the training objective and the leverage term of a Newton step, so additive predictions are about ten times too small. LDS and rankings are unaffected.
+- Scope: one benchmark configuration, process-tree units, three seeds, 40 evaluation subsets per fraction, embedding fixed in every refit, no soft-thresholding.
+
+**Next step.** Choose TRAK's damping and projection dimension on the datamodel-fitting subsets and re-score on the held-out ones; agreement as a function of the number of reference seeds; then the first M6 experiment, cleaning the training window with these rankings and measuring detection and false alarms on held-out attacks.

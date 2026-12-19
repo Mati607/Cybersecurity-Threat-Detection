@@ -1,0 +1,58 @@
+# TRAK-style random-projection attribution (milestone M3), judged by the
+# linear datamodeling score (milestone M4). The benchmark, detector, units,
+# reference, subset design and seeds are those of
+# configs/datamodeling_score.toml, so every earlier estimate is scored on the
+# same held-out subsets with the same refits. All values are synthetic.
+
+seeds = [0, 1, 2]
+output_root = "research/results"
+slug = "trak-attribution"
+
+[base]
+train_sessions = 60
+test_sessions = 40
+test_attacks = 8
+benign_noise_rate = 0.05
+camouflage = "full"
+contamination_rate = 0.05
+poison_rate = 0.05
+
+[attribution]
+unit_kind = "process_tree"
+dampings = [0.0, 1e-2]
+checkpoint_every = 10
+top_k = 5
+reference_seed_offsets = [0, 100, 200]
+subset_seed_offsets = [300, 400, 500]
+curve_seed_offsets = [600, 700, 800]
+# Classifier seeds of the TRAK ensemble's refits; the explained detector is
+# the ensemble's first model.
+trak_seed_offsets = [900, 1000, 1100, 1200]
+# Only the evaluation rows (the last 40 of 100) are refitted.
+fractions = [0.5, 0.9]
+subsets = { fit = 60, evaluate = 40 }
+curve_ks = [1, 2, 4, 8, 16]
+# TRAK grid: projection dimension (0 = no projection; the classifier has
+# 2147 parameters and the training window about 220 nodes) by ensemble size.
+projection_dims = [16, 32, 64, 128, 512, 0]
+models = [1, 3, 5]
+# Fixed before the run: the setting whose removal curve is drawn and that is
+# compared with the earlier estimates. Ablations: no 1 - p re-weighting, the
+# logistic regression's curvature, and these relative dampings (default 1e-3).
+primary = { projection_dim = 64, models = 5 }
+ablation_dampings = [1e-6, 1e-2, 1e-1]
+
+[detector]
+name = "convex"
+kind = "flash"
+[detector.embedding]
+vector_size = 30
+window = 5
+epochs = 5
+[detector.classifier]
+hidden = 32
+dropout = 0.5
+epochs = 100
+symmetric = false
+normalize_output = false
+double_softmax = false

@@ -1,0 +1,32 @@
+\section{Random-Projection Attribution}
+\label{sec:trak}
+
+\paragraph{Method.} TRAK~\cite{park2023trak} describes each training example $i$ and target $t$ by the parameter gradient of its correct-class margin $f = \log p_y - \log(1 - p_y)$, projected to $k$ dimensions by a random Gaussian matrix $P$: $\phi_i = P^\top \nabla f_i$ and $\psi_t = P^\top \nabla f_t$. Treating the linearised classifier as a logistic regression on these features, one Newton step estimates the effect of training on $i$ on the target's margin as $\tau_{t,i} = \psi_t^\top (\Phi^\top \Phi + \lambda I)^{-1} \phi_i \,(1 - p_{i,y_i})$, with $\Phi$ the matrix of all $\phi_i$. The kernel and the factor $1 - p$ are each averaged over an ensemble of independently trained models, each with its own projection. For the FLASH-style classifier every training node is an example; a process-tree unit's score is the sum over the nodes its removal takes away, converted to the anomaly score $s = 1 - p_y$ with $\mathrm{d}s/\mathrm{d}f = -p_y(1 - p_y)$. The ensemble is the explained detector plus classifier-only refits sharing its token embedding. We do not implement TRAK's soft-thresholding. On an $L_2$-regularised logistic regression, the variant that weights the Gram matrix by $p(1 - p)$ and uses the penalty as $\lambda$ is the influence-function estimate of leave-one-out, and our tests check it against exact refits.
+
+\paragraph{Setup.} The benchmark, detector, units and evaluation are those of Section~\ref{sec:datamodels}: the LDS is measured on the same 40 held-out subsets per kept fraction, with the same refit seeds, and every estimate shared with that section reproduces its LDS exactly. We fixed one setting before the run ($k = 64$, five models, relative damping $10^{-3}$) and report a grid over $k \in \{16, 32, 64, 128, 512\}$ or no projection and ensembles of 1, 3 and 5 models, together with ablations of the fixed setting. Each training window has 208 to 231 nodes, against 2147 classifier parameters.
+
+\paragraph{Results.} All values are on the synthetic benchmark, three seeds (\texttt{research/results/2026-12-19-trak-attribution}); Table~\ref{tab:trak} lists selected settings. At the fixed setting TRAK reaches an LDS of $0.398 \pm 0.038$ at $\alpha = 0.5$, below the three-seed leave-group-out reference and Gauss-Newton influence on every seed, at about $0.013$\,s per unit including the four extra refits. It ranks both planted contaminated trees first on every seed and does not find poisoned trees. Ensembling raises the LDS on every seed for every $k \le 128$ (for $k = 64$, from $0.319 \pm 0.059$ with one model), and every projected five-model setting with $k \le 128$ scores above the unprojected one ($0.245 \pm 0.082$). Removing TRAK's $1 - p$ factor or weighting the Gram matrix by $p(1 - p)$ lowers the mean LDS, though not on every seed. A larger damping raised the LDS on every seed ($0.504 \pm 0.042$ at $\lambda = 10^{-1}$), but this was observed on the evaluation subsets and is not a tuned result.
+
+\paragraph{Discussion.} On this benchmark the training window has fewer examples than the classifier has parameters, so for $k$ at or above the number of examples the matrix TRAK inverts is singular and the estimate rests on the damping; projection to a smaller $k$ and stronger damping both appear to act as regularisers, although the experiment does not isolate that mechanism. TRAK's scores are not on the score scale (they omit the training objective's $1/N$ weighting, weight decay and the Newton step's leverage term), so only rankings and the LDS are meaningful. Selecting the damping and $k$ on separate subsets is needed before TRAK can be compared fairly with the damped influence estimates.
+
+\begin{table}[t]
+\centering
+\caption{TRAK estimates on the convex final-layer ablation, process-tree units, synthetic benchmark (full camouflage, 5\% contamination, 5\% poisoning), mean $\pm$ sample standard deviation over three seeds. LDS on 40 held-out subsets per seed keeping $\alpha$ of the trees, and Pearson correlation of unit scores with the three-seed leave-group-out reference. The first TRAK row is the setting fixed before the run.}
+\label{tab:trak}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Estimate & LDS, $\alpha{=}0.5$ & LDS, $\alpha{=}0.9$ & Pearson \\
+\midrule
+TRAK, $k = 64$, 5 models & $0.398 \pm 0.038$ & $0.306 \pm 0.047$ & $0.646 \pm 0.194$ \\
+TRAK, $k = 64$, 1 model & $0.319 \pm 0.059$ & $0.214 \pm 0.038$ & $0.655 \pm 0.219$ \\
+TRAK, $k = 32$, 5 models & $0.459 \pm 0.076$ & $0.329 \pm 0.060$ & $0.682 \pm 0.150$ \\
+TRAK, no projection, 5 models & $0.245 \pm 0.082$ & $0.165 \pm 0.066$ & $0.486 \pm 0.185$ \\
+TRAK, $k = 64$, 5 models, $\lambda = 10^{-1}$ & $0.504 \pm 0.042$ & $0.390 \pm 0.046$ & $0.706 \pm 0.186$ \\
+\midrule
+LGO, three-seed average & $0.531 \pm 0.067$ & $0.451 \pm 0.023$ & --- \\
+Whole classifier, Gauss-Newton, $\mu = 10^{-2}$ & $0.525 \pm 0.067$ & $0.341 \pm 0.066$ & $0.734 \pm 0.169$ \\
+TracIn, Adam-scaled & $0.429 \pm 0.059$ & $0.287 \pm 0.092$ & $0.565 \pm 0.099$ \\
+\bottomrule
+\end{tabular}
+\end{table}
