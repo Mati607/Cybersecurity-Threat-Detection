@@ -19,6 +19,9 @@ poisoning. :mod:`xpids.attribution.datamodels` retrains on random subsets of
 the units to measure the linear datamodeling score and fit linear
 datamodels, and :mod:`xpids.attribution.removal` retrains without a
 ranking's top units to draw removal-and-retrain curves.
+:mod:`xpids.attribution.trak` estimates the deltas TRAK-style, from random
+projections of the per-node margin gradients of
+:mod:`xpids.attribution.margins` over an ensemble of refits.
 """
 
 from xpids.attribution.agreement import Agreement, agreement
@@ -63,6 +66,7 @@ from xpids.attribution.reoptimise import (
 )
 from xpids.attribution.solvers import Solver, SolverConfig
 from xpids.attribution.tracin import TracInVariant, tracin
+from xpids.attribution.trak import GramWeighting, TrakConfig, TrakEnsemble, trak
 from xpids.attribution.units import TrainingUnit, UnitKind, remove_unit, training_units, units_containing
 from xpids.attribution.whole_classifier import (
     Curvature,
@@ -79,6 +83,7 @@ __all__ = [
     "AttributionMatrix",
     "Curvature",
     "CurvatureSystem",
+    "GramWeighting",
     "HessianDiagnostics",
     "InfluenceConfig",
     "InfluenceResult",
@@ -99,6 +104,8 @@ __all__ = [
     "SubsetOutputs",
     "TracInVariant",
     "TrainingUnit",
+    "TrakConfig",
+    "TrakEnsemble",
     "UnitKind",
     "agreement",
     "classifier_leave_group_out",
@@ -123,6 +130,7 @@ __all__ = [
     "subset_outputs",
     "tracin",
     "training_units",
+    "trak",
     "units_containing",
     "units_from_process_scores",
     "whole_classifier_influence",

@@ -47,18 +47,33 @@ order, the scale of :mod:`xpids.attribution.loo`.
 The original method also soft-thresholds the scores; that sparsification is
 not implemented here.
 
-Not responsible for: computing margin gradients (see
-:mod:`xpids.attribution.margins`) or judging attributions (see
+:func:`trak` applies all of this to the FLASH-style detector's GraphSAGE
+classifier, with the token embedding held fixed: every training node is a
+training example, every malicious test process a target, and the ensemble
+consists of the explained detector plus classifier-only refits that share its
+embedding (:class:`~xpids.detectors.flash.FrozenEmbeddingFlash`). As for
+TracIn, the estimate sees only the classifier and ignores how removing a
+unit changes the remaining nodes' neighbourhood averages.
+
+Not responsible for: fitting the ensemble's detectors or judging attributions (see
 :mod:`xpids.attribution.agreement` and :mod:`xpids.attribution.datamodels`).
 """
 
 from __future__ import annotations
 
+import time
 from dataclasses import dataclass
 from enum import Enum
-from typing import Sequence
+from typing import Dict, Sequence, Tuple
 
 import numpy as np
+
+from xpids.attribution.loo import AttributionMatrix
+from xpids.attribution.margins import label_probabilities, node_margin_gradients
+from xpids.attribution.tracin import GraphInputs, unit_rows
+from xpids.attribution.units import TrainingUnit
+from xpids.detectors.flash import FlashDetector
+from xpids.graph import ProvenanceGraph
 
 
 class GramWeighting(Enum):
@@ -198,3 +213,88 @@ def score_deltas(unit_scores: np.ndarray, target_probability: np.ndarray) -> np.
     """Estimated change of each target's anomaly score when a unit is removed: ``p (1 - p) tau``."""
     p = np.asarray(target_probability, dtype=float)
     return unit_scores * (p * (1.0 - p))[None, :]
+
+
+@dataclass(frozen=True)
+class TrakEnsemble:
+    """Fitted detectors that share one token embedding; the first is the detector being explained.
+
+    ``fit_seconds`` is the time each detector's fit cost the estimate: zero
+    for the explained detector, which exists anyway, and the refit time for
+    every other member.
+    """
+
+    detectors: Tuple[FlashDetector, ...]
+    fit_seconds: Tuple[float, ...]
+
+    def __post_init__(self) -> None:
+        if not self.detectors or len(self.detectors) != len(self.fit_seconds):
+            raise ValueError("an ensemble needs at least one detector and one fit time per detector")
+
+
+def detector_features(
+    detector: FlashDetector, train: GraphInputs, test: GraphInputs, target_rows: Sequence[int]
+) -> ModelFeatures:
+    """Margin gradients of every training node and of the target rows, with ``p[y]`` for each."""
+    started = time.perf_counter()
+    classifier = detector.classifier
+    target_rows = np.asarray(target_rows, dtype=np.int64)
+    train_grads = node_margin_gradients(classifier, train, np.arange(len(train.labels)))
+    target_grads = node_margin_gradients(classifier, test, target_rows)
+    train_p = label_probabilities(classifier.forward(train.features, train.structure).probabilities, train.labels)
+    test_probabilities = classifier.forward(test.features, test.structure).probabilities[target_rows]
+    test_p = label_probabilities(test_probabilities, test.labels[target_rows])
+    return ModelFeatures(train_grads, target_grads, train_p, test_p, time.perf_counter() - started)
+
+
+def ensemble_features(
+    ensemble: TrakEnsemble,
+    count: int,
+    train: ProvenanceGraph,
+    train_labels: Sequence[int],
+    test: ProvenanceGraph,
+    target_rows: Sequence[int],
+) -> Tuple[ModelFeatures, ...]:
+    """:func:`detector_features` of the ensemble's first ``count`` detectors."""
+    if count > len(ensemble.detectors):
+        raise ValueError(f"configs need {count} models, the ensemble has {len(ensemble.detectors)}")
+    out = []
+    for detector in ensemble.detectors[:count]:
+        train_inputs = GraphInputs.of(detector, train, train_labels)
+        test_inputs = GraphInputs.of(detector, test, test.class_labels())
+        out.append(detector_features(detector, train_inputs, test_inputs, target_rows))
+    return tuple(out)
+
+
+def trak(
+    ensemble: TrakEnsemble,
+    train: ProvenanceGraph,
+    train_labels: Sequence[int],
+    test: ProvenanceGraph,
+    targets: Sequence[str],
+    units: Sequence[TrainingUnit],
+    configs: Sequence[TrakConfig],
+) -> Dict[str, AttributionMatrix]:
+    """TRAK estimates of every unit's leave-group-out delta for every target, one matrix per config name.
+
+    Every detector must be fitted on ``train``. Each matrix's ``baseline``
+    holds the explained detector's target scores, and ``refit_seconds`` the
+    time per unit: the margin gradients and fits of the models the config
+    uses, plus its own kernel computation, shared evenly across units.
+    """
+    index = test.node_index()
+    target_rows = [index[uuid] for uuid in targets]
+    models = ensemble_features(ensemble, max(c.models for c in configs), train, train_labels, test, target_rows)
+    rows = [unit_rows(train, unit) for unit in units]
+    explained = models[0]
+    ids = tuple(unit.unit_id for unit in units)
+    out: Dict[str, AttributionMatrix] = {}
+    for config in configs:
+        started = time.perf_counter()
+        deltas = score_deltas(unit_sums(example_scores(models, config), rows), explained.target_probability)
+        members = range(config.models)
+        spent = time.perf_counter() - started + sum(models[i].seconds + ensemble.fit_seconds[i] for i in members)
+        per_unit = spent / max(len(units), 1)
+        baseline = 1.0 - explained.target_probability
+        out[config.name()] = AttributionMatrix(ids, tuple(targets), baseline, deltas, (per_unit,) * len(units))
+    return out

@@ -2,14 +2,19 @@
 
 from __future__ import annotations
 
+import dataclasses
+
 import pytest
 
 np = pytest.importorskip("numpy")
 
+from xpids.attribution.margins import margins, node_margin_gradients  # noqa: E402
+from xpids.attribution.tracin import GraphInputs, unit_rows  # noqa: E402
 from xpids.attribution.trak import (  # noqa: E402
     GramWeighting,
     ModelFeatures,
     TrakConfig,
+    TrakEnsemble,
     example_scores,
     gaussian_projection,
     gram_matrix,
@@ -17,8 +22,15 @@ from xpids.attribution.trak import (  # noqa: E402
     projected,
     score_deltas,
     solve_symmetric,
+    trak,
     unit_sums,
 )
+from xpids.attribution.units import UnitKind, training_units  # noqa: E402
+from xpids.detectors import FlashConfig, FlashDetector, FrozenEmbeddingFlash  # noqa: E402
+from xpids.embeddings import SkipGramConfig  # noqa: E402
+from xpids.sage import SageConfig  # noqa: E402
+from xpids.synth import BenchmarkConfig, generate_benchmark  # noqa: E402
+from xpids.truth import Split  # noqa: E402
 
 
 def features(train, targets, train_p, target_p):
@@ -192,3 +204,80 @@ def test_fisher_trak_approaches_exact_leave_one_out_of_a_logistic_regression():
     # A first-order estimate: the error shrinks as each removed example's share of the objective does.
     assert large_error < 0.1
     assert large_error < small_error / 2
+
+
+# The FLASH-style detector
+
+
+@pytest.fixture(scope="module")
+def flash_case():
+    bench = generate_benchmark(BenchmarkConfig(seed=5, train_sessions=8, test_sessions=4, test_attacks=1))
+    classifier = SageConfig(hidden=6, epochs=5, dropout=0.0, double_softmax=False, normalize_output=False)
+    config = FlashConfig(SkipGramConfig(vector_size=6, epochs=1), classifier)
+    labels = bench.observed_train_labels()
+    main = FlashDetector(config).fit(bench.train, labels)
+    others = []
+    for seed in (11, 12):
+        refit = FlashConfig(config.embedding, dataclasses.replace(classifier, seed=seed))
+        others.append(FrozenEmbeddingFlash(refit, main.embedding).fit(bench.train, labels))
+    ensemble = TrakEnsemble((main, *others), (0.0, 0.5, 0.5))
+    units = training_units(bench.train, UnitKind.PROCESS_TREE)
+    targets = sorted(bench.truth.malicious_processes(Split.TEST))
+    return bench, ensemble, units, targets
+
+
+def run_trak(case, configs):
+    bench, ensemble, units, targets = case
+    return trak(ensemble, bench.train, bench.observed_train_labels(), bench.test, targets, units, configs)
+
+
+def test_trak_returns_one_matrix_per_config_with_the_detectors_scores_as_baseline(flash_case):
+    bench, ensemble, units, targets = flash_case
+    configs = [TrakConfig(), TrakConfig(models=3), TrakConfig(models=3, projection_dim=8)]
+    got = run_trak(flash_case, configs)
+    assert sorted(got) == ["trak_full_m1", "trak_full_m3", "trak_k8_m3"]
+    scores = ensemble.detectors[0].score_by_node(bench.test)
+    for matrix in got.values():
+        assert matrix.deltas.shape == (len(units), len(targets))
+        assert np.all(np.isfinite(matrix.deltas))
+        assert np.allclose(matrix.baseline, [scores[t] for t in targets])
+    one, three = got["trak_full_m1"].refit_seconds[0], got["trak_full_m3"].refit_seconds[0]
+    assert three > one + 1.0 / len(units) - 1e-12  # the two refits' 0.5 s each are charged
+
+
+def test_trak_on_the_detector_matches_a_computation_by_hand(flash_case):
+    bench, ensemble, units, targets = flash_case
+    detector = ensemble.detectors[0]
+    train = GraphInputs.of(detector, bench.train, bench.observed_train_labels())
+    test = GraphInputs.of(detector, bench.test, bench.test.class_labels())
+    index = bench.test.node_index()
+    rows = [index[t] for t in targets]
+    phi = node_margin_gradients(detector.classifier, train, range(len(train.labels)))
+    psi = node_margin_gradients(detector.classifier, test, rows)
+    gram = phi.T @ phi
+    gram += 0.01 * np.trace(gram) / len(gram) * np.eye(len(gram))
+    p_train = detector.classifier.forward(train.features, train.structure).probabilities
+    q = 1 - p_train[np.arange(len(train.labels)), train.labels]
+    tau = psi @ np.linalg.solve(gram, phi.T) * q[None, :]
+    test_probabilities = detector.classifier.forward(test.features, test.structure).probabilities[rows]
+    p_t = 1 / (1 + np.exp(-margins(test_probabilities, test.labels[rows])))
+    expected = np.stack([tau[:, unit_rows(bench.train, u)].sum(axis=1) for u in units]) * (p_t * (1 - p_t))[None, :]
+    got = run_trak(flash_case, [TrakConfig(damping=0.01)])["trak_full_m1_d0.01"]
+    assert np.allclose(got.deltas, expected, rtol=1e-6, atol=1e-12)
+
+
+def test_trak_is_deterministic_and_needs_enough_models(flash_case):
+    config = TrakConfig(projection_dim=4, models=2, seed=3)
+    first = run_trak(flash_case, [config])[config.name()].deltas
+    second = run_trak(flash_case, [config])[config.name()].deltas
+    assert np.array_equal(first, second)
+    with pytest.raises(ValueError):
+        run_trak(flash_case, [TrakConfig(models=4)])
+
+
+def test_ensemble_rejects_mismatched_fit_times(flash_case):
+    detector = flash_case[1].detectors[0]
+    with pytest.raises(ValueError):
+        TrakEnsemble((detector,), (0.0, 1.0))
+    with pytest.raises(ValueError):
+        TrakEnsemble((), ())
