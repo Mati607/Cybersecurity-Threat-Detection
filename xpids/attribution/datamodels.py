@@ -34,13 +34,14 @@ modules of :mod:`xpids.attribution`) or choosing which units to remove first
 from __future__ import annotations
 
 import math
+import time
 from dataclasses import dataclass
 from typing import Callable, Dict, List, Sequence, Tuple
 
 import numpy as np
 
 from xpids.attribution.agreement import spearman
-from xpids.attribution.loo import DetectorFactory
+from xpids.attribution.loo import AttributionMatrix, DetectorFactory, LabelLookup, fit_and_score
 from xpids.attribution.units import TrainingUnit, UnitKind, remove_unit
 from xpids.graph import ProvenanceGraph
 
@@ -172,3 +173,81 @@ def linear_datamodeling_score(predicted: np.ndarray, actual: np.ndarray) -> Line
         mean=float(np.mean(finite)) if finite else math.nan,
         aggregate=aggregate,
     )
+
+
+@dataclass(frozen=True)
+class SubsetOutputs:
+    """Retrained target scores on every subset of a design, for several seeds.
+
+    ``scores[k, s, j]`` is target ``targets[j]``'s score after training with
+    seed ``seeds[k]`` on subset ``s``; ``seconds`` is the wall time of all
+    refits.
+    """
+
+    design: SubsetDesign
+    targets: Tuple[str, ...]
+    seeds: Tuple[int, ...]
+    scores: np.ndarray
+    seconds: float
+
+    def __post_init__(self) -> None:
+        expected = (len(self.seeds), len(self.design), len(self.targets))
+        if self.scores.shape != expected:
+            raise ValueError(f"scores shape {self.scores.shape} does not match {expected}")
+
+    def mean(self) -> np.ndarray:
+        """Seed-averaged scores, one row per subset."""
+        return self.scores.mean(axis=0)
+
+    def rows(self, indices: Sequence[int]) -> "SubsetOutputs":
+        """The outputs of the subsets at ``indices``, in that order."""
+        index = list(indices)
+        return SubsetOutputs(self.design.rows(index), self.targets, self.seeds, self.scores[:, index], self.seconds)
+
+    def seed_lds(self) -> "LinearDatamodelingScore":
+        """LDS of one seed's scores as a prediction of another seed's, averaged over ordered seed pairs."""
+        if len(self.seeds) < 2:
+            raise ValueError("need at least two seeds")
+        pairs = [(a, b) for a in range(len(self.seeds)) for b in range(len(self.seeds)) if a != b]
+        scores = [linear_datamodeling_score(self.scores[a], self.scores[b]) for a, b in pairs]
+        return LinearDatamodelingScore.average(scores)
+
+
+def subset_outputs(
+    seeded_factory: SeededFactory,
+    seeds: Sequence[int],
+    train: ProvenanceGraph,
+    labels: LabelLookup,
+    test: ProvenanceGraph,
+    targets: Sequence[str],
+    units: Sequence[TrainingUnit],
+    design: SubsetDesign,
+) -> SubsetOutputs:
+    """Refit on every subset of ``design`` with every seed and score ``targets``.
+
+    ``units`` must list the design's units in the same order.
+    """
+    if tuple(u.unit_id for u in units) != design.units:
+        raise ValueError("units do not match the design's units")
+    started = time.perf_counter()
+    scores = np.zeros((len(seeds), len(design), len(targets)))
+    for row in range(len(design)):
+        reduced = remove_units(train, [units[i] for i in design.removed(row)])
+        for k, seed in enumerate(seeds):
+            scores[k, row] = fit_and_score(seeded_factory(seed), reduced, labels, test, targets)
+    return SubsetOutputs(design, tuple(targets), tuple(seeds), scores, time.perf_counter() - started)
+
+
+def additive_predictions(matrix: AttributionMatrix, design: SubsetDesign) -> np.ndarray:
+    """``baseline + sum of the removed units' deltas`` for every subset and target."""
+    if matrix.units != design.units:
+        raise ValueError("matrix and design must list the same units in the same order")
+    removed = (~design.masks).astype(float)
+    return matrix.baseline[None, :] + removed @ matrix.deltas
+
+
+def matrix_lds(matrix: AttributionMatrix, outputs: SubsetOutputs) -> LinearDatamodelingScore:
+    """LDS of ``matrix``'s additive predictions against the seed-averaged retrained scores."""
+    if matrix.targets != outputs.targets:
+        raise ValueError("matrix and outputs must list the same targets in the same order")
+    return linear_datamodeling_score(additive_predictions(matrix, outputs.design), outputs.mean())
