@@ -45,7 +45,6 @@ from xpids.attribution.loo import AttributionMatrix, DetectorFactory, LabelLooku
 from xpids.attribution.units import TrainingUnit, UnitKind, remove_unit
 from xpids.graph import ProvenanceGraph
 
-
 SeededFactory = Callable[[int], DetectorFactory]
 
 
@@ -251,3 +250,73 @@ def matrix_lds(matrix: AttributionMatrix, outputs: SubsetOutputs) -> LinearDatam
     if matrix.targets != outputs.targets:
         raise ValueError("matrix and outputs must list the same targets in the same order")
     return linear_datamodeling_score(additive_predictions(matrix, outputs.design), outputs.mean())
+
+
+@dataclass(frozen=True)
+class RidgeFit:
+    """A ridge regression of every target's score on the inclusion masks.
+
+    ``weights[i, j]`` is unit ``i``'s coefficient for target ``j``,
+    ``intercepts[j]`` the intercept, and ``ridge[j]`` the penalty chosen for
+    target ``j`` by exact leave-one-out error on the fitting subsets.
+    """
+
+    weights: np.ndarray
+    intercepts: np.ndarray
+    ridge: np.ndarray
+
+
+def ridge_leave_one_out(masks: np.ndarray, y: np.ndarray, ridge: float) -> Tuple[np.ndarray, float, float]:
+    """Ridge fit with an unpenalised intercept and its exact leave-one-out mean squared error.
+
+    Returns ``(weights, intercept, loo_mse)``. Columns are centred so the
+    intercept is the mean of ``y``; the leave-one-out residuals use the
+    diagonal of the hat matrix of the centred problem plus ``1/n`` for the
+    intercept.
+    """
+    x = masks.astype(float)
+    n = len(x)
+    centred = x - x.mean(axis=0)
+    gram = centred.T @ centred + ridge * np.eye(x.shape[1])
+    inverse = np.linalg.pinv(gram)
+    weights = inverse @ centred.T @ (y - y.mean())
+    intercept = float(y.mean() - x.mean(axis=0) @ weights)
+    hat = np.einsum("ij,jk,ik->i", centred, inverse, centred) + 1.0 / n
+    residuals = (y - (x @ weights + intercept)) / np.clip(1.0 - hat, 1e-12, None)
+    return weights, intercept, float(np.mean(residuals**2))
+
+
+def fit_ridge(masks: np.ndarray, outputs: np.ndarray, ridges: Sequence[float]) -> RidgeFit:
+    """For every target, the ridge fit whose penalty in ``ridges`` has the lowest leave-one-out error."""
+    if not ridges:
+        raise ValueError("need at least one ridge penalty")
+    weights = np.zeros((masks.shape[1], outputs.shape[1]))
+    intercepts = np.zeros(outputs.shape[1])
+    chosen = np.zeros(outputs.shape[1])
+    for j in range(outputs.shape[1]):
+        fits = [(ridge_leave_one_out(masks, outputs[:, j], r), r) for r in ridges]
+        (w, b, _), r = min(fits, key=lambda item: item[0][2])
+        weights[:, j], intercepts[j], chosen[j] = w, b, r
+    return RidgeFit(weights, intercepts, chosen)
+
+
+def datamodel_matrix(
+    fit: RidgeFit, units: Tuple[str, ...], targets: Tuple[str, ...], seconds: float
+) -> AttributionMatrix:
+    """A linear datamodel as an attribution matrix: removing ``u`` changes ``t`` by ``-weights[u, t]``.
+
+    ``baseline`` is the datamodel's prediction for the full training set;
+    ``seconds`` (the cost of the subset refits and the fit) is spread evenly
+    over the units.
+    """
+    baseline = fit.intercepts + fit.weights.sum(axis=0)
+    per_unit = seconds / max(len(units), 1)
+    return AttributionMatrix(units, targets, baseline, -fit.weights, (per_unit,) * len(units))
+
+
+def linear_datamodel(outputs: SubsetOutputs, ridges: Sequence[float]) -> Tuple[AttributionMatrix, RidgeFit]:
+    """Fit a linear datamodel to the seed-averaged scores of ``outputs`` and return it as an attribution."""
+    started = time.perf_counter()
+    fit = fit_ridge(outputs.design.masks, outputs.mean(), ridges)
+    seconds = outputs.seconds + time.perf_counter() - started
+    return datamodel_matrix(fit, outputs.design.units, outputs.targets, seconds), fit

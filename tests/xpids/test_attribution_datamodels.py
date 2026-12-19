@@ -11,12 +11,17 @@ np = pytest.importorskip("numpy")
 
 from xpids.attribution.datamodels import (  # noqa: E402
     LinearDatamodelingScore,
+    RidgeFit,
     SubsetDesign,
     additive_predictions,
+    datamodel_matrix,
+    fit_ridge,
     kept_count,
+    linear_datamodel,
     linear_datamodeling_score,
     matrix_lds,
     remove_units,
+    ridge_leave_one_out,
     sample_subsets,
     subset_outputs,
 )
@@ -193,3 +198,67 @@ def test_seed_lds_is_one_when_seeds_only_shift_scores():
         seeded(AdditiveDetector, {1: 3.0, 2: -1.0}), [0, 1, 2], TRAIN, LABELS, TEST, TARGETS, UNITS, design
     )
     assert outputs.seed_lds().mean == pytest.approx(1.0)
+
+
+def brute_force_loo(masks, y, ridge):
+    errors = []
+    for i in range(len(y)):
+        keep = np.arange(len(y)) != i
+        w, b, _ = ridge_leave_one_out(masks[keep], y[keep], ridge)
+        errors.append((y[i] - masks[i].astype(float) @ w - b) ** 2)
+    return float(np.mean(errors))
+
+
+@pytest.mark.parametrize("ridge", [0.1, 1.0, 10.0])
+def test_ridge_leave_one_out_matches_refits(ridge):
+    rng = np.random.default_rng(3)
+    masks = rng.random((14, 5)) < 0.5
+    y = masks.astype(float) @ np.array([1.0, -2.0, 0.5, 0.0, 3.0]) + rng.normal(0, 0.3, 14)
+    assert ridge_leave_one_out(masks, y, ridge)[2] == pytest.approx(brute_force_loo(masks, y, ridge), rel=1e-9)
+
+
+def test_ridge_intercept_is_mean_when_weights_vanish():
+    masks = np.array([[True, False], [False, True], [True, True]])
+    y = np.array([1.0, 2.0, 6.0])
+    w, b, _ = ridge_leave_one_out(masks, y, 1e9)
+    assert np.allclose(w, 0.0, atol=1e-6)
+    assert b == pytest.approx(3.0)
+
+
+def test_fit_ridge_recovers_additive_weights_up_to_a_common_shift():
+    # Fixed-size subsets make the masks' row sums constant, so weights are identified only up to a shared shift.
+    design = sample_subsets(UNIT_IDS, 0.5, 40, seed=2)
+    outputs = subset_outputs(seeded(AdditiveDetector), [0], TRAIN, LABELS, TEST, TARGETS, UNITS, design)
+    fit = fit_ridge(design.masks, outputs.mean(), [1e-8, 1.0])
+    true = np.array([1.0, 2.0, 4.0, 8.0])
+    assert np.allclose(fit.weights[:, 0] - fit.weights[:, 0].mean(), true - true.mean(), atol=1e-5)
+    assert fit.ridge.tolist() == [1e-8, 1e-8]
+
+
+def test_fit_ridge_recovers_weights_exactly_with_varying_subset_sizes():
+    masks = np.array([[(row >> i) & 1 for i in range(4)] for row in range(1, 15)], dtype=bool)
+    y = masks.astype(float) @ np.array([1.0, 2.0, 4.0, 8.0]) + 0.5
+    fit = fit_ridge(masks, y[:, None], [1e-9])
+    assert np.allclose(fit.weights[:, 0], [1.0, 2.0, 4.0, 8.0], atol=1e-6)
+    assert fit.intercepts[0] == pytest.approx(0.5, abs=1e-6)
+
+
+def test_datamodel_matrix_signs_and_baseline():
+    fit = RidgeFit(np.array([[1.0], [3.0]]), np.array([0.5]), np.array([1.0]))
+    matrix = datamodel_matrix(fit, ("u", "v"), ("t",), seconds=4.0)
+    assert matrix.deltas.tolist() == [[-1.0], [-3.0]]
+    assert matrix.baseline.tolist() == [4.5]
+    assert matrix.refit_seconds == (2.0, 2.0)
+
+
+def test_linear_datamodel_on_additive_detector_has_lds_one():
+    fit_design = sample_subsets(UNIT_IDS, 0.5, 30, seed=5)
+    eval_design = SubsetDesign(
+        UNIT_IDS, np.array([[i in pair for i in range(4)] for pair in [(0, 1), (0, 3), (1, 2), (2, 3)]]), 0.5, 0
+    )
+    factory = seeded(AdditiveDetector)
+    fitted = subset_outputs(factory, [0], TRAIN, LABELS, TEST, TARGETS, UNITS, fit_design)
+    held = subset_outputs(factory, [0], TRAIN, LABELS, TEST, TARGETS, UNITS, eval_design)
+    matrix, _ = linear_datamodel(fitted, [1e-8])
+    assert matrix.units == UNIT_IDS
+    assert matrix_lds(matrix, held).mean == pytest.approx(1.0)
