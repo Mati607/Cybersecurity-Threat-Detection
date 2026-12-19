@@ -1,0 +1,116 @@
+"""Subset retraining: the linear datamodeling score and linear datamodels.
+
+Milestone M4 has so far judged attribution estimates by how closely they
+reproduce leave-group-out retraining, one unit at a time. An attribution is
+also a claim about larger removals: if ``delta[u, t]`` is the change in
+target ``t``'s score when unit ``u`` is removed, the additive prediction for
+training on a subset ``S`` of the units is
+
+    ``f_hat(S, t) = baseline(t) + sum_{u not in S} delta[u, t]``.
+
+The linear datamodeling score (LDS) of Park et al. (TRAK, arXiv 2303.14186)
+measures that claim: draw random subsets that keep a fixed fraction of the
+units, retrain on each, and take the Spearman correlation over subsets
+between the retrained score ``f(S, t)`` and ``f_hat(S, t)``, averaged over
+targets. Rank correlation over subsets ignores ``baseline`` and any common
+scale, so an estimate is rewarded only for ordering subsets correctly.
+
+A linear datamodel (Ilyas et al., arXiv 2202.00622) fits the additive model
+directly: ridge regression of the retrained scores on the subsets' inclusion
+masks. Its coefficients are an attribution estimate whose cost is the
+subset retraining itself; here it is fitted on one set of subsets and
+evaluated on another.
+
+Retraining is noisy. Every subset is refitted with several seeds, and
+:meth:`SubsetOutputs.seed_lds` measures how well one seed's scores order the
+subsets the way another seed's do, which bounds what any deterministic
+estimate can reach against a single seed.
+
+Not responsible for: computing the attribution estimates (see the other
+modules of :mod:`xpids.attribution`) or choosing which units to remove first
+(see :mod:`xpids.attribution.removal`).
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+from typing import Callable, List, Sequence, Tuple
+
+import numpy as np
+
+from xpids.attribution.loo import DetectorFactory
+from xpids.attribution.units import TrainingUnit, UnitKind, remove_unit
+from xpids.graph import ProvenanceGraph
+
+
+SeededFactory = Callable[[int], DetectorFactory]
+
+
+@dataclass(frozen=True)
+class SubsetDesign:
+    """Random training subsets over a fixed list of units.
+
+    ``masks[s, i]`` is true when subset ``s`` keeps unit ``units[i]``. Every
+    subset keeps exactly ``kept`` units.
+    """
+
+    units: Tuple[str, ...]
+    masks: np.ndarray
+    fraction: float
+    seed: int
+
+    def __post_init__(self) -> None:
+        if self.masks.ndim != 2 or self.masks.shape[1] != len(self.units):
+            raise ValueError(f"masks shape {self.masks.shape} does not match {len(self.units)} units")
+
+    @property
+    def kept(self) -> int:
+        """Number of units every subset keeps."""
+        return int(self.masks[0].sum()) if len(self.masks) else 0
+
+    def __len__(self) -> int:
+        return len(self.masks)
+
+    def rows(self, indices: Sequence[int]) -> "SubsetDesign":
+        """The design restricted to the subsets at ``indices``, in that order."""
+        return SubsetDesign(self.units, self.masks[list(indices)], self.fraction, self.seed)
+
+    def removed(self, subset: int) -> List[int]:
+        """Indices of the units subset ``subset`` leaves out."""
+        return np.flatnonzero(~self.masks[subset]).tolist()
+
+
+def kept_count(units: int, fraction: float) -> int:
+    """Units a subset keeps: ``fraction`` of ``units``, rounded half up, at least 1 and at most ``units - 1``."""
+    if not 0.0 < fraction < 1.0:
+        raise ValueError("fraction must lie strictly between 0 and 1")
+    if units < 2:
+        raise ValueError("need at least two units to form proper subsets")
+    return min(max(int(math.floor(fraction * units + 0.5)), 1), units - 1)
+
+
+def sample_subsets(units: Sequence[str], fraction: float, count: int, seed: int) -> SubsetDesign:
+    """``count`` subsets drawn uniformly among those that keep :func:`kept_count` of ``units``."""
+    if count < 1:
+        raise ValueError("count must be positive")
+    kept = kept_count(len(units), fraction)
+    rng = np.random.default_rng(seed)
+    masks = np.zeros((count, len(units)), dtype=bool)
+    for row in range(count):
+        masks[row, rng.choice(len(units), size=kept, replace=False)] = True
+    return SubsetDesign(tuple(units), masks, fraction, seed)
+
+
+def remove_units(graph: ProvenanceGraph, units: Sequence[TrainingUnit]) -> ProvenanceGraph:
+    """Training graph without every unit in ``units``.
+
+    Process and process-tree units are removed in one pass over the events;
+    executable units, which remove by name, are removed one after another.
+    """
+    by_name = [u for u in units if u.kind is UnitKind.EXECUTABLE]
+    actors = set().union(*(u.processes for u in units if u.kind is not UnitKind.EXECUTABLE))
+    reduced = graph.without_actors(actors) if actors else graph
+    for unit in by_name:
+        reduced = remove_unit(reduced, unit)
+    return reduced
