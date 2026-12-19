@@ -15,10 +15,23 @@ unit, as the reference those estimates approximate;
 parameter, with Hessian and Gauss-Newton influence; :mod:`xpids.attribution.agreement` compares
 an estimate with an exact reference; :mod:`xpids.attribution.quality`
 judges unit rankings against the benchmark's planted contamination and
-poisoning.
+poisoning. :mod:`xpids.attribution.datamodels` retrains on random subsets of
+the units to measure the linear datamodeling score and fit linear
+datamodels, and :mod:`xpids.attribution.removal` retrains without a
+ranking's top units to draw removal-and-retrain curves.
 """
 
 from xpids.attribution.agreement import Agreement, agreement
+from xpids.attribution.datamodels import (
+    LinearDatamodelingScore,
+    SubsetDesign,
+    SubsetOutputs,
+    linear_datamodel,
+    linear_datamodeling_score,
+    matrix_lds,
+    sample_subsets,
+    subset_outputs,
+)
 from xpids.attribution.influence import (
     HessianDiagnostics,
     InfluenceConfig,
@@ -38,6 +51,7 @@ from xpids.attribution.loo import (
     seed_averaged_leave_group_out,
 )
 from xpids.attribution.quality import RankingQuality, random_scores, ranking_quality, units_from_process_scores
+from xpids.attribution.removal import RemovalCurve, removal_curve
 from xpids.attribution.reoptimise import (
     NewtonConfig,
     OptimisationTrace,
@@ -69,16 +83,20 @@ __all__ = [
     "InfluenceConfig",
     "InfluenceResult",
     "InfluenceVariant",
+    "LinearDatamodelingScore",
     "NewtonConfig",
     "OptimisationTrace",
     "RankingQuality",
     "Removal",
+    "RemovalCurve",
     "ReoptimisedAttribution",
     "RetrainingNoise",
     "ScaleDiagnostics",
     "SeedAveragedAttribution",
     "Solver",
     "SolverConfig",
+    "SubsetDesign",
+    "SubsetOutputs",
     "TracInVariant",
     "TrainingUnit",
     "UnitKind",
@@ -90,13 +108,19 @@ __all__ = [
     "labels_from",
     "last_layer_influence",
     "leave_group_out",
+    "linear_datamodel",
+    "linear_datamodeling_score",
+    "matrix_lds",
     "random_scores",
     "ranking_quality",
+    "removal_curve",
     "remove_unit",
     "retraining_noise",
+    "sample_subsets",
     "scale_diagnostics",
     "seed_averaged_leave_group_out",
     "stationary_detector",
+    "subset_outputs",
     "tracin",
     "training_units",
     "units_containing",
