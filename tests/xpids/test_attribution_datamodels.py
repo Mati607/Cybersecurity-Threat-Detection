@@ -2,13 +2,17 @@
 
 from __future__ import annotations
 
+import math
+
 import pytest
 
 np = pytest.importorskip("numpy")
 
 from xpids.attribution.datamodels import (  # noqa: E402
+    LinearDatamodelingScore,
     SubsetDesign,
     kept_count,
+    linear_datamodeling_score,
     remove_units,
     sample_subsets,
 )
@@ -69,3 +73,24 @@ def test_remove_units_drops_every_listed_actor():
     assert "f1" not in reduced.nodes and "f3" not in reduced.nodes
     executables = training_units(TRAIN, UnitKind.EXECUTABLE)
     assert sorted({e.actor_id for e in remove_units(TRAIN, executables[:2]).events}) == ["p4"]
+
+
+def test_lds_by_hand():
+    predicted = np.array([[1.0, 5.0], [2.0, 5.0], [3.0, 5.0]])
+    actual = np.array([[1.0, 0.0], [3.0, 1.0], [2.0, 2.0]])
+    lds = linear_datamodeling_score(predicted, actual)
+    # Ranks 1,2,3 against 1,3,2: d^2 sums to 2, Spearman 1 - 6*2/(3*8) = 0.5. Target 2's prediction is constant.
+    assert lds.mean == pytest.approx(0.5)
+    assert lds.finite_targets == 1
+    assert lds.subsets == 3 and lds.targets == 2
+    # Mean over targets: predicted 3, 3.5, 4; actual 0.5, 2, 2 (tied ranks 2.5): Pearson of ranks.
+    assert lds.aggregate == pytest.approx(np.corrcoef([1, 2, 3], [1, 2.5, 2.5])[0, 1])
+
+
+def test_lds_average_ignores_nan():
+    a = LinearDatamodelingScore(10, 2, 2, 0.4, math.nan)
+    b = LinearDatamodelingScore(10, 2, 1, 0.8, 0.6)
+    mean = LinearDatamodelingScore.average([a, b])
+    assert mean.mean == pytest.approx(0.6)
+    assert mean.aggregate == pytest.approx(0.6)
+    assert mean.finite_targets == 1

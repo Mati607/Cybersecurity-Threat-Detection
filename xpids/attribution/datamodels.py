@@ -35,10 +35,11 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import Callable, List, Sequence, Tuple
+from typing import Callable, Dict, List, Sequence, Tuple
 
 import numpy as np
 
+from xpids.attribution.agreement import spearman
 from xpids.attribution.loo import DetectorFactory
 from xpids.attribution.units import TrainingUnit, UnitKind, remove_unit
 from xpids.graph import ProvenanceGraph
@@ -114,3 +115,60 @@ def remove_units(graph: ProvenanceGraph, units: Sequence[TrainingUnit]) -> Prove
     for unit in by_name:
         reduced = remove_unit(reduced, unit)
     return reduced
+
+
+@dataclass(frozen=True)
+class LinearDatamodelingScore:
+    """Rank agreement over subsets between predicted and retrained scores.
+
+    ``mean`` averages the per-target Spearman correlations over targets with
+    non-constant scores (``nan`` if none); ``aggregate`` is the Spearman
+    correlation of the mean score over targets, the quantity that
+    :attr:`~xpids.attribution.loo.Aggregate.MEAN` unit scores rank by;
+    ``finite_targets`` counts the targets in ``mean``.
+    """
+
+    subsets: int
+    targets: int
+    finite_targets: int
+    mean: float
+    aggregate: float
+
+    def to_dict(self) -> Dict:
+        """Plain-dict form for JSON output."""
+        return {
+            "subsets": self.subsets,
+            "targets": self.targets,
+            "finite_targets": self.finite_targets,
+            "mean": self.mean,
+            "aggregate": self.aggregate,
+        }
+
+    @staticmethod
+    def average(scores: Sequence["LinearDatamodelingScore"]) -> "LinearDatamodelingScore":
+        """Field-wise mean of several scores over the same subsets, ignoring ``nan``."""
+        means = [s.mean for s in scores if not math.isnan(s.mean)]
+        aggregates = [s.aggregate for s in scores if not math.isnan(s.aggregate)]
+        return LinearDatamodelingScore(
+            subsets=scores[0].subsets,
+            targets=scores[0].targets,
+            finite_targets=min(s.finite_targets for s in scores),
+            mean=float(np.mean(means)) if means else math.nan,
+            aggregate=float(np.mean(aggregates)) if aggregates else math.nan,
+        )
+
+
+def linear_datamodeling_score(predicted: np.ndarray, actual: np.ndarray) -> LinearDatamodelingScore:
+    """LDS of ``predicted`` against ``actual``, both of shape ``(subsets, targets)``."""
+    if predicted.shape != actual.shape or predicted.ndim != 2:
+        raise ValueError("predicted and actual must be matrices of the same shape")
+    columns = [spearman(predicted[:, j], actual[:, j]) for j in range(actual.shape[1])]
+    finite = [c for c in columns if not math.isnan(c)]
+    aggregate = spearman(predicted.mean(axis=1), actual.mean(axis=1)) if actual.shape[1] else math.nan
+    return LinearDatamodelingScore(
+        subsets=actual.shape[0],
+        targets=actual.shape[1],
+        finite_targets=len(finite),
+        mean=float(np.mean(finite)) if finite else math.nan,
+        aggregate=aggregate,
+    )
