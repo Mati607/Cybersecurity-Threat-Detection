@@ -1,0 +1,56 @@
+# Linear datamodeling score and removal-and-retrain curves (milestone M4).
+# The corrupted benchmark and the convex final-layer detector of
+# configs/whole_classifier_influence.toml: full camouflage, 5% contaminated
+# and 5% poisoned training processes, a 60-session training window. Every
+# refit retrains the classifier with the token embedding fixed. All values
+# are synthetic.
+
+seeds = [0, 1, 2]
+output_root = "research/results"
+slug = "datamodeling-score"
+
+[base]
+train_sessions = 60
+test_sessions = 40
+test_attacks = 8
+benign_noise_rate = 0.05
+camouflage = "full"
+contamination_rate = 0.05
+poison_rate = 0.05
+
+[attribution]
+unit_kind = "process_tree"
+# Influence dampings, as on 2026-12-17 without 1e-3.
+dampings = [0.0, 1e-2]
+checkpoint_every = 10
+top_k = 5
+# Classifier seeds, added to the benchmark seed. Each purpose has its own, so
+# no comparison scores an estimate against the refits it was computed from.
+reference_seed_offsets = [0, 100, 200]
+subset_seed_offsets = [300, 400, 500]
+curve_seed_offsets = [600, 700, 800]
+# Kept fractions of the process trees. The first `fit` subsets fit the
+# linear datamodel; every LDS is measured on the remaining `evaluate`.
+fractions = [0.5, 0.9]
+subsets = { fit = 60, evaluate = 40 }
+# Ridge penalties for the datamodel, chosen per target by exact
+# leave-one-out error on the fitting subsets only.
+ridges = [0.01, 0.1, 1.0, 10.0, 100.0]
+# Removal-and-retrain curves: rankings and numbers of removed trees.
+curve_methods = ["lgo_frozen_avg", "whole_gauss_newton@0", "final_layer_influence@0", "tracin_adam", "datamodel@0.5", "random"]
+curve_ks = [1, 2, 4, 8, 16]
+
+[detector]
+name = "convex"
+kind = "flash"
+[detector.embedding]
+vector_size = 30
+window = 5
+epochs = 5
+[detector.classifier]
+hidden = 32
+dropout = 0.5
+epochs = 100
+symmetric = false
+normalize_output = false
+double_softmax = false

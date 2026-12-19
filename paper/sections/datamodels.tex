@@ -1,0 +1,33 @@
+\section{Predicting Removals of Many Units}
+\label{sec:datamodels}
+
+\paragraph{Motivation.} Sections~\ref{sec:tracin} to~\ref{sec:whole-classifier} judged each estimate by its agreement with leave-group-out retraining one unit at a time, against a reference in which most per-unit deltas are within retraining noise. An attribution also makes a claim about larger removals, and analysts who clean a training window remove many units together. We therefore evaluate the same estimates by the linear datamodeling score (LDS) of Park et al.~\cite{park2023trak} and by removal-and-retrain curves, and add a linear datamodel~\cite{ilyas2022datamodels} fitted directly on subset refits.
+
+\paragraph{Method.} For an estimate $\hat\delta_{u,t}$ of the change in target $t$'s score when unit $u$ is removed, the additive prediction for training on a subset $S$ of the units is $\hat f(S,t) = f(\text{all},t) + \sum_{u \notin S} \hat\delta_{u,t}$. We draw random subsets that keep a fraction $\alpha$ of the process trees, refit the classifier on each (embedding fixed) with three seeds, and take the Spearman correlation over subsets between $\hat f(S,t)$ and the seed-averaged retrained score $f(S,t)$, averaged over the malicious test targets; we also report it for the targets' mean score. A linear datamodel regresses $f(S,t)$ on the inclusion mask of $S$ by ridge regression with an unpenalised intercept, choosing the penalty per target by exact leave-one-out error on the fitting subsets; because every subset keeps the same number of units, its weights are identified only up to a common shift, which changes neither rankings nor the LDS. Of 100 subsets per $\alpha$, 60 fit the datamodel and every LDS is measured on the other 40. A removal-and-retrain curve removes the top $k$ units of a ranking together, refits with three seeds and records the shift of the targets' mean score against a full-data fit with the same seed. The reference, the subset refits and the curves use disjoint classifier seeds.
+
+\paragraph{Results.} All values are on the synthetic benchmark of Section~\ref{sec:whole-classifier}, three seeds, 66 process-tree units and 20 malicious targets per seed (\texttt{research/results/2026-12-18-datamodeling-score}); Table~\ref{tab:lds} summarises the LDS. At $\alpha = 0.5$ the linear datamodel reaches the highest mean LDS, $0.612 \pm 0.022$, above the three-seed leave-group-out reference ($0.531 \pm 0.067$) on two seeds of three, at a similar number of refits (180 against 201 per seed). Gauss-Newton influence at damping $10^{-2}$ ($0.525 \pm 0.067$) and final-layer influence ($0.511 \pm 0.084$) are close to the reference on average at a small fraction of its cost, and damping raises the Gauss-Newton LDS on every seed although it barely changed agreement with leave-group-out. One seed's refits predict another seed's at $0.743 \pm 0.043$; this compares single seeds, so it indicates the noise level rather than bounding scores measured against a three-seed mean. With $\alpha = 0.9$ every LDS is lower. In the removal curves, removing the top four trees of any attribution ranking raises the targets' mean score by $0.20$ to $0.25$, against $0.168 \pm 0.032$ when the two planted contaminated trees are removed first and $-0.015 \pm 0.011$ for random removal. Influence estimates under-predict these shifts (Gauss-Newton $0.143$ predicted against $0.251$ measured at $k = 4$), and the reference's own deltas over-predict at $k = 16$ ($0.362$ against $0.235$).
+
+\paragraph{Discussion.} On this benchmark, cheap curvature-based estimates order subsets of training trees about as well as the three-seed retraining reference, and better when damped, while a datamodel fitted on subset refits does somewhat better at a comparable retraining cost. The removal curves show that benign process trees, not only the planted contamination, lower the camouflaged attacks' scores. Because these curves are measured on the targets the rankings were computed for, they establish fidelity, not improved detection; whether cleaning improves detection on unseen attacks, and at what cost in false alarms, is the subject of the applications that follow.
+
+\begin{table}[t]
+\centering
+\caption{Linear datamodeling score of attribution estimates on the convex final-layer ablation, process-tree units, synthetic benchmark (full camouflage, 5\% contamination, 5\% poisoning), 40 held-out subsets per seed, mean $\pm$ sample standard deviation over three seeds. Per-target LDS and LDS of the targets' mean score at $\alpha = 0.5$, and per-target LDS at $\alpha = 0.9$. The datamodel at $\alpha = 0.9$ is fitted on $\alpha = 0.9$ subsets.}
+\label{tab:lds}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Estimate & LDS, $\alpha{=}0.5$ & Mean score, $\alpha{=}0.5$ & LDS, $\alpha{=}0.9$ \\
+\midrule
+Linear datamodel & $0.612 \pm 0.022$ & $0.785 \pm 0.026$ & $0.458 \pm 0.088$ \\
+LGO, three-seed average & $0.531 \pm 0.067$ & $0.811 \pm 0.099$ & $0.451 \pm 0.023$ \\
+Whole classifier, Gauss-Newton, $\mu = 10^{-2}$ & $0.525 \pm 0.067$ & $0.850 \pm 0.078$ & $0.341 \pm 0.066$ \\
+Final layer, $\mu = 0$ & $0.511 \pm 0.084$ & $0.866 \pm 0.028$ & $0.388 \pm 0.089$ \\
+TracIn, Adam-scaled & $0.429 \pm 0.059$ & $0.741 \pm 0.022$ & $0.287 \pm 0.092$ \\
+Whole classifier, Gauss-Newton, $\mu = 0$ & $0.412 \pm 0.047$ & $0.766 \pm 0.131$ & $0.262 \pm 0.068$ \\
+LGO, single seed & $0.410 \pm 0.074$ & $0.630 \pm 0.062$ & $0.338 \pm 0.096$ \\
+Random deltas & $0.019 \pm 0.004$ & $0.154 \pm 0.049$ & $0.042 \pm 0.047$ \\
+\midrule
+One seed's refits predicting another's & $0.743 \pm 0.043$ & $0.934 \pm 0.030$ & $0.438 \pm 0.063$ \\
+\bottomrule
+\end{tabular}
+\end{table}

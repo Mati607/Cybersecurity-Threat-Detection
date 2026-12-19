@@ -442,3 +442,65 @@ The renormalisation correction changes nothing measurable at this weight decay (
 - What was not done: an exact whole-classifier reference at benchmark scale (no stationary point for the notebooks' architecture; slow convergence for the smooth ablation from the Adam point), Newton-step variants over all parameters, and an ablation that removes the first layer's normalisation on the full benchmark. Scope as before: three seeds, one corruption rate and window, the convex final-layer ablation, embedding held fixed.
 
 **Next step.** Make the comparison less noisy before ranking methods further: the remaining M4 items, agreement as a function of the number of reference seeds and of the TracIn checkpoint interval, and a linear datamodeling score over random subsets. Then TRAK-style random projections, which reuse the Gauss-Newton gradients built today.
+
+## 2026-12-18 — Linear datamodeling score and removal-and-retrain curves
+
+**Question.** Until now every attribution estimate was judged by its agreement with leave-group-out retraining one unit at a time, against a 3-seed reference whose deltas are mostly within retraining noise. Do the estimates also predict what happens when many training units are removed at once (the linear datamodeling score, LDS)? Does a linear datamodel fitted directly on subset refits do better at a comparable cost? And does removing a ranking's top units, then retraining, move the malicious targets' scores the way the ranking claims?
+
+**Built.**
+- `xpids/attribution/datamodels.py`: `SubsetDesign` and `sample_subsets` (random subsets that keep a fixed fraction of the units, seeded), `remove_units` (one pass over the events for several process or process-tree units), `subset_outputs` (refit on every subset with several seeds and score the targets), `additive_predictions` (the full-data score plus the removed units' deltas), `linear_datamodeling_score` (Spearman correlation over subsets between predicted and retrained scores, averaged over targets, and the same for the targets' mean score), `SubsetOutputs.seed_lds` (one seed's retrained scores as a prediction of another's), and linear datamodels: ridge regression of the retrained scores on the inclusion masks with an unpenalised intercept, the penalty chosen per target by exact leave-one-out error on the fitting subsets (`ridge_leave_one_out`, `fit_ridge`, `linear_datamodel`), returned as an `AttributionMatrix` with delta `-weight`.
+- `xpids/attribution/removal.py`: `removal_curve` (remove a ranking's top `k` units together, refit with several seeds, and record the shift of the targets' mean score against a full-data fit with the same seed, next to the additive prediction from the ranking's own deltas), `ranked_units`, and `planted_first`, a reference ranking that lists the units holding planted contamination first.
+- `experiments/datamodeling_score.py`, `configs/datamodeling_score.toml`: the corrupted benchmark and convex final-layer detector of 2026-12-17, process-tree units, every estimate of that day plus a single-seed reference and a random estimate. Subsets keep 50% or 90% of the 66 process trees; per fraction, 100 subsets are each refitted (embedding fixed) with 3 classifier seeds; the first 60 fit the datamodel and every LDS is measured on the other 40. Removal curves for six rankings plus `planted_first`, at k = 1, 2, 4, 8, 16, with 3 classifier seeds. The reference, the subset refits and the removal curves use disjoint classifier seeds (offsets 0/100/200, 300/400/500 and 600/700/800), so no estimate is scored against the refits it was computed from.
+- Tests with hand-computed values: subset sizes and seeding, multi-unit removal, LDS by hand (0.5 for a single transposition of three subsets) and its nan handling; an additive toy detector on which leave-one-out deltas predict every subset exactly (LDS 1, and −1 for negated deltas), and a max-score detector on which they do not; the ridge leave-one-out error against brute-force refits; recovery of additive weights exactly with varying subset sizes and only up to a common shift with fixed-size subsets (the inclusion masks' row sums are constant, so the intercept absorbs any shared shift; rankings and LDS are unaffected); removal-curve shifts by hand, seed offsets cancelling against their own full fit, and the additive prediction departing from the retrained shift for the max-score detector.
+
+**Commands.**
+```
+light python -m pytest -o addopts= -q
+/usr/bin/time -l light python -m experiments.datamodeling_score --config configs/datamodeling_score.toml
+```
+Load average 2.64 and 76% of memory free before the experiment. Wall time 298 s, peak resident memory 369 MB ([env.json](results/2026-12-18-datamodeling-score/env.json), [time_l.txt](results/2026-12-18-datamodeling-score/time_l.txt)), at commit 91eb692 with a clean tree.
+
+**Results** ([metrics.json](results/2026-12-18-datamodeling-score/metrics.json), [lds.csv](results/2026-12-18-datamodeling-score/lds.csv), [removal.csv](results/2026-12-18-datamodeling-score/removal.csv)). Synthetic benchmark, 3 seeds, mean ± sample standard deviation; 66 process-tree units, 20 malicious test targets and 2 contaminated trees per seed. The detector and every estimate reproduce 2026-12-17 (process ROC AUC 0.609 ± 0.012; Gauss-Newton influence against the reference, Pearson 0.724 ± 0.152).
+
+LDS on 40 held-out subsets per seed, against the 3-seed mean of the retrained scores:
+
+| Estimate | LDS, 50% kept | LDS of mean score, 50% kept | LDS, 90% kept |
+|---|---|---|---|
+| linear datamodel (fitted on 60 subsets × 3 seeds) | 0.612 ± 0.022 | 0.785 ± 0.026 | 0.458 ± 0.088 |
+| leave-group-out, 3-seed average | 0.531 ± 0.067 | 0.811 ± 0.099 | 0.451 ± 0.023 |
+| whole classifier, Gauss-Newton, damping 1e-2 | 0.525 ± 0.067 | 0.850 ± 0.078 | 0.341 ± 0.066 |
+| final layer, damping 0 | 0.511 ± 0.084 | 0.866 ± 0.028 | 0.388 ± 0.089 |
+| TracIn, Adam-scaled | 0.429 ± 0.059 | 0.741 ± 0.022 | 0.287 ± 0.092 |
+| whole classifier, Gauss-Newton, damping 0 | 0.412 ± 0.047 | 0.766 ± 0.131 | 0.262 ± 0.068 |
+| leave-group-out, single seed | 0.410 ± 0.074 | 0.630 ± 0.062 | 0.338 ± 0.096 |
+| whole classifier, Hessian, damping 1e-2 | 0.344 ± 0.159 | 0.672 ± 0.168 | 0.303 ± 0.173 |
+| random deltas | 0.019 ± 0.004 | 0.154 ± 0.049 | 0.042 ± 0.047 |
+| one seed's refits predicting another's | 0.743 ± 0.043 | 0.934 ± 0.030 | 0.438 ± 0.063 |
+
+The 90% datamodel is fitted on 90% subsets. Per seed at 50% kept, the datamodel's LDS is 0.635, 0.591 and 0.611 against 0.495, 0.608 and 0.489 for the 3-seed reference: higher on two seeds of three. Gauss-Newton influence at damping 1e-2 is above damping 0 on every seed (0.565 against 0.442, 0.448 against 0.357, 0.563 against 0.437), and the 3-seed reference is above the single-seed one on every seed. The datamodel's ridge penalty was chosen per target from 0.01 to 100; every value in the grid was chosen for some target.
+
+Removal-and-retrain curves: shift of the 20 targets' mean anomaly score (full-data mean about 0.2) after removing the top k trees:
+
+| Ranking | k = 1 | k = 2 | k = 4 | k = 8 | k = 16 |
+|---|---|---|---|---|---|
+| leave-group-out, 3-seed average | 0.103 ± 0.030 | 0.163 ± 0.038 | 0.244 ± 0.036 | 0.259 ± 0.016 | 0.235 ± 0.020 |
+| whole classifier, Gauss-Newton, damping 0 | 0.069 ± 0.060 | 0.166 ± 0.033 | 0.251 ± 0.029 | 0.242 ± 0.026 | 0.239 ± 0.034 |
+| final layer, damping 0 | 0.084 ± 0.059 | 0.155 ± 0.018 | 0.229 ± 0.054 | 0.333 ± 0.018 | 0.389 ± 0.025 |
+| TracIn, Adam-scaled | 0.069 ± 0.032 | 0.120 ± 0.039 | 0.201 ± 0.089 | 0.283 ± 0.036 | 0.389 ± 0.024 |
+| linear datamodel, 50% | 0.103 ± 0.030 | 0.166 ± 0.033 | 0.243 ± 0.035 | 0.282 ± 0.063 | 0.311 ± 0.019 |
+| planted contamination first | 0.067 ± 0.013 | 0.166 ± 0.033 | 0.168 ± 0.032 | 0.199 ± 0.024 | 0.207 ± 0.029 |
+| random | −0.001 ± 0.017 | −0.011 ± 0.005 | −0.015 ± 0.011 | 0.023 ± 0.039 | 0.043 ± 0.054 |
+
+Gauss-Newton influence and the datamodel put both contaminated trees in their top 2 on every seed, which is why their k = 2 points equal the planted-first one (same removal, same seeds). The additive prediction of the reference's own deltas is 0.217 ± 0.057 at k = 4 against a measured 0.244, and 0.362 ± 0.092 at k = 16 against 0.235. Influence predictions fall short of the measured shift (k = 4: Gauss-Newton 0.143 against 0.251, final layer 0.091 against 0.229). TracIn's summed scores are not on the score scale (3.31 ± 1.09 predicted at k = 1), so only its ranking is meaningful.
+
+The 50% datamodel also ranks contaminated trees first on every seed (AP 1.000; chance 0.032) and agrees with the leave-group-out reference at Pearson 0.670 ± 0.113. No estimate finds poisoned trees (AP at most 0.158; chance 0.062).
+
+**Interpretation and caveats.**
+- At half the units removed, every estimate except the Hessian at damping 0 and the random one predicts how retrained scores order the subsets, well above chance, but below what one seed's refits predict of another's (0.743). That last number compares single seeds; the estimates are scored against a 3-seed mean, which is less noisy, so it is an indication of the noise level, not an upper bound.
+- The linear datamodel has the highest mean per-target LDS at 50% kept, but not on every seed, and it costs 180 refits per seed against 201 for the 3-seed leave-group-out reference; it is not a cheap estimate. Among the cheap ones, Gauss-Newton influence with damping 1e-2 and final-layer influence come close to the reference's per-target LDS on average (0.525 and 0.511 against 0.531) and have a higher LDS of the mean score, at about 0.01 s and 0.002 s per unit. Damping matters for LDS on every seed although it barely changed agreement with leave-group-out (Pearson 0.734 against 0.724 on 2026-12-17).
+- Keeping 90% of the trees removes 7; the retrained scores then move less relative to retraining noise, and every LDS is lower, as is the seed-to-seed value (0.438). Only the reference and the 90% datamodel stay near it.
+- Removal curves: every attribution ranking raises the targets' scores far more than random removal, and from k = 4 more than removing the planted contamination first. So on this benchmark the training data that lowers the attacks' scores is not only the planted contamination: some benign process trees mask the camouflaged attacks too. The curve measures the targets the rankings were computed for, so it is a fidelity check, not a detection result; removing those benign trees may raise false alarms on benign test processes, which was not measured. Detection after cleaning, on attacks the ranking did not see, is milestone M6.
+- The reference's curve flattens after k = 4 while final-layer influence and TracIn keep rising to 0.389 at k = 16, and the reference's additive prediction overshoots at k = 16: single-unit deltas beyond the top few are mostly noise and the effects of removing many trees do not add up.
+- Scope: one benchmark configuration, process-tree units only, three seeds, 40 evaluation subsets per fraction, embedding fixed in every refit.
+
+**Next step.** TRAK-style random projections (milestone M3), evaluated directly with today's LDS harness; then agreement as a function of the number of reference seeds, and the first M6 experiment: cleaning the training window with these rankings and measuring detection and false alarms on held-out attacks.
