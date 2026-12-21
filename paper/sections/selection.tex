@@ -1,0 +1,30 @@
+\section{Choosing Hyper-Parameters on Separate Subsets}
+\label{sec:selection}
+
+\paragraph{Protocol.} Section~\ref{sec:trak} compared TRAK's projection dimension and damping, and Section~\ref{sec:datamodels} the dampings of the influence estimates, on the same held-out subsets their LDS was reported on. Here each estimate's setting is chosen on the 60 subsets per kept fraction on which the linear datamodel is fitted, and only the chosen setting's LDS on the 40 held-out subsets is reported. The criterion (mean per-target LDS), the grids and a tie-breaking order were fixed before the run: for TRAK, $k \in \{16, 32, 64, 128\}$, ensembles of 1, 3 or 5 models and relative damping $\lambda \in \{10^{-4}, \ldots, 1\}$ (60 settings); for whole-classifier influence with Gauss-Newton or Hessian curvature and for final-layer influence, damping $\mu \in \{0, 10^{-3}, 10^{-2}, 10^{-1}, 1\}$. A setting is chosen per benchmark seed. We also record the selection's optimism (its fitting-subset LDS minus its held-out LDS), its regret against the best held-out setting (recorded only for this purpose), and how often the same setting is chosen over 200 bootstrap resamples of the fitting subsets. The benchmark, detector, subsets and refit seeds are those of Sections~\ref{sec:datamodels} and~\ref{sec:trak}, whose held-out values are reproduced exactly.
+
+\paragraph{Results.} All values are on the synthetic benchmark, three seeds (\texttt{research/results/2026-12-21-hyperparameter-selection}); Table~\ref{tab:selection} summarises them. At $\alpha = 0.5$ TRAK's chosen settings all use five models and $\lambda \in \{10^{-1}, 1\}$; they reach a held-out LDS of $0.518 \pm 0.019$ at $\alpha = 0.5$, against $0.398 \pm 0.038$ for the setting fixed before the run in Section~\ref{sec:trak}, higher on every seed. That is close to the three-seed leave-group-out reference ($0.531 \pm 0.067$) and to Gauss-Newton influence with its damping chosen the same way ($0.534 \pm 0.052$) on average, but the per-seed comparison is mixed: TRAK is above the reference on two seeds of three and above Gauss-Newton influence on one. At $\alpha = 0.9$ it is below the reference on every seed. The exact TRAK setting is not stable (the per-seed choice is selected in 44\% to 92.5\% of bootstrap resamples), but its regret is small ($0.010 \pm 0.009$) because the best settings are close together. For Gauss-Newton and final-layer influence the selection keeps the dampings used earlier on most seeds and has zero regret at $\alpha = 0.5$. For the Hessian it moves to stronger damping and raises the LDS from $0.344 \pm 0.159$ to $0.436 \pm 0.085$, but on the two seeds where it changed the damping the contaminated trees are no longer ranked first (average precision $0.325$ and $0.310$, against $1.000$). Selection optimism is $0.028$ to $0.058$ on average across families at $\alpha = 0.5$, with spreads of the same size; part of it is not due to selection, since 70 of the 75 settings score higher on the fitting subsets than on the held-out ones.
+
+\paragraph{Discussion.} Choosing TRAK's damping on separate subsets confirms the trend seen in Section~\ref{sec:trak}: with fewer training nodes than classifier parameters, a strongly damped solve predicts subset retraining better. With three seeds and mixed per-seed outcomes, the data do not support ranking TRAK, Gauss-Newton influence and the retraining reference against each other at $\alpha = 0.5$. Choosing by LDS can also lose a property an analyst cares about, as the Hessian estimate shows, so the selection criterion should be reported with every tuned result.
+
+\begin{table}[t]
+\centering
+\caption{Held-out LDS of settings chosen on the 60 fitting subsets per seed, process-tree units, convex final-layer ablation, synthetic benchmark (full camouflage, 5\% contamination, 5\% poisoning), mean $\pm$ sample standard deviation over three seeds. ``Earlier'' is the setting reported in Sections~\ref{sec:datamodels} and~\ref{sec:trak} (TRAK: $k = 64$, 5 models, $\lambda = 10^{-3}$; Gauss-Newton and Hessian: $\mu = 10^{-2}$; final layer: $\mu = 0$).}
+\label{tab:selection}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{$\alpha{=}0.5$} & \multicolumn{2}{c}{$\alpha{=}0.9$} \\
+Estimate & Chosen & Earlier & Chosen & Earlier \\
+\midrule
+TRAK & $0.518 \pm 0.019$ & $0.398 \pm 0.038$ & $0.380 \pm 0.051$ & $0.306 \pm 0.047$ \\
+Whole classifier, Gauss-Newton & $0.534 \pm 0.052$ & $0.525 \pm 0.067$ & $0.341 \pm 0.066$ & $0.341 \pm 0.066$ \\
+Whole classifier, Hessian & $0.436 \pm 0.085$ & $0.344 \pm 0.159$ & $0.315 \pm 0.151$ & $0.303 \pm 0.173$ \\
+Final layer & $0.513 \pm 0.084$ & $0.511 \pm 0.084$ & $0.388 \pm 0.089$ & $0.388 \pm 0.089$ \\
+\midrule
+LGO, three-seed average & \multicolumn{2}{c}{$0.531 \pm 0.067$} & \multicolumn{2}{c}{$0.451 \pm 0.023$} \\
+Linear datamodel & \multicolumn{2}{c}{$0.612 \pm 0.022$} & \multicolumn{2}{c}{$0.458 \pm 0.088$} \\
+TracIn, Adam-scaled & \multicolumn{2}{c}{$0.429 \pm 0.059$} & \multicolumn{2}{c}{$0.287 \pm 0.092$} \\
+\bottomrule
+\end{tabular}
+\end{table}
