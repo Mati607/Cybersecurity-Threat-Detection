@@ -22,6 +22,8 @@ ranking's top units to draw removal-and-retrain curves.
 :mod:`xpids.attribution.trak` estimates the deltas TRAK-style, from random
 projections of the per-node margin gradients of
 :mod:`xpids.attribution.margins` over an ensemble of refits.
+:mod:`xpids.attribution.selection` chooses an estimate's hyper-parameters on
+fitting subsets and scores the choice on held-out ones.
 """
 
 from xpids.attribution.agreement import Agreement, agreement
@@ -64,6 +66,16 @@ from xpids.attribution.reoptimise import (
     scale_diagnostics,
     stationary_detector,
 )
+from xpids.attribution.selection import (
+    BootstrapChoice,
+    CandidateFamily,
+    Criterion,
+    SelectionOutcome,
+    bootstrap_choice_frequency,
+    choose,
+    pooled_choice,
+    selection_outcome,
+)
 from xpids.attribution.solvers import Solver, SolverConfig
 from xpids.attribution.tracin import TracInVariant, tracin
 from xpids.attribution.trak import GramWeighting, TrakConfig, TrakEnsemble, trak
@@ -81,6 +93,9 @@ __all__ = [
     "Aggregate",
     "Agreement",
     "AttributionMatrix",
+    "BootstrapChoice",
+    "CandidateFamily",
+    "Criterion",
     "Curvature",
     "CurvatureSystem",
     "GramWeighting",
@@ -98,6 +113,7 @@ __all__ = [
     "RetrainingNoise",
     "ScaleDiagnostics",
     "SeedAveragedAttribution",
+    "SelectionOutcome",
     "Solver",
     "SolverConfig",
     "SubsetDesign",
@@ -108,6 +124,8 @@ __all__ = [
     "TrakEnsemble",
     "UnitKind",
     "agreement",
+    "bootstrap_choice_frequency",
+    "choose",
     "classifier_leave_group_out",
     "curvature_system",
     "final_layer_leave_group_out",
@@ -118,6 +136,7 @@ __all__ = [
     "linear_datamodel",
     "linear_datamodeling_score",
     "matrix_lds",
+    "pooled_choice",
     "random_scores",
     "ranking_quality",
     "removal_curve",
@@ -126,6 +145,7 @@ __all__ = [
     "sample_subsets",
     "scale_diagnostics",
     "seed_averaged_leave_group_out",
+    "selection_outcome",
     "stationary_detector",
     "subset_outputs",
     "tracin",
