@@ -1,0 +1,2210 @@
+{
+  "note": "synthetic benchmark; no real data",
+  "per_seed": [
+    {
+      "methods": {
+        "lgo_frozen_avg": {
+          "detector_cleaned/threshold_cleaned": {
+            "chain_detection_rate": 0.5,
+            "false_alarm_rate": 0.018115942028985508,
+            "process_precision": 0.7857142857142857,
+            "process_recall": 0.20000000000000004,
+            "threshold": 0.6483757307334922
+          },
+          "detector_cleaned/threshold_original": {
+            "chain_detection_rate": 0.4166666666666667,
+            "false_alarm_rate": 0.0036231884057971015,
+            "process_precision": 0.9523809523809524,
+            "process_recall": 0.16666666666666666,
+            "threshold": 0.8073661488760077
+          },
+          "detector_original/threshold_cleaned": {
+            "chain_detection_rate": 0.0,
+            "false_alarm_rate": 0.021739130434782608,
+            "process_precision": 0.0,
+            "process_recall": 0.0,
+            "threshold": 0.6483757307334922
+          },
+          "detector_original/threshold_original": {
+            "chain_detection_rate": 0.0,
+            "false_alarm_rate": 0.007246376811594203,
+            "process_precision": 0.0,
+            "process_recall": 0.0,
+            "threshold": 0.8073661488760077
+          }
+        },
+        "planted_contamination": {
+          "detector_cleaned/threshold_cleaned": {
+            "chain_detection_rate": 0.5,
+            "false_alarm_rate": 0.010869565217391304,
+            "process_precision": 0.8571428571428571,
+            "process_recall": 0.20000000000000004,
+            "threshold": 0.6311057062254525
+          },
+          "detector_cleaned/threshold_original": {
+            "chain_detection_rate": 0.4166666666666667,
+            "false_alarm_rate": 0.007246376811594203,
+            "process_precision": 0.9047619047619048,
+            "process_recall": 0.16666666666666666,
+            "threshold": 0.8073661488760077
+          },
+          "detector_original/threshold_cleaned": {
+            "chain_detection_rate": 0.0,
+            "false_alarm_rate": 0.021739130434782608,
+            "process_precision": 0.0,
+            "process_recall": 0.0,
+            "threshold": 0.6311057062254525
+          },
+          "detector_original/threshold_original": {
+            "chain_detection_rate": 0.0,
+            "false_alarm_rate": 0.007246376811594203,
+            "process_precision": 0.0,
+            "process_recall": 0.0,
+            "threshold": 0.8073661488760077
+          }
+        },
+        "self_anomaly": {
+          "detector_cleaned/threshold_cleaned": {
+            "chain_detection_rate": 0.5,
+            "false_alarm_rate": 0.05434782608695652,
+            "process_precision": 0.6245421245421245,
+            "process_recall": 0.27777777777777773,
+            "threshold": 0.37060991861762654
+          },
+          "detector_cleaned/threshold_original": {
+            "chain_detection_rate": 0.47222222222222227,
+            "false_alarm_rate": 0.04710144927536231,
+            "process_precision": 0.5796296296296296,
+            "process_recall": 0.19999999999999998,
+            "threshold": 0.8073661488760077
+          },
+          "detector_original/threshold_cleaned": {
+            "chain_detection_rate": 0.05555555555555555,
+            "false_alarm_rate": 0.036231884057971016,
+            "process_precision": 0.1111111111111111,
+            "process_recall": 0.022222222222222223,
+            "threshold": 0.37060991861762654
+          },
+          "detector_original/threshold_original": {
+            "chain_detection_rate": 0.0,
+            "false_alarm_rate": 0.007246376811594203,
+            "process_precision": 0.0,
+            "process_recall": 0.0,
+            "threshold": 0.8073661488760077
+          }
+        },
+        "tracin_adam": {
+          "detector_cleaned/threshold_cleaned": {
+            "chain_detection_rate": 0.47222222222222227,
+            "false_alarm_rate": 0.03260869565217391,
+            "process_precision": 0.6638888888888889,
+            "process_recall": 0.19999999999999998,
+            "threshold": 0.7026689444128733
+          },
+          "detector_cleaned/threshold_original": {
+            "chain_detection_rate": 0.2777777777777778,
+            "false_alarm_rate": 0.021739130434782608,
+            "process_precision": 0.5972222222222222,
+            "process_recall": 0.1111111111111111,
+            "threshold": 0.8073661488760077
+          },
+          "detector_original/threshold_cleaned": {
+            "chain_detection_rate": 0.0,
+            "false_alarm_rate": 0.014492753623188406,
+            "process_precision": 0.0,
+            "process_recall": 0.0,
+            "threshold": 0.7026689444128733
+          },
+          "detector_original/threshold_original": {
+            "chain_detection_rate": 0.0,
+            "false_alarm_rate": 0.007246376811594203,
+            "process_precision": 0.0,
+            "process_recall": 0.0,
+            "threshold": 0.8073661488760077
+          }
+        },
+        "trak_k128_m5_d1": {
+          "detector_cleaned/threshold_cleaned": {
+            "chain_detection_rate": 0.5,
+            "false_alarm_rate": 0.025362318840579712,
+            "process_precision": 0.7425925925925926,
+            "process_recall": 0.22222222222222224,
+            "threshold": 0.7719860336557635
+          },
+          "detector_cleaned/threshold_original": {
+            "chain_detection_rate": 0.5,
+            "false_alarm_rate": 0.018115942028985508,
+            "process_precision": 0.7857142857142857,
+            "process_recall": 0.20000000000000004,
+            "threshold": 0.8073661488760077
+          },
+          "detector_original/threshold_cleaned": {
+            "chain_detection_rate": 0.0,
+            "false_alarm_rate": 0.007246376811594203,
+            "process_precision": 0.0,
+            "process_recall": 0.0,
+            "threshold": 0.7719860336557635
+          },
+          "detector_original/threshold_original": {
+            "chain_detection_rate": 0.0,
+            "false_alarm_rate": 0.007246376811594203,
+            "process_precision": 0.0,
+            "process_recall": 0.0,
+            "threshold": 0.8073661488760077
+          }
+        },
+        "whole_gauss_newton@0.01": {
+          "detector_cleaned/threshold_cleaned": {
+            "chain_detection_rate": 0.5,
+            "false_alarm_rate": 0.025362318840579712,
+            "process_precision": 0.7425925925925926,
+            "process_recall": 0.22222222222222224,
+            "threshold": 0.7719860336557635
+          },
+          "detector_cleaned/threshold_original": {
+            "chain_detection_rate": 0.5,
+            "false_alarm_rate": 0.018115942028985508,
+            "process_precision": 0.7857142857142857,
+            "process_recall": 0.20000000000000004,
+            "threshold": 0.8073661488760077
+          },
+          "detector_original/threshold_cleaned": {
+            "chain_detection_rate": 0.0,
+            "false_alarm_rate": 0.007246376811594203,
+            "process_precision": 0.0,
+            "process_recall": 0.0,
+            "threshold": 0.7719860336557635
+          },
+          "detector_original/threshold_original": {
+            "chain_detection_rate": 0.0,
+            "false_alarm_rate": 0.007246376811594203,
+            "process_precision": 0.0,
+            "process_recall": 0.0,
+            "threshold": 0.8073661488760077
+          }
+        }
+      },
+      "seed": 10
+    },
+    {
+      "methods": {
+        "lgo_frozen_avg": {
+          "detector_cleaned/threshold_cleaned": {
+            "chain_detection_rate": 0.75,
+            "false_alarm_rate": 0.15384615384615385,
+            "process_precision": 0.5145658263305322,
+            "process_recall": 0.5666666666666667,
+            "threshold": 0.20198472574475912
+          },
+          "detector_cleaned/threshold_original": {
+            "chain_detection_rate": 0.75,
+            "false_alarm_rate": 0.09935897435897435,
+            "process_precision": 0.5375494071146245,
+            "process_recall": 0.4000000000000001,
+            "threshold": 0.7775771738095174
+          },
+          "detector_original/threshold_cleaned": {
+            "chain_detection_rate": 0.75,
+            "false_alarm_rate": 0.15705128205128205,
+            "process_precision": 0.5091894822445107,
+            "process_recall": 0.5666666666666667,
+            "threshold": 0.20198472574475912
+          },
+          "detector_original/threshold_original": {
+            "chain_detection_rate": 0.0,
+            "false_alarm_rate": 0.09935897435897435,
+            "process_precision": 0.0,
+            "process_recall": 0.0,
+            "threshold": 0.7775771738095174
+          }
+        },
+        "planted_contamination": {
+          "detector_cleaned/threshold_cleaned": {
+            "chain_detection_rate": 0.5,
+            "false_alarm_rate": 0.09294871794871795,
+            "process_precision": 0.3833333333333333,
+            "process_recall": 0.20000000000000004,
+            "threshold": 0.8777762153918186
+          },
+          "detector_cleaned/threshold_original": {
+            "chain_detection_rate": 0.5,
+            "false_alarm_rate": 0.1185897435897436,
+            "process_precision": 0.3515594541910331,
+            "process_recall": 0.22222222222222224,
+            "threshold": 0.7775771738095174
+          },
+          "detector_original/threshold_cleaned": {
+            "chain_detection_rate": 0.0,
+            "false_alarm_rate": 0.08653846153846155,
+            "process_precision": 0.0,
+            "process_recall": 0.0,
+            "threshold": 0.8777762153918186
+          },
+          "detector_original/threshold_original": {
+            "chain_detection_rate": 0.0,
+            "false_alarm_rate": 0.09935897435897435,
+            "process_precision": 0.0,
+            "process_recall": 0.0,
+            "threshold": 0.7775771738095174
+          }
+        },
+        "self_anomaly": {
+          "detector_cleaned/threshold_cleaned": {
+            "chain_detection_rate": 0.75,
+            "false_alarm_rate": 0.1378205128205128,
+            "process_precision": 0.45584045584045585,
+            "process_recall": 0.4000000000000001,
+            "threshold": 0.47564249609617065
+          },
+          "detector_cleaned/threshold_original": {
+            "chain_detection_rate": 0.75,
+            "false_alarm_rate": 0.09935897435897435,
+            "process_precision": 0.5303030303030303,
+            "process_recall": 0.3888888888888889,
+            "threshold": 0.7775771738095174
+          },
+          "detector_original/threshold_cleaned": {
+            "chain_detection_rate": 0.16666666666666666,
+            "false_alarm_rate": 0.1346153846153846,
+            "process_precision": 0.12222222222222222,
+            "process_recall": 0.06666666666666667,
+            "threshold": 0.47564249609617065
+          },
+          "detector_original/threshold_original": {
+            "chain_detection_rate": 0.0,
+            "false_alarm_rate": 0.09935897435897435,
+            "process_precision": 0.0,
+            "process_recall": 0.0,
+            "threshold": 0.7775771738095174
+          }
+        },
+        "tracin_adam": {
+          "detector_cleaned/threshold_cleaned": {
+            "chain_detection_rate": 0.75,
+            "false_alarm_rate": 0.1378205128205128,
+            "process_precision": 0.52191091954023,
+            "process_recall": 0.5222222222222223,
+            "threshold": 0.4494638961273452
+          },
+          "detector_cleaned/threshold_original": {
+            "chain_detection_rate": 0.75,
+            "false_alarm_rate": 0.11217948717948718,
+            "process_precision": 0.5072463768115942,
+            "process_recall": 0.4000000000000001,
+            "threshold": 0.7775771738095174
+          },
+          "detector_original/threshold_cleaned": {
+            "chain_detection_rate": 0.25,
+            "false_alarm_rate": 0.14102564102564102,
+            "process_precision": 0.17456922162804514,
+            "process_recall": 0.11111111111111112,
+            "threshold": 0.4494638961273452
+          },
+          "detector_original/threshold_original": {
+            "chain_detection_rate": 0.0,
+            "false_alarm_rate": 0.09935897435897435,
+            "process_precision": 0.0,
+            "process_recall": 0.0,
+            "threshold": 0.7775771738095174
+          }
+        },
+        "trak_k128_m5_d1": {
+          "detector_cleaned/threshold_cleaned": {
+            "chain_detection_rate": 0.75,
+            "false_alarm_rate": 0.1378205128205128,
+            "process_precision": 0.52191091954023,
+            "process_recall": 0.5222222222222223,
+            "threshold": 0.4494638961273452
+          },
+          "detector_cleaned/threshold_original": {
+            "chain_detection_rate": 0.75,
+            "false_alarm_rate": 0.11217948717948718,
+            "process_precision": 0.5072463768115942,
+            "process_recall": 0.4000000000000001,
+            "threshold": 0.7775771738095174
+          },
+          "detector_original/threshold_cleaned": {
+            "chain_detection_rate": 0.25,
+            "false_alarm_rate": 0.14102564102564102,
+            "process_precision": 0.17456922162804514,
+            "process_recall": 0.11111111111111112,
+            "threshold": 0.4494638961273452
+          },
+          "detector_original/threshold_original": {
+            "chain_detection_rate": 0.0,
+            "false_alarm_rate": 0.09935897435897435,
+            "process_precision": 0.0,
+            "process_recall": 0.0,
+            "threshold": 0.7775771738095174
+          }
+        },
+        "whole_gauss_newton@0.01": {
+          "detector_cleaned/threshold_cleaned": {
+            "chain_detection_rate": 0.75,
+            "false_alarm_rate": 0.1378205128205128,
+            "process_precision": 0.52191091954023,
+            "process_recall": 0.5222222222222223,
+            "threshold": 0.4494638961273452
+          },
+          "detector_cleaned/threshold_original": {
+            "chain_detection_rate": 0.75,
+            "false_alarm_rate": 0.11217948717948718,
+            "process_precision": 0.5072463768115942,
+            "process_recall": 0.4000000000000001,
+            "threshold": 0.7775771738095174
+          },
+          "detector_original/threshold_cleaned": {
+            "chain_detection_rate": 0.25,
+            "false_alarm_rate": 0.14102564102564102,
+            "process_precision": 0.17456922162804514,
+            "process_recall": 0.11111111111111112,
+            "threshold": 0.4494638961273452
+          },
+          "detector_original/threshold_original": {
+            "chain_detection_rate": 0.0,
+            "false_alarm_rate": 0.09935897435897435,
+            "process_precision": 0.0,
+            "process_recall": 0.0,
+            "threshold": 0.7775771738095174
+          }
+        }
+      },
+      "seed": 11
+    },
+    {
+      "methods": {
+        "lgo_frozen_avg": {
+          "detector_cleaned/threshold_cleaned": {
+            "chain_detection_rate": 0.5,
+            "false_alarm_rate": 0.02127659574468085,
+            "process_precision": 0.8441558441558441,
+            "process_recall": 0.3666666666666667,
+            "threshold": 0.6651955727879586
+          },
+          "detector_cleaned/threshold_original": {
+            "chain_detection_rate": 0.5,
+            "false_alarm_rate": 0.02127659574468085,
+            "process_precision": 0.8214452214452215,
+            "process_recall": 0.3111111111111111,
+            "threshold": 0.7329103284195639
+          },
+          "detector_original/threshold_cleaned": {
+            "chain_detection_rate": 0.25,
+            "false_alarm_rate": 0.03900709219858156,
+            "process_precision": 0.4523809523809524,
+            "process_recall": 0.10000000000000002,
+            "threshold": 0.6651955727879586
+          },
+          "detector_original/threshold_original": {
+            "chain_detection_rate": 0.2222222222222222,
+            "false_alarm_rate": 0.028368794326241134,
+            "process_precision": 0.5317460317460317,
+            "process_recall": 0.08888888888888889,
+            "threshold": 0.7329103284195639
+          }
+        },
+        "planted_contamination": {
+          "detector_cleaned/threshold_cleaned": {
+            "chain_detection_rate": 0.5,
+            "false_alarm_rate": 0.02127659574468085,
+            "process_precision": 0.8177008177008177,
+            "process_recall": 0.3111111111111111,
+            "threshold": 0.7009031269818751
+          },
+          "detector_cleaned/threshold_original": {
+            "chain_detection_rate": 0.5,
+            "false_alarm_rate": 0.02127659574468085,
+            "process_precision": 0.7986531986531986,
+            "process_recall": 0.26666666666666666,
+            "threshold": 0.7329103284195639
+          },
+          "detector_original/threshold_cleaned": {
+            "chain_detection_rate": 0.2222222222222222,
+            "false_alarm_rate": 0.028368794326241134,
+            "process_precision": 0.5317460317460317,
+            "process_recall": 0.08888888888888889,
+            "threshold": 0.7009031269818751
+          },
+          "detector_original/threshold_original": {
+            "chain_detection_rate": 0.2222222222222222,
+            "false_alarm_rate": 0.028368794326241134,
+            "process_precision": 0.5317460317460317,
+            "process_recall": 0.08888888888888889,
+            "threshold": 0.7329103284195639
+          }
+        },
+        "self_anomaly": {
+          "detector_cleaned/threshold_cleaned": {
+            "chain_detection_rate": 0.75,
+            "false_alarm_rate": 0.07092198581560284,
+            "process_precision": 0.6795125164690382,
+            "process_recall": 0.45555555555555555,
+            "threshold": 0.4722340190830037
+          },
+          "detector_cleaned/threshold_original": {
+            "chain_detection_rate": 0.75,
+            "false_alarm_rate": 0.04964539007092198,
+            "process_precision": 0.7278717154878146,
+            "process_recall": 0.3888888888888889,
+            "threshold": 0.7329103284195639
+          },
+          "detector_original/threshold_cleaned": {
+            "chain_detection_rate": 0.6666666666666666,
+            "false_alarm_rate": 0.07092198581560284,
+            "process_precision": 0.5529411764705882,
+            "process_recall": 0.26666666666666666,
+            "threshold": 0.4722340190830037
+          },
+          "detector_original/threshold_original": {
+            "chain_detection_rate": 0.2222222222222222,
+            "false_alarm_rate": 0.028368794326241134,
+            "process_precision": 0.5317460317460317,
+            "process_recall": 0.08888888888888889,
+            "threshold": 0.7329103284195639
+          }
+        },
+        "tracin_adam": {
+          "detector_cleaned/threshold_cleaned": {
+            "chain_detection_rate": 0.75,
+            "false_alarm_rate": 0.07092198581560284,
+            "process_precision": 0.6795125164690382,
+            "process_recall": 0.45555555555555555,
+            "threshold": 0.4722340190830037
+          },
+          "detector_cleaned/threshold_original": {
+            "chain_detection_rate": 0.75,
+            "false_alarm_rate": 0.04964539007092198,
+            "process_precision": 0.7278717154878146,
+            "process_recall": 0.3888888888888889,
+            "threshold": 0.7329103284195639
+          },
+          "detector_original/threshold_cleaned": {
+            "chain_detection_rate": 0.6666666666666666,
+            "false_alarm_rate": 0.07092198581560284,
+            "process_precision": 0.5529411764705882,
+            "process_recall": 0.26666666666666666,
+            "threshold": 0.4722340190830037
+          },
+          "detector_original/threshold_original": {
+            "chain_detection_rate": 0.2222222222222222,
+            "false_alarm_rate": 0.028368794326241134,
+            "process_precision": 0.5317460317460317,
+            "process_recall": 0.08888888888888889,
+            "threshold": 0.7329103284195639
+          }
+        },
+        "trak_k128_m5_d1": {
+          "detector_cleaned/threshold_cleaned": {
+            "chain_detection_rate": 0.75,
+            "false_alarm_rate": 0.028368794326241134,
+            "process_precision": 0.8274509803921569,
+            "process_recall": 0.43333333333333335,
+            "threshold": 0.6645041349446874
+          },
+          "detector_cleaned/threshold_original": {
+            "chain_detection_rate": 0.75,
+            "false_alarm_rate": 0.028368794326241134,
+            "process_precision": 0.8190476190476191,
+            "process_recall": 0.4000000000000001,
+            "threshold": 0.7329103284195639
+          },
+          "detector_original/threshold_cleaned": {
+            "chain_detection_rate": 0.25,
+            "false_alarm_rate": 0.035460992907801414,
+            "process_precision": 0.4761904761904762,
+            "process_recall": 0.10000000000000002,
+            "threshold": 0.6645041349446874
+          },
+          "detector_original/threshold_original": {
+            "chain_detection_rate": 0.2222222222222222,
+            "false_alarm_rate": 0.028368794326241134,
+            "process_precision": 0.5317460317460317,
+            "process_recall": 0.08888888888888889,
+            "threshold": 0.7329103284195639
+          }
+        },
+        "whole_gauss_newton@0.01": {
+          "detector_cleaned/threshold_cleaned": {
+            "chain_detection_rate": 0.75,
+            "false_alarm_rate": 0.02127659574468085,
+            "process_precision": 0.8655462184873949,
+            "process_recall": 0.43333333333333335,
+            "threshold": 0.6897002742263215
+          },
+          "detector_cleaned/threshold_original": {
+            "chain_detection_rate": 0.75,
+            "false_alarm_rate": 0.02127659574468085,
+            "process_precision": 0.8571428571428571,
+            "process_recall": 0.4000000000000001,
+            "threshold": 0.7329103284195639
+          },
+          "detector_original/threshold_cleaned": {
+            "chain_detection_rate": 0.25,
+            "false_alarm_rate": 0.035460992907801414,
+            "process_precision": 0.4761904761904762,
+            "process_recall": 0.10000000000000002,
+            "threshold": 0.6897002742263215
+          },
+          "detector_original/threshold_original": {
+            "chain_detection_rate": 0.2222222222222222,
+            "false_alarm_rate": 0.028368794326241134,
+            "process_precision": 0.5317460317460317,
+            "process_recall": 0.08888888888888889,
+            "threshold": 0.7329103284195639
+          }
+        }
+      },
+      "seed": 12
+    },
+    {
+      "methods": {
+        "lgo_frozen_avg": {
+          "detector_cleaned/threshold_cleaned": {
+            "chain_detection_rate": 0.5,
+            "false_alarm_rate": 0.06122448979591836,
+            "process_precision": 0.5888888888888889,
+            "process_recall": 0.3,
+            "threshold": 0.5491561900342979
+          },
+          "detector_cleaned/threshold_original": {
+            "chain_detection_rate": 0.5,
+            "false_alarm_rate": 0.03061224489795918,
+            "process_precision": 0.7514005602240896,
+            "process_recall": 0.25555555555555554,
+            "threshold": 0.7150458138713978
+          },
+          "detector_original/threshold_cleaned": {
+            "chain_detection_rate": 0.25,
+            "false_alarm_rate": 0.013605442176870748,
+            "process_precision": 0.7000000000000001,
+            "process_recall": 0.10000000000000002,
+            "threshold": 0.5491561900342979
+          },
+          "detector_original/threshold_original": {
+            "chain_detection_rate": 0.027777777777777776,
+            "false_alarm_rate": 0.006802721088435374,
+            "process_precision": 0.3333333333333333,
+            "process_recall": 0.011111111111111112,
+            "threshold": 0.7150458138713978
+          }
+        },
+        "planted_contamination": {
+          "detector_cleaned/threshold_cleaned": {
+            "chain_detection_rate": 0.5,
+            "false_alarm_rate": 0.013605442176870748,
+            "process_precision": 0.8857142857142857,
+            "process_recall": 0.3333333333333333,
+            "threshold": 0.5315580793077924
+          },
+          "detector_cleaned/threshold_original": {
+            "chain_detection_rate": 0.5,
+            "false_alarm_rate": 0.006802721088435374,
+            "process_precision": 0.9393939393939394,
+            "process_recall": 0.26666666666666666,
+            "threshold": 0.7150458138713978
+          },
+          "detector_original/threshold_cleaned": {
+            "chain_detection_rate": 0.25,
+            "false_alarm_rate": 0.017006802721088437,
+            "process_precision": 0.6666666666666666,
+            "process_recall": 0.10000000000000002,
+            "threshold": 0.5315580793077924
+          },
+          "detector_original/threshold_original": {
+            "chain_detection_rate": 0.027777777777777776,
+            "false_alarm_rate": 0.006802721088435374,
+            "process_precision": 0.3333333333333333,
+            "process_recall": 0.011111111111111112,
+            "threshold": 0.7150458138713978
+          }
+        },
+        "self_anomaly": {
+          "detector_cleaned/threshold_cleaned": {
+            "chain_detection_rate": 0.5,
+            "false_alarm_rate": 0.04421768707482993,
+            "process_precision": 0.670995670995671,
+            "process_recall": 0.2888888888888889,
+            "threshold": 0.5607330559945533
+          },
+          "detector_cleaned/threshold_original": {
+            "chain_detection_rate": 0.5,
+            "false_alarm_rate": 0.013605442176870748,
+            "process_precision": 0.8560606060606061,
+            "process_recall": 0.25555555555555554,
+            "threshold": 0.7150458138713978
+          },
+          "detector_original/threshold_cleaned": {
+            "chain_detection_rate": 0.19444444444444445,
+            "false_alarm_rate": 0.013605442176870748,
+            "process_precision": 0.6166666666666667,
+            "process_recall": 0.07777777777777778,
+            "threshold": 0.5607330559945533
+          },
+          "detector_original/threshold_original": {
+            "chain_detection_rate": 0.027777777777777776,
+            "false_alarm_rate": 0.006802721088435374,
+            "process_precision": 0.3333333333333333,
+            "process_recall": 0.011111111111111112,
+            "threshold": 0.7150458138713978
+          }
+        },
+        "tracin_adam": {
+          "detector_cleaned/threshold_cleaned": {
+            "chain_detection_rate": 0.5,
+            "false_alarm_rate": 0.06122448979591836,
+            "process_precision": 0.5951734539969834,
+            "process_recall": 0.3,
+            "threshold": 0.5246827638837914
+          },
+          "detector_cleaned/threshold_original": {
+            "chain_detection_rate": 0.5,
+            "false_alarm_rate": 0.044217687074829926,
+            "process_precision": 0.6424242424242425,
+            "process_recall": 0.25555555555555554,
+            "threshold": 0.7150458138713978
+          },
+          "detector_original/threshold_cleaned": {
+            "chain_detection_rate": 0.27777777777777773,
+            "false_alarm_rate": 0.017006802721088437,
+            "process_precision": 0.6833333333333332,
+            "process_recall": 0.11111111111111112,
+            "threshold": 0.5246827638837914
+          },
+          "detector_original/threshold_original": {
+            "chain_detection_rate": 0.027777777777777776,
+            "false_alarm_rate": 0.006802721088435374,
+            "process_precision": 0.3333333333333333,
+            "process_recall": 0.011111111111111112,
+            "threshold": 0.7150458138713978
+          }
+        },
+        "trak_k128_m5_d1": {
+          "detector_cleaned/threshold_cleaned": {
+            "chain_detection_rate": 0.5,
+            "false_alarm_rate": 0.023809523809523808,
+            "process_precision": 0.8174603174603176,
+            "process_recall": 0.3444444444444444,
+            "threshold": 0.5692783416244663
+          },
+          "detector_cleaned/threshold_original": {
+            "chain_detection_rate": 0.5,
+            "false_alarm_rate": 0.01020408163265306,
+            "process_precision": 0.9166666666666666,
+            "process_recall": 0.27777777777777773,
+            "threshold": 0.7150458138713978
+          },
+          "detector_original/threshold_cleaned": {
+            "chain_detection_rate": 0.25,
+            "false_alarm_rate": 0.013605442176870748,
+            "process_precision": 0.7000000000000001,
+            "process_recall": 0.10000000000000002,
+            "threshold": 0.5692783416244663
+          },
+          "detector_original/threshold_original": {
+            "chain_detection_rate": 0.027777777777777776,
+            "false_alarm_rate": 0.006802721088435374,
+            "process_precision": 0.3333333333333333,
+            "process_recall": 0.011111111111111112,
+            "threshold": 0.7150458138713978
+          }
+        },
+        "whole_gauss_newton@0.01": {
+          "detector_cleaned/threshold_cleaned": {
+            "chain_detection_rate": 0.5,
+            "false_alarm_rate": 0.023809523809523808,
+            "process_precision": 0.7954545454545455,
+            "process_recall": 0.3,
+            "threshold": 0.507846461098215
+          },
+          "detector_cleaned/threshold_original": {
+            "chain_detection_rate": 0.5,
+            "false_alarm_rate": 0.003401360544217687,
+            "process_precision": 0.9666666666666667,
+            "process_recall": 0.27777777777777773,
+            "threshold": 0.7150458138713978
+          },
+          "detector_original/threshold_cleaned": {
+            "chain_detection_rate": 0.27777777777777773,
+            "false_alarm_rate": 0.017006802721088433,
+            "process_precision": 0.6722222222222222,
+            "process_recall": 0.11111111111111112,
+            "threshold": 0.507846461098215
+          },
+          "detector_original/threshold_original": {
+            "chain_detection_rate": 0.027777777777777776,
+            "false_alarm_rate": 0.006802721088435374,
+            "process_precision": 0.3333333333333333,
+            "process_recall": 0.011111111111111112,
+            "threshold": 0.7150458138713978
+          }
+        }
+      },
+      "seed": 13
+    },
+    {
+      "methods": {
+        "lgo_frozen_avg": {
+          "detector_cleaned/threshold_cleaned": {
+            "chain_detection_rate": 0.75,
+            "false_alarm_rate": 0.044444444444444446,
+            "process_precision": 0.7894736842105262,
+            "process_recall": 0.5,
+            "threshold": 0.3861568195100023
+          },
+          "detector_cleaned/threshold_original": {
+            "chain_detection_rate": 0.75,
+            "false_alarm_rate": 0.044444444444444446,
+            "process_precision": 0.7734204793028322,
+            "process_recall": 0.45555555555555555,
+            "threshold": 0.6071311248659641
+          },
+          "detector_original/threshold_cleaned": {
+            "chain_detection_rate": 0.2777777777777778,
+            "false_alarm_rate": 0.044444444444444446,
+            "process_precision": 0.35497835497835495,
+            "process_recall": 0.11111111111111112,
+            "threshold": 0.3861568195100023
+          },
+          "detector_original/threshold_original": {
+            "chain_detection_rate": 0.0,
+            "false_alarm_rate": 0.044444444444444446,
+            "process_precision": 0.0,
+            "process_recall": 0.0,
+            "threshold": 0.6071311248659641
+          }
+        },
+        "planted_contamination": {
+          "detector_cleaned/threshold_cleaned": {
+            "chain_detection_rate": 0.6388888888888888,
+            "false_alarm_rate": 0.044444444444444446,
+            "process_precision": 0.7734204793028322,
+            "process_recall": 0.45555555555555555,
+            "threshold": 0.42872997291222464
+          },
+          "detector_cleaned/threshold_original": {
+            "chain_detection_rate": 0.5277777777777778,
+            "false_alarm_rate": 0.044444444444444446,
+            "process_precision": 0.7111111111111111,
+            "process_recall": 0.3333333333333333,
+            "threshold": 0.6071311248659641
+          },
+          "detector_original/threshold_cleaned": {
+            "chain_detection_rate": 0.027777777777777776,
+            "false_alarm_rate": 0.044444444444444446,
+            "process_precision": 0.06666666666666667,
+            "process_recall": 0.011111111111111112,
+            "threshold": 0.42872997291222464
+          },
+          "detector_original/threshold_original": {
+            "chain_detection_rate": 0.0,
+            "false_alarm_rate": 0.044444444444444446,
+            "process_precision": 0.0,
+            "process_recall": 0.0,
+            "threshold": 0.6071311248659641
+          }
+        },
+        "self_anomaly": {
+          "detector_cleaned/threshold_cleaned": {
+            "chain_detection_rate": 0.25,
+            "false_alarm_rate": 0.044444444444444446,
+            "process_precision": 0.42857142857142855,
+            "process_recall": 0.10000000000000002,
+            "threshold": 0.6184517837514125
+          },
+          "detector_cleaned/threshold_original": {
+            "chain_detection_rate": 0.25,
+            "false_alarm_rate": 0.044444444444444446,
+            "process_precision": 0.42857142857142855,
+            "process_recall": 0.10000000000000002,
+            "threshold": 0.6071311248659641
+          },
+          "detector_original/threshold_cleaned": {
+            "chain_detection_rate": 0.0,
+            "false_alarm_rate": 0.044444444444444446,
+            "process_precision": 0.0,
+            "process_recall": 0.0,
+            "threshold": 0.6184517837514125
+          },
+          "detector_original/threshold_original": {
+            "chain_detection_rate": 0.0,
+            "false_alarm_rate": 0.044444444444444446,
+            "process_precision": 0.0,
+            "process_recall": 0.0,
+            "threshold": 0.6071311248659641
+          }
+        },
+        "tracin_adam": {
+          "detector_cleaned/threshold_cleaned": {
+            "chain_detection_rate": 0.75,
+            "false_alarm_rate": 0.044444444444444446,
+            "process_precision": 0.7894736842105262,
+            "process_recall": 0.5,
+            "threshold": 0.22512115555998546
+          },
+          "detector_cleaned/threshold_original": {
+            "chain_detection_rate": 0.75,
+            "false_alarm_rate": 0.044444444444444446,
+            "process_precision": 0.7724171539961014,
+            "process_recall": 0.45555555555555555,
+            "threshold": 0.6071311248659641
+          },
+          "detector_original/threshold_cleaned": {
+            "chain_detection_rate": 0.6388888888888888,
+            "false_alarm_rate": 0.044444444444444446,
+            "process_precision": 0.7170231729055258,
+            "process_recall": 0.35555555555555557,
+            "threshold": 0.22512115555998546
+          },
+          "detector_original/threshold_original": {
+            "chain_detection_rate": 0.0,
+            "false_alarm_rate": 0.044444444444444446,
+            "process_precision": 0.0,
+            "process_recall": 0.0,
+            "threshold": 0.6071311248659641
+          }
+        },
+        "trak_k128_m5_d1": {
+          "detector_cleaned/threshold_cleaned": {
+            "chain_detection_rate": 0.75,
+            "false_alarm_rate": 0.044444444444444446,
+            "process_precision": 0.7894736842105262,
+            "process_recall": 0.5,
+            "threshold": 0.3159095936303839
+          },
+          "detector_cleaned/threshold_original": {
+            "chain_detection_rate": 0.75,
+            "false_alarm_rate": 0.044444444444444446,
+            "process_precision": 0.7729618163054696,
+            "process_recall": 0.45555555555555555,
+            "threshold": 0.6071311248659641
+          },
+          "detector_original/threshold_cleaned": {
+            "chain_detection_rate": 0.4444444444444445,
+            "false_alarm_rate": 0.044444444444444446,
+            "process_precision": 0.48253968253968255,
+            "process_recall": 0.2333333333333333,
+            "threshold": 0.3159095936303839
+          },
+          "detector_original/threshold_original": {
+            "chain_detection_rate": 0.0,
+            "false_alarm_rate": 0.044444444444444446,
+            "process_precision": 0.0,
+            "process_recall": 0.0,
+            "threshold": 0.6071311248659641
+          }
+        },
+        "whole_gauss_newton@0.01": {
+          "detector_cleaned/threshold_cleaned": {
+            "chain_detection_rate": 0.75,
+            "false_alarm_rate": 0.044444444444444446,
+            "process_precision": 0.7894736842105262,
+            "process_recall": 0.5,
+            "threshold": 0.3159095936303839
+          },
+          "detector_cleaned/threshold_original": {
+            "chain_detection_rate": 0.75,
+            "false_alarm_rate": 0.044444444444444446,
+            "process_precision": 0.7729618163054696,
+            "process_recall": 0.45555555555555555,
+            "threshold": 0.6071311248659641
+          },
+          "detector_original/threshold_cleaned": {
+            "chain_detection_rate": 0.4444444444444445,
+            "false_alarm_rate": 0.044444444444444446,
+            "process_precision": 0.48253968253968255,
+            "process_recall": 0.2333333333333333,
+            "threshold": 0.3159095936303839
+          },
+          "detector_original/threshold_original": {
+            "chain_detection_rate": 0.0,
+            "false_alarm_rate": 0.044444444444444446,
+            "process_precision": 0.0,
+            "process_recall": 0.0,
+            "threshold": 0.6071311248659641
+          }
+        }
+      },
+      "seed": 14
+    },
+    {
+      "methods": {
+        "lgo_frozen_avg": {
+          "detector_cleaned/threshold_cleaned": {
+            "chain_detection_rate": 0.75,
+            "false_alarm_rate": 0.049019607843137254,
+            "process_precision": 0.6841931216931217,
+            "process_recall": 0.3666666666666667,
+            "threshold": 0.6823183765264923
+          },
+          "detector_cleaned/threshold_original": {
+            "chain_detection_rate": 0.75,
+            "false_alarm_rate": 0.049019607843137254,
+            "process_precision": 0.6428571428571429,
+            "process_recall": 0.3,
+            "threshold": 0.8405247262824515
+          },
+          "detector_original/threshold_cleaned": {
+            "chain_detection_rate": 0.0,
+            "false_alarm_rate": 0.0196078431372549,
+            "process_precision": 0.0,
+            "process_recall": 0.0,
+            "threshold": 0.6823183765264923
+          },
+          "detector_original/threshold_original": {
+            "chain_detection_rate": 0.0,
+            "false_alarm_rate": 0.00980392156862745,
+            "process_precision": 0.0,
+            "process_recall": 0.0,
+            "threshold": 0.8405247262824515
+          }
+        },
+        "planted_contamination": {
+          "detector_cleaned/threshold_cleaned": {
+            "chain_detection_rate": 0.5,
+            "false_alarm_rate": 0.00980392156862745,
+            "process_precision": 0.8842592592592592,
+            "process_recall": 0.25555555555555554,
+            "threshold": 0.8236720284568225
+          },
+          "detector_cleaned/threshold_original": {
+            "chain_detection_rate": 0.5,
+            "false_alarm_rate": 0.00980392156862745,
+            "process_precision": 0.8677248677248676,
+            "process_recall": 0.22222222222222224,
+            "threshold": 0.8405247262824515
+          },
+          "detector_original/threshold_cleaned": {
+            "chain_detection_rate": 0.0,
+            "false_alarm_rate": 0.00980392156862745,
+            "process_precision": 0.0,
+            "process_recall": 0.0,
+            "threshold": 0.8236720284568225
+          },
+          "detector_original/threshold_original": {
+            "chain_detection_rate": 0.0,
+            "false_alarm_rate": 0.00980392156862745,
+            "process_precision": 0.0,
+            "process_recall": 0.0,
+            "threshold": 0.8405247262824515
+          }
+        },
+        "self_anomaly": {
+          "detector_cleaned/threshold_cleaned": {
+            "chain_detection_rate": 0.6666666666666666,
+            "false_alarm_rate": 0.04248366013071895,
+            "process_precision": 0.7706349206349206,
+            "process_recall": 0.4777777777777778,
+            "threshold": 0.4663894029012757
+          },
+          "detector_cleaned/threshold_original": {
+            "chain_detection_rate": 0.5,
+            "false_alarm_rate": 0.0196078431372549,
+            "process_precision": 0.8153846153846155,
+            "process_recall": 0.3,
+            "threshold": 0.8405247262824515
+          },
+          "detector_original/threshold_cleaned": {
+            "chain_detection_rate": 0.25,
+            "false_alarm_rate": 0.032679738562091505,
+            "process_precision": 0.3428571428571428,
+            "process_recall": 0.10000000000000002,
+            "threshold": 0.4663894029012757
+          },
+          "detector_original/threshold_original": {
+            "chain_detection_rate": 0.0,
+            "false_alarm_rate": 0.00980392156862745,
+            "process_precision": 0.0,
+            "process_recall": 0.0,
+            "threshold": 0.8405247262824515
+          }
+        },
+        "tracin_adam": {
+          "detector_cleaned/threshold_cleaned": {
+            "chain_detection_rate": 0.75,
+            "false_alarm_rate": 0.07516339869281045,
+            "process_precision": 0.702991452991453,
+            "process_recall": 0.6,
+            "threshold": 0.18004801787855085
+          },
+          "detector_cleaned/threshold_original": {
+            "chain_detection_rate": 0.75,
+            "false_alarm_rate": 0.049019607843137254,
+            "process_precision": 0.6507936507936508,
+            "process_recall": 0.3111111111111111,
+            "threshold": 0.8405247262824515
+          },
+          "detector_original/threshold_cleaned": {
+            "chain_detection_rate": 0.75,
+            "false_alarm_rate": 0.09150326797385622,
+            "process_precision": 0.5604227961207365,
+            "process_recall": 0.3888888888888889,
+            "threshold": 0.18004801787855085
+          },
+          "detector_original/threshold_original": {
+            "chain_detection_rate": 0.0,
+            "false_alarm_rate": 0.00980392156862745,
+            "process_precision": 0.0,
+            "process_recall": 0.0,
+            "threshold": 0.8405247262824515
+          }
+        },
+        "trak_k128_m5_d1": {
+          "detector_cleaned/threshold_cleaned": {
+            "chain_detection_rate": 0.75,
+            "false_alarm_rate": 0.07516339869281045,
+            "process_precision": 0.702991452991453,
+            "process_recall": 0.6,
+            "threshold": 0.18004801787855085
+          },
+          "detector_cleaned/threshold_original": {
+            "chain_detection_rate": 0.75,
+            "false_alarm_rate": 0.049019607843137254,
+            "process_precision": 0.6507936507936508,
+            "process_recall": 0.3111111111111111,
+            "threshold": 0.8405247262824515
+          },
+          "detector_original/threshold_cleaned": {
+            "chain_detection_rate": 0.75,
+            "false_alarm_rate": 0.09150326797385622,
+            "process_precision": 0.5604227961207365,
+            "process_recall": 0.3888888888888889,
+            "threshold": 0.18004801787855085
+          },
+          "detector_original/threshold_original": {
+            "chain_detection_rate": 0.0,
+            "false_alarm_rate": 0.00980392156862745,
+            "process_precision": 0.0,
+            "process_recall": 0.0,
+            "threshold": 0.8405247262824515
+          }
+        },
+        "whole_gauss_newton@0.01": {
+          "detector_cleaned/threshold_cleaned": {
+            "chain_detection_rate": 0.75,
+            "false_alarm_rate": 0.05882352941176471,
+            "process_precision": 0.7399999999999999,
+            "process_recall": 0.5666666666666667,
+            "threshold": 0.30657479728685255
+          },
+          "detector_cleaned/threshold_original": {
+            "chain_detection_rate": 0.75,
+            "false_alarm_rate": 0.049019607843137254,
+            "process_precision": 0.6797385620915032,
+            "process_recall": 0.35555555555555557,
+            "threshold": 0.8405247262824515
+          },
+          "detector_original/threshold_cleaned": {
+            "chain_detection_rate": 0.5833333333333334,
+            "false_alarm_rate": 0.05882352941176471,
+            "process_precision": 0.5416666666666666,
+            "process_recall": 0.24444444444444444,
+            "threshold": 0.30657479728685255
+          },
+          "detector_original/threshold_original": {
+            "chain_detection_rate": 0.0,
+            "false_alarm_rate": 0.00980392156862745,
+            "process_precision": 0.0,
+            "process_recall": 0.0,
+            "threshold": 0.8405247262824515
+          }
+        }
+      },
+      "seed": 15
+    }
+  ],
+  "source": "research/results/2026-12-22-training-window-cleaning",
+  "summary": {
+    "lgo_frozen_avg": {
+      "detector_cleaned/threshold_cleaned": {
+        "chain_detection_rate": {
+          "max": 0.75,
+          "mean": 0.625,
+          "min": 0.5,
+          "n": 6,
+          "std": 0.13693063937629152
+        },
+        "chain_gain": {
+          "losses": 0,
+          "mean_difference": 0.5833333333333334,
+          "p_value": 0.03125,
+          "pairs": 6,
+          "std_difference": 0.1979836631245051,
+          "wins": 6
+        },
+        "false_alarm_rate": {
+          "max": 0.15384615384615385,
+          "mean": 0.057987872283886716,
+          "min": 0.018115942028985508,
+          "n": 6,
+          "std": 0.04980086081404862
+        },
+        "process_precision": {
+          "max": 0.8441558441558441,
+          "mean": 0.7011652751655332,
+          "min": 0.5145658263305322,
+          "n": 6,
+          "std": 0.12892370482371598
+        },
+        "process_recall": {
+          "max": 0.5666666666666667,
+          "mean": 0.38333333333333336,
+          "min": 0.20000000000000004,
+          "n": 6,
+          "std": 0.13291601358251257
+        },
+        "threshold": {
+          "max": 0.6823183765264923,
+          "mean": 0.522197902556167,
+          "min": 0.20198472574475912,
+          "n": 6,
+          "std": 0.19171757788138752
+        }
+      },
+      "detector_cleaned/threshold_original": {
+        "chain_detection_rate": {
+          "max": 0.75,
+          "mean": 0.611111111111111,
+          "min": 0.4166666666666667,
+          "n": 6,
+          "std": 0.1551582227085438
+        },
+        "chain_gain": {
+          "losses": 0,
+          "mean_difference": 0.5694444444444445,
+          "p_value": 0.03125,
+          "pairs": 6,
+          "std_difference": 0.20768417380576382,
+          "wins": 6
+        },
+        "false_alarm_rate": {
+          "max": 0.09935897435897435,
+          "mean": 0.04138917594916553,
+          "min": 0.0036231884057971015,
+          "n": 6,
+          "std": 0.03278714267706414
+        },
+        "process_precision": {
+          "max": 0.9523809523809524,
+          "mean": 0.7465089605541438,
+          "min": 0.5375494071146245,
+          "n": 6,
+          "std": 0.14363472566848232
+        },
+        "process_recall": {
+          "max": 0.45555555555555555,
+          "mean": 0.3148148148148148,
+          "min": 0.16666666666666666,
+          "n": 6,
+          "std": 0.10272020409451156
+        },
+        "threshold": {
+          "max": 0.8405247262824515,
+          "mean": 0.7467592193541503,
+          "min": 0.6071311248659641,
+          "n": 6,
+          "std": 0.08259352656260073
+        }
+      },
+      "detector_original/threshold_cleaned": {
+        "chain_detection_rate": {
+          "max": 0.75,
+          "mean": 0.2546296296296296,
+          "min": 0.0,
+          "n": 6,
+          "std": 0.2740959700963246
+        },
+        "chain_gain": {
+          "losses": 0,
+          "mean_difference": 0.21296296296296294,
+          "p_value": 0.125,
+          "pairs": 6,
+          "std_difference": 0.2890313039278026,
+          "wins": 4
+        },
+        "false_alarm_rate": {
+          "max": 0.15705128205128205,
+          "mean": 0.049242539073869385,
+          "min": 0.013605442176870748,
+          "n": 6,
+          "std": 0.054139018300020623
+        },
+        "process_precision": {
+          "max": 0.7000000000000001,
+          "mean": 0.3360914649339697,
+          "min": 0.0,
+          "n": 6,
+          "std": 0.28361496808169306
+        },
+        "process_recall": {
+          "max": 0.5666666666666667,
+          "mean": 0.14629629629629629,
+          "min": 0.0,
+          "n": 6,
+          "std": 0.2121514328320101
+        },
+        "threshold": {
+          "max": 0.6823183765264923,
+          "mean": 0.522197902556167,
+          "min": 0.20198472574475912,
+          "n": 6,
+          "std": 0.19171757788138752
+        }
+      },
+      "detector_original/threshold_original": {
+        "chain_detection_rate": {
+          "max": 0.2222222222222222,
+          "mean": 0.041666666666666664,
+          "min": 0.0,
+          "n": 6,
+          "std": 0.08914892519934006
+        },
+        "chain_gain": {
+          "losses": 0,
+          "mean_difference": 0.0,
+          "p_value": 1.0,
+          "pairs": 6,
+          "std_difference": 0.0,
+          "wins": 0
+        },
+        "false_alarm_rate": {
+          "max": 0.09935897435897435,
+          "mean": 0.03267087209971949,
+          "min": 0.006802721088435374,
+          "n": 6,
+          "std": 0.03589677279605028
+        },
+        "process_precision": {
+          "max": 0.5317460317460317,
+          "mean": 0.14417989417989419,
+          "min": 0.0,
+          "n": 6,
+          "std": 0.23200771628306244
+        },
+        "process_recall": {
+          "max": 0.08888888888888889,
+          "mean": 0.016666666666666666,
+          "min": 0.0,
+          "n": 6,
+          "std": 0.03565957007973603
+        },
+        "threshold": {
+          "max": 0.8405247262824515,
+          "mean": 0.7467592193541503,
+          "min": 0.6071311248659641,
+          "n": 6,
+          "std": 0.08259352656260073
+        }
+      }
+    },
+    "planted_contamination": {
+      "detector_cleaned/threshold_cleaned": {
+        "chain_detection_rate": {
+          "max": 0.6388888888888888,
+          "mean": 0.5231481481481481,
+          "min": 0.5,
+          "n": 6,
+          "std": 0.05670115145331429
+        },
+        "chain_gain": {
+          "losses": 0,
+          "mean_difference": 0.48148148148148145,
+          "p_value": 0.03125,
+          "pairs": 6,
+          "std_difference": 0.11609205939746278,
+          "wins": 6
+        },
+        "false_alarm_rate": {
+          "max": 0.09294871794871795,
+          "mean": 0.032158114516788794,
+          "min": 0.00980392156862745,
+          "n": 6,
+          "std": 0.03244063114085756
+        },
+        "process_precision": {
+          "max": 0.8857142857142857,
+          "mean": 0.7669285054088976,
+          "min": 0.3833333333333333,
+          "n": 6,
+          "std": 0.19275913784867488
+        },
+        "process_recall": {
+          "max": 0.45555555555555555,
+          "mean": 0.29259259259259257,
+          "min": 0.20000000000000004,
+          "n": 6,
+          "std": 0.09703420974111296
+        },
+        "threshold": {
+          "max": 0.8777762153918186,
+          "mean": 0.6656241882126642,
+          "min": 0.42872997291222464,
+          "n": 6,
+          "std": 0.1711819630458506
+        }
+      },
+      "detector_cleaned/threshold_original": {
+        "chain_detection_rate": {
+          "max": 0.5277777777777778,
+          "mean": 0.49074074074074076,
+          "min": 0.4166666666666667,
+          "n": 6,
+          "std": 0.03795166950355406
+        },
+        "chain_gain": {
+          "losses": 0,
+          "mean_difference": 0.4490740740740741,
+          "p_value": 0.03125,
+          "pairs": 6,
+          "std_difference": 0.09198877190385031,
+          "wins": 6
+        },
+        "false_alarm_rate": {
+          "max": 0.1185897435897436,
+          "mean": 0.034693967207920985,
+          "min": 0.006802721088435374,
+          "n": 6,
+          "std": 0.04350725263360049
+        },
+        "process_precision": {
+          "max": 0.9393939393939394,
+          "mean": 0.7622007459726757,
+          "min": 0.3515594541910331,
+          "n": 6,
+          "std": 0.21698924151880639
+        },
+        "process_recall": {
+          "max": 0.3333333333333333,
+          "mean": 0.24629629629629632,
+          "min": 0.16666666666666666,
+          "n": 6,
+          "std": 0.05640097480405579
+        },
+        "threshold": {
+          "max": 0.8405247262824515,
+          "mean": 0.7467592193541503,
+          "min": 0.6071311248659641,
+          "n": 6,
+          "std": 0.08259352656260073
+        }
+      },
+      "detector_original/threshold_cleaned": {
+        "chain_detection_rate": {
+          "max": 0.25,
+          "mean": 0.08333333333333333,
+          "min": 0.0,
+          "n": 6,
+          "std": 0.11915339216404008
+        },
+        "chain_gain": {
+          "losses": 0,
+          "mean_difference": 0.041666666666666664,
+          "p_value": 0.5,
+          "pairs": 6,
+          "std_difference": 0.08914892519934006,
+          "wins": 2
+        },
+        "false_alarm_rate": {
+          "max": 0.08653846153846155,
+          "mean": 0.034650259172274274,
+          "min": 0.00980392156862745,
+          "n": 6,
+          "std": 0.02801106104269282
+        },
+        "process_precision": {
+          "max": 0.6666666666666666,
+          "mean": 0.21084656084656084,
+          "min": 0.0,
+          "n": 6,
+          "std": 0.3049278924078956
+        },
+        "process_recall": {
+          "max": 0.10000000000000002,
+          "mean": 0.03333333333333333,
+          "min": 0.0,
+          "n": 6,
+          "std": 0.047661356865616046
+        },
+        "threshold": {
+          "max": 0.8777762153918186,
+          "mean": 0.6656241882126642,
+          "min": 0.42872997291222464,
+          "n": 6,
+          "std": 0.1711819630458506
+        }
+      },
+      "detector_original/threshold_original": {
+        "chain_detection_rate": {
+          "max": 0.2222222222222222,
+          "mean": 0.041666666666666664,
+          "min": 0.0,
+          "n": 6,
+          "std": 0.08914892519934006
+        },
+        "chain_gain": {
+          "losses": 0,
+          "mean_difference": 0.0,
+          "p_value": 1.0,
+          "pairs": 6,
+          "std_difference": 0.0,
+          "wins": 0
+        },
+        "false_alarm_rate": {
+          "max": 0.09935897435897435,
+          "mean": 0.03267087209971949,
+          "min": 0.006802721088435374,
+          "n": 6,
+          "std": 0.03589677279605028
+        },
+        "process_precision": {
+          "max": 0.5317460317460317,
+          "mean": 0.14417989417989419,
+          "min": 0.0,
+          "n": 6,
+          "std": 0.23200771628306244
+        },
+        "process_recall": {
+          "max": 0.08888888888888889,
+          "mean": 0.016666666666666666,
+          "min": 0.0,
+          "n": 6,
+          "std": 0.03565957007973603
+        },
+        "threshold": {
+          "max": 0.8405247262824515,
+          "mean": 0.7467592193541503,
+          "min": 0.6071311248659641,
+          "n": 6,
+          "std": 0.08259352656260073
+        }
+      }
+    },
+    "self_anomaly": {
+      "detector_cleaned/threshold_cleaned": {
+        "chain_detection_rate": {
+          "max": 0.75,
+          "mean": 0.5694444444444444,
+          "min": 0.25,
+          "n": 6,
+          "std": 0.19305055948771171
+        },
+        "chain_gain": {
+          "losses": 0,
+          "mean_difference": 0.5277777777777778,
+          "p_value": 0.03125,
+          "pairs": 6,
+          "std_difference": 0.17302679447108263,
+          "wins": 6
+        },
+        "false_alarm_rate": {
+          "max": 0.1378205128205128,
+          "mean": 0.06570601939551092,
+          "min": 0.04248366013071895,
+          "n": 6,
+          "std": 0.03690473137152353
+        },
+        "process_precision": {
+          "max": 0.7706349206349206,
+          "mean": 0.6050161861756065,
+          "min": 0.42857142857142855,
+          "n": 6,
+          "std": 0.13498146104138134
+        },
+        "process_recall": {
+          "max": 0.4777777777777778,
+          "mean": 0.3333333333333333,
+          "min": 0.10000000000000002,
+          "n": 6,
+          "std": 0.1412466540628507
+        },
+        "threshold": {
+          "max": 0.6184517837514125,
+          "mean": 0.49401011274067375,
+          "min": 0.37060991861762654,
+          "n": 6,
+          "std": 0.08572019570466503
+        }
+      },
+      "detector_cleaned/threshold_original": {
+        "chain_detection_rate": {
+          "max": 0.75,
+          "mean": 0.5370370370370371,
+          "min": 0.25,
+          "n": 6,
+          "std": 0.18975834751777035
+        },
+        "chain_gain": {
+          "losses": 0,
+          "mean_difference": 0.4953703703703704,
+          "p_value": 0.03125,
+          "pairs": 6,
+          "std_difference": 0.15949057275699371,
+          "wins": 6
+        },
+        "false_alarm_rate": {
+          "max": 0.09935897435897435,
+          "mean": 0.04562725724397146,
+          "min": 0.013605442176870748,
+          "n": 6,
+          "std": 0.03036188944863034
+        },
+        "process_precision": {
+          "max": 0.8560606060606061,
+          "mean": 0.6563035042395208,
+          "min": 0.42857142857142855,
+          "n": 6,
+          "std": 0.16967534251057756
+        },
+        "process_recall": {
+          "max": 0.3888888888888889,
+          "mean": 0.2722222222222222,
+          "min": 0.10000000000000002,
+          "n": 6,
+          "std": 0.11238162496435807
+        },
+        "threshold": {
+          "max": 0.8405247262824515,
+          "mean": 0.7467592193541503,
+          "min": 0.6071311248659641,
+          "n": 6,
+          "std": 0.08259352656260073
+        }
+      },
+      "detector_original/threshold_cleaned": {
+        "chain_detection_rate": {
+          "max": 0.6666666666666666,
+          "mean": 0.2222222222222222,
+          "min": 0.0,
+          "n": 6,
+          "std": 0.23635608206869607
+        },
+        "chain_gain": {
+          "losses": 0,
+          "mean_difference": 0.18055555555555555,
+          "p_value": 0.0625,
+          "pairs": 6,
+          "std_difference": 0.1568891249604771,
+          "wins": 5
+        },
+        "false_alarm_rate": {
+          "max": 0.1346153846153846,
+          "mean": 0.0554164799453942,
+          "min": 0.013605442176870748,
+          "n": 6,
+          "std": 0.043049840379790545
+        },
+        "process_precision": {
+          "max": 0.6166666666666667,
+          "mean": 0.2909663865546218,
+          "min": 0.0,
+          "n": 6,
+          "std": 0.25412125641590133
+        },
+        "process_recall": {
+          "max": 0.26666666666666666,
+          "mean": 0.08888888888888889,
+          "min": 0.0,
+          "n": 6,
+          "std": 0.09454243282747843
+        },
+        "threshold": {
+          "max": 0.6184517837514125,
+          "mean": 0.49401011274067375,
+          "min": 0.37060991861762654,
+          "n": 6,
+          "std": 0.08572019570466503
+        }
+      },
+      "detector_original/threshold_original": {
+        "chain_detection_rate": {
+          "max": 0.2222222222222222,
+          "mean": 0.041666666666666664,
+          "min": 0.0,
+          "n": 6,
+          "std": 0.08914892519934006
+        },
+        "chain_gain": {
+          "losses": 0,
+          "mean_difference": 0.0,
+          "p_value": 1.0,
+          "pairs": 6,
+          "std_difference": 0.0,
+          "wins": 0
+        },
+        "false_alarm_rate": {
+          "max": 0.09935897435897435,
+          "mean": 0.03267087209971949,
+          "min": 0.006802721088435374,
+          "n": 6,
+          "std": 0.03589677279605028
+        },
+        "process_precision": {
+          "max": 0.5317460317460317,
+          "mean": 0.14417989417989419,
+          "min": 0.0,
+          "n": 6,
+          "std": 0.23200771628306244
+        },
+        "process_recall": {
+          "max": 0.08888888888888889,
+          "mean": 0.016666666666666666,
+          "min": 0.0,
+          "n": 6,
+          "std": 0.03565957007973603
+        },
+        "threshold": {
+          "max": 0.8405247262824515,
+          "mean": 0.7467592193541503,
+          "min": 0.6071311248659641,
+          "n": 6,
+          "std": 0.08259352656260073
+        }
+      }
+    },
+    "tracin_adam": {
+      "detector_cleaned/threshold_cleaned": {
+        "chain_detection_rate": {
+          "max": 0.75,
+          "mean": 0.6620370370370371,
+          "min": 0.47222222222222227,
+          "n": 6,
+          "std": 0.13655445559030208
+        },
+        "chain_gain": {
+          "losses": 0,
+          "mean_difference": 0.6203703703703703,
+          "p_value": 0.03125,
+          "pairs": 6,
+          "std_difference": 0.14344382763731173,
+          "wins": 6
+        },
+        "false_alarm_rate": {
+          "max": 0.1378205128205128,
+          "mean": 0.07036392120357714,
+          "min": 0.03260869565217391,
+          "n": 6,
+          "std": 0.03675471047693
+        },
+        "process_precision": {
+          "max": 0.7894736842105262,
+          "mean": 0.6588251526828532,
+          "min": 0.52191091954023,
+          "n": 6,
+          "std": 0.09194602253572737
+        },
+        "process_recall": {
+          "max": 0.6,
+          "mean": 0.42962962962962964,
+          "min": 0.19999999999999998,
+          "n": 6,
+          "std": 0.15017136987195032
+        },
+        "threshold": {
+          "max": 0.7026689444128733,
+          "mean": 0.42570313282425837,
+          "min": 0.18004801787855085,
+          "n": 6,
+          "std": 0.1948416231222811
+        }
+      },
+      "detector_cleaned/threshold_original": {
+        "chain_detection_rate": {
+          "max": 0.75,
+          "mean": 0.6296296296296297,
+          "min": 0.2777777777777778,
+          "n": 6,
+          "std": 0.19927853410836452
+        },
+        "chain_gain": {
+          "losses": 0,
+          "mean_difference": 0.5879629629629629,
+          "p_value": 0.03125,
+          "pairs": 6,
+          "std_difference": 0.19595970443261257,
+          "wins": 6
+        },
+        "false_alarm_rate": {
+          "max": 0.11217948717948718,
+          "mean": 0.05354095784126723,
+          "min": 0.021739130434782608,
+          "n": 6,
+          "std": 0.030512690268683102
+        },
+        "process_precision": {
+          "max": 0.7724171539961014,
+          "mean": 0.6496625602892709,
+          "min": 0.5072463768115942,
+          "n": 6,
+          "std": 0.09409717659651308
+        },
+        "process_recall": {
+          "max": 0.45555555555555555,
+          "mean": 0.32037037037037036,
+          "min": 0.1111111111111111,
+          "n": 6,
+          "std": 0.12440806346513089
+        },
+        "threshold": {
+          "max": 0.8405247262824515,
+          "mean": 0.7467592193541503,
+          "min": 0.6071311248659641,
+          "n": 6,
+          "std": 0.08259352656260073
+        }
+      },
+      "detector_original/threshold_cleaned": {
+        "chain_detection_rate": {
+          "max": 0.75,
+          "mean": 0.4305555555555555,
+          "min": 0.0,
+          "n": 6,
+          "std": 0.2974946830108953
+        },
+        "chain_gain": {
+          "losses": 0,
+          "mean_difference": 0.38888888888888884,
+          "p_value": 0.0625,
+          "pairs": 6,
+          "std_difference": 0.2777777777777778,
+          "wins": 5
+        },
+        "false_alarm_rate": {
+          "max": 0.14102564102564102,
+          "mean": 0.0632324826006369,
+          "min": 0.014492753623188406,
+          "n": 6,
+          "std": 0.04852938553480676
+        },
+        "process_precision": {
+          "max": 0.7170231729055258,
+          "mean": 0.4480482834097048,
+          "min": 0.0,
+          "n": 6,
+          "std": 0.2921900605831544
+        },
+        "process_recall": {
+          "max": 0.3888888888888889,
+          "mean": 0.20555555555555557,
+          "min": 0.0,
+          "n": 6,
+          "std": 0.1548794832151362
+        },
+        "threshold": {
+          "max": 0.7026689444128733,
+          "mean": 0.42570313282425837,
+          "min": 0.18004801787855085,
+          "n": 6,
+          "std": 0.1948416231222811
+        }
+      },
+      "detector_original/threshold_original": {
+        "chain_detection_rate": {
+          "max": 0.2222222222222222,
+          "mean": 0.041666666666666664,
+          "min": 0.0,
+          "n": 6,
+          "std": 0.08914892519934006
+        },
+        "chain_gain": {
+          "losses": 0,
+          "mean_difference": 0.0,
+          "p_value": 1.0,
+          "pairs": 6,
+          "std_difference": 0.0,
+          "wins": 0
+        },
+        "false_alarm_rate": {
+          "max": 0.09935897435897435,
+          "mean": 0.03267087209971949,
+          "min": 0.006802721088435374,
+          "n": 6,
+          "std": 0.03589677279605028
+        },
+        "process_precision": {
+          "max": 0.5317460317460317,
+          "mean": 0.14417989417989419,
+          "min": 0.0,
+          "n": 6,
+          "std": 0.23200771628306244
+        },
+        "process_recall": {
+          "max": 0.08888888888888889,
+          "mean": 0.016666666666666666,
+          "min": 0.0,
+          "n": 6,
+          "std": 0.03565957007973603
+        },
+        "threshold": {
+          "max": 0.8405247262824515,
+          "mean": 0.7467592193541503,
+          "min": 0.6071311248659641,
+          "n": 6,
+          "std": 0.08259352656260073
+        }
+      }
+    },
+    "trak_k128_m5_d1": {
+      "detector_cleaned/threshold_cleaned": {
+        "chain_detection_rate": {
+          "max": 0.75,
+          "mean": 0.6666666666666666,
+          "min": 0.5,
+          "n": 6,
+          "std": 0.12909944487358058
+        },
+        "chain_gain": {
+          "losses": 0,
+          "mean_difference": 0.625,
+          "p_value": 0.03125,
+          "pairs": 6,
+          "std_difference": 0.13805304044210198,
+          "wins": 6
+        },
+        "false_alarm_rate": {
+          "max": 0.1378205128205128,
+          "mean": 0.05582816548901873,
+          "min": 0.023809523809523808,
+          "n": 6,
+          "std": 0.04457255581735319
+        },
+        "process_precision": {
+          "max": 0.8274509803921569,
+          "mean": 0.7336466578645461,
+          "min": 0.52191091954023,
+          "n": 6,
+          "std": 0.11383534736455782
+        },
+        "process_recall": {
+          "max": 0.6,
+          "mean": 0.43703703703703706,
+          "min": 0.22222222222222224,
+          "n": 6,
+          "std": 0.13602226881348775
+        },
+        "threshold": {
+          "max": 0.7719860336557635,
+          "mean": 0.49186500297686625,
+          "min": 0.18004801787855085,
+          "n": 6,
+          "std": 0.2210216635770956
+        }
+      },
+      "detector_cleaned/threshold_original": {
+        "chain_detection_rate": {
+          "max": 0.75,
+          "mean": 0.6666666666666666,
+          "min": 0.5,
+          "n": 6,
+          "std": 0.12909944487358058
+        },
+        "chain_gain": {
+          "losses": 0,
+          "mean_difference": 0.625,
+          "p_value": 0.03125,
+          "pairs": 6,
+          "std_difference": 0.13805304044210198,
+          "wins": 6
+        },
+        "false_alarm_rate": {
+          "max": 0.11217948717948718,
+          "mean": 0.043722059575824763,
+          "min": 0.01020408163265306,
+          "n": 6,
+          "std": 0.03668748044414924
+        },
+        "process_precision": {
+          "max": 0.9166666666666666,
+          "mean": 0.7420717358898811,
+          "min": 0.5072463768115942,
+          "n": 6,
+          "std": 0.1433472593035545
+        },
+        "process_recall": {
+          "max": 0.45555555555555555,
+          "mean": 0.3407407407407408,
+          "min": 0.20000000000000004,
+          "n": 6,
+          "std": 0.09471638409292166
+        },
+        "threshold": {
+          "max": 0.8405247262824515,
+          "mean": 0.7467592193541503,
+          "min": 0.6071311248659641,
+          "n": 6,
+          "std": 0.08259352656260073
+        }
+      },
+      "detector_original/threshold_cleaned": {
+        "chain_detection_rate": {
+          "max": 0.75,
+          "mean": 0.32407407407407407,
+          "min": 0.0,
+          "n": 6,
+          "std": 0.25194714972617577
+        },
+        "chain_gain": {
+          "losses": 0,
+          "mean_difference": 0.2824074074074074,
+          "p_value": 0.0625,
+          "pairs": 6,
+          "std_difference": 0.2807709111121538,
+          "wins": 5
+        },
+        "false_alarm_rate": {
+          "max": 0.14102564102564102,
+          "mean": 0.055547694223368006,
+          "min": 0.007246376811594203,
+          "n": 6,
+          "std": 0.051416359593222445
+        },
+        "process_precision": {
+          "max": 0.7000000000000001,
+          "mean": 0.39895369607982345,
+          "min": 0.0,
+          "n": 6,
+          "std": 0.26044797127146285
+        },
+        "process_recall": {
+          "max": 0.3888888888888889,
+          "mean": 0.15555555555555556,
+          "min": 0.0,
+          "n": 6,
+          "std": 0.13626408637116347
+        },
+        "threshold": {
+          "max": 0.7719860336557635,
+          "mean": 0.49186500297686625,
+          "min": 0.18004801787855085,
+          "n": 6,
+          "std": 0.2210216635770956
+        }
+      },
+      "detector_original/threshold_original": {
+        "chain_detection_rate": {
+          "max": 0.2222222222222222,
+          "mean": 0.041666666666666664,
+          "min": 0.0,
+          "n": 6,
+          "std": 0.08914892519934006
+        },
+        "chain_gain": {
+          "losses": 0,
+          "mean_difference": 0.0,
+          "p_value": 1.0,
+          "pairs": 6,
+          "std_difference": 0.0,
+          "wins": 0
+        },
+        "false_alarm_rate": {
+          "max": 0.09935897435897435,
+          "mean": 0.03267087209971949,
+          "min": 0.006802721088435374,
+          "n": 6,
+          "std": 0.03589677279605028
+        },
+        "process_precision": {
+          "max": 0.5317460317460317,
+          "mean": 0.14417989417989419,
+          "min": 0.0,
+          "n": 6,
+          "std": 0.23200771628306244
+        },
+        "process_recall": {
+          "max": 0.08888888888888889,
+          "mean": 0.016666666666666666,
+          "min": 0.0,
+          "n": 6,
+          "std": 0.03565957007973603
+        },
+        "threshold": {
+          "max": 0.8405247262824515,
+          "mean": 0.7467592193541503,
+          "min": 0.6071311248659641,
+          "n": 6,
+          "std": 0.08259352656260073
+        }
+      }
+    },
+    "whole_gauss_newton@0.01": {
+      "detector_cleaned/threshold_cleaned": {
+        "chain_detection_rate": {
+          "max": 0.75,
+          "mean": 0.6666666666666666,
+          "min": 0.5,
+          "n": 6,
+          "std": 0.12909944487358058
+        },
+        "chain_gain": {
+          "losses": 0,
+          "mean_difference": 0.625,
+          "p_value": 0.03125,
+          "pairs": 6,
+          "std_difference": 0.13805304044210198,
+          "wins": 6
+        },
+        "false_alarm_rate": {
+          "max": 0.1378205128205128,
+          "mean": 0.05192282084525105,
+          "min": 0.02127659574468085,
+          "n": 6,
+          "std": 0.04453530785537031
+        },
+        "process_precision": {
+          "max": 0.8655462184873949,
+          "mean": 0.7424963267142148,
+          "min": 0.52191091954023,
+          "n": 6,
+          "std": 0.11731741872984798
+        },
+        "process_recall": {
+          "max": 0.5666666666666667,
+          "mean": 0.42407407407407405,
+          "min": 0.22222222222222224,
+          "n": 6,
+          "std": 0.13561322392030067
+        },
+        "threshold": {
+          "max": 0.7719860336557635,
+          "mean": 0.5069135093374803,
+          "min": 0.30657479728685255,
+          "n": 6,
+          "std": 0.19162143324039993
+        }
+      },
+      "detector_cleaned/threshold_original": {
+        "chain_detection_rate": {
+          "max": 0.75,
+          "mean": 0.6666666666666666,
+          "min": 0.5,
+          "n": 6,
+          "std": 0.12909944487358058
+        },
+        "chain_gain": {
+          "losses": 0,
+          "mean_difference": 0.625,
+          "p_value": 0.03125,
+          "pairs": 6,
+          "std_difference": 0.13805304044210198,
+          "wins": 6
+        },
+        "false_alarm_rate": {
+          "max": 0.11217948717948718,
+          "mean": 0.04140623963082549,
+          "min": 0.003401360544217687,
+          "n": 6,
+          "std": 0.03864727155275735
+        },
+        "process_precision": {
+          "max": 0.9666666666666667,
+          "mean": 0.7615784274553961,
+          "min": 0.5072463768115942,
+          "n": 6,
+          "std": 0.15702765541606722
+        },
+        "process_recall": {
+          "max": 0.45555555555555555,
+          "mean": 0.34814814814814815,
+          "min": 0.20000000000000004,
+          "n": 6,
+          "std": 0.09366783093165086
+        },
+        "threshold": {
+          "max": 0.8405247262824515,
+          "mean": 0.7467592193541503,
+          "min": 0.6071311248659641,
+          "n": 6,
+          "std": 0.08259352656260073
+        }
+      },
+      "detector_original/threshold_cleaned": {
+        "chain_detection_rate": {
+          "max": 0.5833333333333334,
+          "mean": 0.30092592592592593,
+          "min": 0.0,
+          "n": 6,
+          "std": 0.19830817352606223
+        },
+        "chain_gain": {
+          "losses": 0,
+          "mean_difference": 0.25925925925925924,
+          "p_value": 0.0625,
+          "pairs": 6,
+          "std_difference": 0.22816137527794725,
+          "wins": 5
+        },
+        "false_alarm_rate": {
+          "max": 0.14102564102564102,
+          "mean": 0.050667964553722376,
+          "min": 0.007246376811594203,
+          "n": 6,
+          "std": 0.047998990036704305
+        },
+        "process_precision": {
+          "max": 0.6722222222222222,
+          "mean": 0.3911980448745154,
+          "min": 0.0,
+          "n": 6,
+          "std": 0.2518516864843798
+        },
+        "process_recall": {
+          "max": 0.24444444444444444,
+          "mean": 0.13333333333333333,
+          "min": 0.0,
+          "n": 6,
+          "std": 0.09189365834726813
+        },
+        "threshold": {
+          "max": 0.7719860336557635,
+          "mean": 0.5069135093374803,
+          "min": 0.30657479728685255,
+          "n": 6,
+          "std": 0.19162143324039993
+        }
+      },
+      "detector_original/threshold_original": {
+        "chain_detection_rate": {
+          "max": 0.2222222222222222,
+          "mean": 0.041666666666666664,
+          "min": 0.0,
+          "n": 6,
+          "std": 0.08914892519934006
+        },
+        "chain_gain": {
+          "losses": 0,
+          "mean_difference": 0.0,
+          "p_value": 1.0,
+          "pairs": 6,
+          "std_difference": 0.0,
+          "wins": 0
+        },
+        "false_alarm_rate": {
+          "max": 0.09935897435897435,
+          "mean": 0.03267087209971949,
+          "min": 0.006802721088435374,
+          "n": 6,
+          "std": 0.03589677279605028
+        },
+        "process_precision": {
+          "max": 0.5317460317460317,
+          "mean": 0.14417989417989419,
+          "min": 0.0,
+          "n": 6,
+          "std": 0.23200771628306244
+        },
+        "process_recall": {
+          "max": 0.08888888888888889,
+          "mean": 0.016666666666666666,
+          "min": 0.0,
+          "n": 6,
+          "std": 0.03565957007973603
+        },
+        "threshold": {
+          "max": 0.8405247262824515,
+          "mean": 0.7467592193541503,
+          "min": 0.6071311248659641,
+          "n": 6,
+          "std": 0.08259352656260073
+        }
+      }
+    }
+  }
+}

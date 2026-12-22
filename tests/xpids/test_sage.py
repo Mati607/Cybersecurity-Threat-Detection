@@ -172,3 +172,14 @@ def test_softplus_and_its_derivative():
     assert Activation.SOFTPLUS.derivative(y) == pytest.approx(numeric, abs=1e-8)
     assert Activation.RELU.derivative(y).tolist() == [0.0, 0.0, 0.0, 1.0, 1.0]
     assert SageConfig(activation="softplus").activation is Activation.SOFTPLUS
+
+
+def test_given_neighbour_means_change_nothing():
+    rng = np.random.default_rng(0)
+    x = rng.normal(size=(5, 3))
+    model = GraphSageClassifier(SageConfig(hidden=4, epochs=2)).fit(x, [0, 1, 2, 2], [1, 2, 3, 4], [0, 1, 2, 0, 1])
+    graph = model.structure(5, [0, 1, 2, 2], [1, 2, 3, 4])
+    loss, grads = model.loss_and_gradients(x, graph, [0, 1, 2, 0, 1])
+    again, reused = model.loss_and_gradients(x, graph, [0, 1, 2, 0, 1], neighbours=graph.mean_neighbours(x))
+    assert again == loss
+    assert all(np.array_equal(grads[name], reused[name]) for name in grads)

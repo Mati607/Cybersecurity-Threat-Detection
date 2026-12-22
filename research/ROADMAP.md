@@ -13,7 +13,7 @@ Status values: todo, in progress, done (with the pull request that finished the 
 | M3 Attribution methods | in progress |
 | M4 Attribution evaluation | in progress |
 | M5 Post-hoc explanations | todo |
-| M6 Applications | todo |
+| M6 Applications | in progress |
 | M7 Real-data readiness (never run here) | todo |
 | M8 Paper and artifact | todo |
 
@@ -71,9 +71,16 @@ Scope: linear datamodeling score and removal-and-retrain curves against exact le
 
 GNNExplainer as in the notebooks, PGExplainer, integrated gradients and saliency; fidelity+/−, sparsity, stability, and attack-path recall against the planted chains.
 
-## M6 Applications — todo
+## M6 Applications — in progress
 
-(a) Finding attack-contaminated benign training data and measuring detection after cleaning; (b) detecting poisoned training samples; (c) joint explanation reports that pair the evidence subgraph with the responsible training data, later integrated with the threatpipe dashboard.
+- [x] Cleaning the training window with attribution rankings and measuring detection on a held-out window (`xpids/cleaning.py`, `xpids/paired.py`, 2026-12-22). Experiment `research/results/2026-12-22-training-window-cleaning/`, 6 new benchmark seeds, hyper-parameters and budgets fixed beforehand: removing 4 process trees raises held-out average precision (0.437 to between 0.516 and 0.555) and chain detection (0.042 to between 0.625 and 0.667) on every seed for every attribution ranking, with a higher mean false-alarm rate (0.033 to between 0.052 and 0.070), but does not reliably raise ROC AUC, the pre-declared primary metric, and is not separated from ranking trees by their own held-out anomaly score, which needs no known attack. Follow-up `research/results/2026-12-22-cleaning-threshold-effect/`: most of the detection gain comes from the refitted detector, not from its recalibrated threshold.
+- [ ] The small-budget comparison on fresh seeds with average precision and chain detection declared as primary: with 2 trees removed Gauss-Newton influence removed exactly the contamination on every seed, self-anomaly 1.17 of 2 trees.
+- [ ] A stopping rule for the cleaning budget that uses the training window only; removing 8 trees raises false alarms without improving the ranking.
+- [ ] Transfer of cleaning to attack templates absent from the incident, measured by detection (ROC AUC did not respond to cleaning), and the fall in `credential_harvest` ranking quality after cleaning.
+- [ ] Detecting poisoned training samples; no ranking tried so far finds them.
+- [ ] Joint explanation reports that pair the evidence subgraph with the responsible training data (needs M5), later integrated with the threatpipe dashboard.
+
+Scope: (a) finding attack-contaminated benign training data and measuring detection after cleaning; (b) detecting poisoned training samples; (c) joint explanation reports.
 
 ## M7 Real-data readiness (never run here) — todo
 

@@ -191,3 +191,16 @@ def test_retraining_noise_is_zero_for_deterministic_detectors_and_positive_for_s
 def test_fraction_above():
     assert fraction_above([0.1, -0.5, 0.2, 0.0], 0.15) == 0.5
     assert fraction_above([], 1.0) == 0.0
+
+
+def test_attributions_restricted_to_targets_keep_units_and_reorder_columns():
+    matrix = AttributionMatrix(
+        ("u", "v"), ("a", "b", "c"), np.array([1.0, 2.0, 3.0]), np.array([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]]), (0.1, 0.2)
+    )
+    got = matrix.for_targets(["c", "a"])
+    assert got.targets == ("c", "a") and got.units == matrix.units and got.refit_seconds == (0.1, 0.2)
+    assert got.baseline.tolist() == [3.0, 1.0]
+    assert got.deltas.tolist() == [[3.0, 1.0], [6.0, 4.0]]
+    assert got.unit_scores() == {"u": 2.0, "v": 5.0}
+    with pytest.raises(ValueError):
+        matrix.for_targets(["missing"])

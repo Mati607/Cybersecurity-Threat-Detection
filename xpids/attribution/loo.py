@@ -94,6 +94,13 @@ class AttributionMatrix:
                 values = np.clip(self.deltas, 0.0, None).sum(axis=1)
         return dict(zip(self.units, values.tolist()))
 
+    def for_targets(self, targets: Sequence[str]) -> "AttributionMatrix":
+        """The same attributions restricted to ``targets``, in the given order."""
+        columns = [self.targets.index(t) for t in targets]
+        return AttributionMatrix(
+            self.units, tuple(targets), self.baseline[columns], self.deltas[:, columns], self.refit_seconds
+        )
+
     def top_units(self, target: str, k: int) -> List[Tuple[str, float]]:
         """The ``k`` units whose removal raises ``target``'s score most, as in the notebooks' top-k.
 

@@ -35,11 +35,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum
+from functools import cached_property
 from typing import Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 
-from xpids.numeric import scatter_add
+from xpids.numeric import ScatterPlan
 
 NORM_EPS = 1e-12
 Params = Dict[str, np.ndarray]
@@ -123,17 +124,27 @@ class GraphStructure:
         degree = np.bincount(dst, minlength=nodes).astype(float)
         return cls(nodes, src, dst, degree)
 
+    @cached_property
+    def by_target(self) -> ScatterPlan:
+        """Edges grouped by target node."""
+        return ScatterPlan.build(self.targets)
+
+    @cached_property
+    def by_source(self) -> ScatterPlan:
+        """Edges grouped by source node."""
+        return ScatterPlan.build(self.sources)
+
     def mean_neighbours(self, h: np.ndarray) -> np.ndarray:
         """Mean of incoming neighbours' rows of ``h`` (zero rows for in-degree 0)."""
         total = np.zeros((self.nodes, h.shape[1]))
-        scatter_add(total, self.targets, h[self.sources])
+        self.by_target.add(total, h[self.sources])
         return total / np.maximum(self.in_degree, 1.0)[:, None]
 
     def mean_neighbours_backward(self, grad: np.ndarray) -> np.ndarray:
         """Gradient with respect to ``h`` of :meth:`mean_neighbours` given its output gradient."""
         scaled = grad / np.maximum(self.in_degree, 1.0)[:, None]
         result = np.zeros_like(grad)
-        scatter_add(result, self.sources, scaled[self.targets])
+        self.by_source.add(result, scaled[self.targets])
         return result
 
 
@@ -239,10 +250,20 @@ class GraphSageClassifier:
         """Message edges for a graph, honouring ``config.symmetric``."""
         return GraphStructure.build(nodes, sources, targets, self.config.symmetric)
 
-    def forward(self, x: np.ndarray, graph: GraphStructure, mask: Optional[np.ndarray] = None) -> ForwardCache:
-        """Forward pass; ``mask`` is the dropout multiplier (all ones in evaluation)."""
+    def forward(
+        self,
+        x: np.ndarray,
+        graph: GraphStructure,
+        mask: Optional[np.ndarray] = None,
+        neighbours: Optional[np.ndarray] = None,
+    ) -> ForwardCache:
+        """Forward pass; ``mask`` is the dropout multiplier (all ones in evaluation).
+
+        ``neighbours`` is ``graph.mean_neighbours(x)`` when the caller
+        already has it; it does not depend on the parameters.
+        """
         p = self.params
-        agg1 = graph.mean_neighbours(x)
+        agg1 = graph.mean_neighbours(x) if neighbours is None else neighbours
         y1, norm1 = self.normalize_hidden(agg1 @ p["W_l1"] + p["b_l1"] + x @ p["W_r1"])
         if mask is None:
             mask = np.ones_like(y1)
@@ -302,16 +323,18 @@ class GraphSageClassifier:
         labels: Sequence[int],
         nodes: Optional[Sequence[int]] = None,
         mask: Optional[np.ndarray] = None,
+        neighbours: Optional[np.ndarray] = None,
     ) -> Tuple[float, Params]:
         """Mean cross-entropy over ``nodes`` (all nodes by default) and its parameter gradients.
 
-        Weight decay is not included; :meth:`fit` adds it.
+        Weight decay is not included; :meth:`fit` adds it. ``neighbours`` is
+        passed on to :meth:`forward`.
         """
         label_array = np.asarray(labels, dtype=np.int64)
         weights = np.zeros(len(label_array))
         selected = np.arange(len(label_array)) if nodes is None else np.asarray(nodes, dtype=np.int64)
         weights[selected] = 1.0 / max(len(selected), 1)
-        cache = self.forward(x, graph, mask)
+        cache = self.forward(x, graph, mask, neighbours)
         loss, grad_y2 = self.output_loss_gradient(cache.probabilities, label_array, weights)
         return loss, self.backward(cache, graph, grad_y2)
 
@@ -327,9 +350,10 @@ class GraphSageClassifier:
         self.loss_history = []
         self.checkpoints = []
         keep = 1.0 - cfg.dropout
+        neighbours = graph.mean_neighbours(x)
         for epoch in range(1, cfg.epochs + 1):
             mask = (rng.random((len(x), cfg.hidden)) < keep) / keep
-            loss, grads = self.loss_and_gradients(x, graph, labels, mask=mask)
+            loss, grads = self.loss_and_gradients(x, graph, labels, mask=mask, neighbours=neighbours)
             for name, value in self.params.items():
                 grads[name] = grads[name] + cfg.weight_decay * value
             adam.step(self.params, grads, cfg.learning_rate)

@@ -1,0 +1,55 @@
+# Cleaning a corrupted training window with attribution rankings (milestone
+# M6). Benchmark rates and detector as in configs/datamodeling_score.toml,
+# on benchmark seeds that no earlier experiment used. Everything below was
+# fixed before the run. All values are synthetic.
+
+seeds = [10, 11, 12, 13, 14, 15]
+output_root = "research/results"
+slug = "training-window-cleaning"
+
+[base]
+train_sessions = 60
+test_sessions = 40
+test_attacks = 8
+benign_noise_rate = 0.05
+camouflage = "full"
+contamination_rate = 0.05
+poison_rate = 0.05
+
+[attribution]
+unit_kind = "process_tree"
+checkpoint_every = 10
+# Classifier seeds, added to the benchmark seed: the retraining reference,
+# the TRAK ensemble, and the refits that evaluate every cleaned window.
+reference_seed_offsets = [0, 100, 200]
+trak_seed_offsets = [900, 1000, 1100, 1200]
+evaluation_seed_offsets = [600, 700, 800]
+# Settings chosen by the pooled rule at 50% kept on 2026-12-21, on benchmark
+# seeds 0-2 (research/results/2026-12-21-hyperparameter-selection).
+trak = { projection_dim = 128, models = 5, damping = 1.0 }
+gauss_newton_damping = 1e-2
+# Process trees removed. The primary budget is the one at which the methods
+# are compared; the primary metric is process ROC AUC on the held-out window.
+budgets = [2, 4, 8]
+primary_budget = 4
+random = { draws = 3, seed_offset = 5000 }
+# Threshold calibration on the cleaned window, as in the evaluation harness.
+folds = 5
+quantile = 0.95
+# The held-out window is the test window of a benchmark with another seed.
+held_out = { seed_offset = 1000, overrides = { test_sessions = 80, test_attacks = 12 } }
+
+[detector]
+name = "convex"
+kind = "flash"
+[detector.embedding]
+vector_size = 30
+window = 5
+epochs = 5
+[detector.classifier]
+hidden = 32
+dropout = 0.5
+epochs = 100
+symmetric = false
+normalize_output = false
+double_softmax = false

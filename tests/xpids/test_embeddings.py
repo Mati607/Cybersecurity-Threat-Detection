@@ -17,7 +17,7 @@ from xpids.embeddings import (  # noqa: E402
     positional_encoding,
     sample_noise,
 )
-from xpids.numeric import scatter_add  # noqa: E402
+from xpids.numeric import ScatterPlan, scatter_add  # noqa: E402
 
 
 def test_positional_encoding_by_hand():
@@ -124,3 +124,15 @@ def test_config_validation():
         SkipGramConfig(window=0)
     with pytest.raises(ValueError):
         SkipGramConfig(epochs=0)
+
+
+def test_scatter_plan_is_reusable_and_equals_add_at():
+    index = np.array([2, 0, 2, 3, 0])
+    plan = ScatterPlan.build(index)
+    assert (plan.order.tolist(), plan.unique.tolist(), plan.starts.tolist()) == ([1, 4, 0, 2, 3], [0, 2, 3], [0, 2, 4])
+    for scale in (1.0, -2.0):
+        values = scale * np.arange(10.0).reshape(5, 2)
+        got, expected = np.ones((4, 2)), np.ones((4, 2))
+        plan.add(got, values)
+        np.add.at(expected, index, values)
+        assert np.array_equal(got, expected)
