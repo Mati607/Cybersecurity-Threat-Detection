@@ -1,0 +1,9 @@
+# Follow-up to configs/training_window_cleaning.toml: crosses the detector
+# (original or cleaned window) with the threshold (original or cleaned
+# window) for removals that run recorded at its primary budget. Added after
+# seeing that run's results, to explain them. All values are synthetic.
+
+output_root = "research/results"
+slug = "cleaning-threshold-effect"
+source = "research/results/2026-12-22-training-window-cleaning"
+methods = ["planted_contamination", "self_anomaly", "lgo_frozen_avg", "whole_gauss_newton@0.01", "trak_k128_m5_d1", "tracin_adam"]
