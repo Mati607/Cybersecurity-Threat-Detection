@@ -18,6 +18,7 @@ from xpids.evaluation import (  # noqa: E402
     evaluate_scores,
     out_of_fold_scores,
     roc_auc,
+    template_roc_auc,
     training_processes,
     upper_quantile,
 )
@@ -129,3 +130,15 @@ def test_evaluate_detector_end_to_end(bench):
     report = evaluate_detector(VocabularyDetector, bench, folds=4, quantile=0.95, seed=0)
     assert report.detector == "vocabulary" and report.chains_total == 4
     assert 0.0 <= report.process_precision <= 1.0 and 0.0 <= report.process_roc_auc <= 1.0
+
+
+def test_template_auc_compares_each_template_with_benign_processes_only(bench):
+    benign = 1.0
+    chains = bench.truth.chains_in(Split.TEST)
+    level = {c.template: i for i, c in enumerate(chains)}  # one chain per template: scores 0, 1, 2, 3
+    scores = {u: benign for u in bench.test.node_order()}
+    for chain in chains:
+        scores.update({u: float(level[chain.template]) for u in chain.processes})
+    # below, equal to and above every benign score, whatever the other templates score
+    expected = {t: (0.0 if i == 0 else 0.5 if i == 1 else 1.0) for t, i in level.items()}
+    assert template_roc_auc(bench, scores) == expected

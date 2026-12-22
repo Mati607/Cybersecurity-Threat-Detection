@@ -239,6 +239,25 @@ def _template_detection(chains, detected) -> Dict[str, float]:
     return result
 
 
+def template_roc_auc(bench: Benchmark, scores: Dict[str, float]) -> Dict[str, float]:
+    """Process ROC AUC of each attack template's test processes against all benign test processes.
+
+    Malicious processes of the other templates are left out, so a value says
+    how well that template alone is separated from benign activity.
+    """
+    processes = [u for u in bench.test.node_order() if bench.test.nodes[u].is_process()]
+    malicious = bench.truth.malicious_processes(Split.TEST)
+    benign = [scores[u] for u in processes if u not in malicious]
+    members: Dict[str, set] = {}
+    for chain in bench.truth.chains_in(Split.TEST):
+        members.setdefault(chain.template, set()).update(chain.processes)
+    result = {}
+    for template in sorted(members):
+        own = [scores[u] for u in processes if u in members[template]]
+        result[template] = roc_auc(own + benign, [1] * len(own) + [0] * len(benign))
+    return result
+
+
 def evaluate_detector(factory: DetectorFactory, bench: Benchmark, folds: int = 5,
                       quantile: float = 0.95, seed: int = 0) -> DetectionReport:
     """Calibrate on training, fit on the full training window, and evaluate on test."""
