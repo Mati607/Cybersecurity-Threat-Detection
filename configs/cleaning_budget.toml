@@ -1,0 +1,68 @@
+# How much to clean (milestone M6): the small-budget comparison repeated on
+# fresh benchmark seeds with its primary tests declared, and a stopping rule
+# that reads the budget off the ranking's scores. Detector, refits and
+# windows as in configs/training_window_cleaning.toml. Everything below was
+# fixed before the run. All values are synthetic.
+
+output_root = "research/results"
+slug = "cleaning-budget"
+
+[base]
+train_sessions = 60
+test_sessions = 40
+test_attacks = 8
+benign_noise_rate = 0.05
+camouflage = "full"
+poison_rate = 0.05
+
+[cleaning]
+unit_kind = "process_tree"
+checkpoint_every = 100
+# Classifier seeds, added to the benchmark seed.
+trak_seed_offsets = [900, 1000, 1100, 1200]
+evaluation_seed_offsets = [600, 700, 800]
+# Settings chosen on 2026-12-21 on benchmark seeds 0-2.
+trak = { projection_dim = 128, models = 5, damping = 1.0 }
+gauss_newton_damping = 1e-2
+fixed_budget = 2
+random = { draws = 2, seed_offset = 5000 }
+folds = 5
+quantile = 0.95
+held_out = { seed_offset = 1000, overrides = { test_sessions = 80, test_attacks = 12 } }
+
+# The only tests this experiment was run for; all others are secondary.
+[cleaning.primary]
+rate = 0.05
+methods = ["gauss_newton/fixed", "self_anomaly/fixed"]
+metrics = ["process_average_precision", "chain_detection_rate"]
+
+# The rule is chosen per ranking by mean F1 of the removed trees against the
+# planted contamination, on the seeds of the 2026-12-22 experiment.
+[cleaning.stopping]
+cuts = [2.0, 2.5, 3.0, 3.5, 4.0, 5.0, 6.0, 8.0, 10.0]
+max_budget = 10
+
+[cleaning.development]
+seeds = [10, 11, 12, 13, 14, 15]
+rates = [0.0, 0.05, 0.1]
+
+# Contamination rate -> benchmark seeds, none of them used before.
+[cleaning.confirmation]
+"0.05" = [20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+"0.0" = [20, 21, 22, 23, 24, 25]
+"0.1" = [20, 21, 22, 23, 24, 25]
+
+[detector]
+name = "convex"
+kind = "flash"
+[detector.embedding]
+vector_size = 30
+window = 5
+epochs = 5
+[detector.classifier]
+hidden = 32
+dropout = 0.5
+epochs = 100
+symmetric = false
+normalize_output = false
+double_softmax = false
