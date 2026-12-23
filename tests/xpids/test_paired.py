@@ -6,7 +6,7 @@ import pytest
 
 np = pytest.importorskip("numpy")
 
-from xpids.paired import MAX_EXACT_PAIRS, paired_comparison, sign_flip_p_value  # noqa: E402
+from xpids.paired import MAX_EXACT_PAIRS, holm_adjusted, paired_comparison, sign_flip_p_value  # noqa: E402
 
 
 def test_same_sign_differences_reach_the_smallest_p_value():
@@ -68,3 +68,23 @@ def test_rejects_unpaired_undefined_and_empty_input(a, b):
 def test_rejects_more_pairs_than_the_exact_test_enumerates():
     with pytest.raises(ValueError):
         sign_flip_p_value([1.0] * (MAX_EXACT_PAIRS + 1))
+
+
+def test_holm_adjustment_by_hand():
+    # ascending 0.01, 0.02, 0.04, 0.3 times 4, 3, 2, 1 gives 0.04, 0.06, 0.08, 0.3
+    got = holm_adjusted({"a": 0.04, "b": 0.01, "c": 0.3, "d": 0.02})
+    assert got == pytest.approx({"a": 0.08, "b": 0.04, "c": 0.3, "d": 0.06})
+    assert list(got) == ["a", "b", "c", "d"]
+
+
+def test_holm_adjusted_values_never_decrease_or_exceed_one():
+    # 2 * 0.03 = 0.06 carries over to the larger p-value, whose own factor is 1
+    assert holm_adjusted({"a": 0.03, "b": 0.04}) == pytest.approx({"a": 0.06, "b": 0.06})
+    assert holm_adjusted({"a": 0.7, "b": 0.9}) == {"a": 1.0, "b": 1.0}
+    assert holm_adjusted({"only": 0.2}) == {"only": 0.2}
+    assert holm_adjusted({}) == {}
+
+
+def test_holm_rejects_values_that_are_not_probabilities():
+    with pytest.raises(ValueError):
+        holm_adjusted({"a": 1.2})
