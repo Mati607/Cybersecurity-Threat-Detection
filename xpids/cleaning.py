@@ -138,6 +138,11 @@ class CleaningEvaluation:
         rows = [r.to_dict() for r in self.reports[window]]
         return {f: float(np.mean([row[f] for row in rows])) for f in fields}
 
+    def template_detection(self, window: str) -> Dict[str, float]:
+        """Fraction of each attack template's chains detected on one window, averaged over classifier seeds."""
+        rows = [r.detected_by_template for r in self.reports[window]]
+        return {t: float(np.mean([row[t] for row in rows])) for t in rows[0]}
+
 
 @dataclass
 class CleaningEvaluator:

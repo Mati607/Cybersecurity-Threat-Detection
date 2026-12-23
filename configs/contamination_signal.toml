@@ -1,0 +1,7 @@
+# Follow-up to configs/cleaning_budget.toml, added after seeing that run's
+# results: can the unit scores tell clean from contaminated training windows?
+# Uses only that configuration's development windows. All values are synthetic.
+
+output_root = "research/results"
+slug = "contamination-signal"
+source_config = "configs/cleaning_budget.toml"

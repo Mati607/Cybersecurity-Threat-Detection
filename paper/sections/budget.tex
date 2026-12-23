@@ -1,0 +1,35 @@
+\section{How Much to Clean}
+\label{sec:budget}
+
+\paragraph{Protocol.} Section~\ref{sec:cleaning} left two questions: whether Gauss-Newton influence is better than the detector's own held-out anomaly scores at a small budget, which was observed at a budget not declared as primary, and how a defender would choose the budget. We test the first on ten benchmark seeds that no earlier section used, with two process trees removed at 5\% contamination and two primary metrics fixed beforehand, held-out average precision and chain detection, adjusted together by Holm's method. For the second we consider rules that read the budget off the unit scores: cutting the ranking at its widest gap, or removing the units whose robust z-score (distance from the median in scaled median absolute deviations) exceeds a cut. The rule is chosen per ranking on the seeds of Section~\ref{sec:cleaning}, by the F1 score of the removed trees against the planted contamination, and applied unchanged to new windows with 0\%, 5\% and 10\% contamination (six seeds at 0\% and 10\%). All values are on the synthetic benchmark (\texttt{research/results/2026-12-23-cleaning-budget}).
+
+\paragraph{The small-budget advantage is not confirmed.} Gauss-Newton influence exceeds self-anomaly by $0.060$ in average precision (adjusted $p = 0.109$) and by $0.136$ in chain detection (adjusted $p = 0.172$); Table~\ref{tab:budget} gives the means. The direction agrees with the earlier observation, but neither declared test passes. In a secondary comparison without correction, TRAK exceeds self-anomaly in average precision on eight seeds and falls below it on none ($+0.086$, $p = 0.008$).
+
+\paragraph{The chosen stopping rule does not recognise clean windows.} The widest-gap rule was selected for every ranking. On contaminated windows it performs about as well as the fixed budget for the attribution rankings. It cannot return zero, however, and on uncontaminated windows it removes $2.17$ trees on average for Gauss-Newton influence, $1.50$ for TRAK and $4.17$ for self-anomaly, while the false-alarm rate rises from $0.039$ to $0.078$, $0.075$ and $0.146$. A follow-up on the development windows (\texttt{research/results/2026-12-23-contamination-signal}) shows that the outlier cuts we tried, at most $10$, were far too low for the heavy-tailed scores. The largest robust z-score of the Gauss-Newton scores separates the twelve contaminated from the six clean windows with ROC AUC $0.917$, against $0.806$ for TRAK and $0.583$ for self-anomaly. The best cut fitted to those same windows reaches a mean F1 of $0.815$, $0.735$ and $0.398$; these are upper bounds for a single cut on those windows, not estimates of performance.
+
+\paragraph{Attribution depends on which attacks are known.} We recompute the Gauss-Newton ranking from only those incident attacks whose templates do not occur in the contamination. The F1 score of the removed trees falls from $0.850$ to $0.300$ and chain detection from $0.536$ to $0.325$, still above no cleaning ($0.086$) on every seed. Attribution finds the training data that masks the attacks it is asked to explain, not contamination in general.
+
+\begin{table}[t]
+\centering
+\caption{Held-out window after cleaning, synthetic benchmark (full camouflage, 5\% contamination, 5\% poisoning), mean $\pm$ sample standard deviation over ten seeds. F1 compares the removed trees with the two contaminated ones.}
+\label{tab:budget}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Removal & Trees & F1 & Average precision & Chains detected & False-alarm rate \\
+\midrule
+None & $0$ & $0$ & $0.375 \pm 0.089$ & $0.086 \pm 0.099$ & $0.045 \pm 0.038$ \\
+Random & $2$ & $0.050 \pm 0.105$ & $0.384 \pm 0.099$ & $0.132 \pm 0.138$ & $0.041 \pm 0.027$ \\
+\midrule
+Self-anomaly & $2$ & $0.500 \pm 0.333$ & $0.423 \pm 0.121$ & $0.400 \pm 0.234$ & $0.062 \pm 0.043$ \\
+Gauss-Newton influence & $2$ & $0.850 \pm 0.242$ & $0.483 \pm 0.124$ & $0.536 \pm 0.166$ & $0.067 \pm 0.049$ \\
+TRAK & $2$ & $0.900 \pm 0.211$ & $0.510 \pm 0.106$ & $0.575 \pm 0.113$ & $0.057 \pm 0.039$ \\
+\midrule
+Self-anomaly, gap rule & $5.00$ & $0.554 \pm 0.145$ & $0.412 \pm 0.118$ & $0.664 \pm 0.179$ & $0.147 \pm 0.090$ \\
+Gauss-Newton, gap rule & $2.30$ & $0.793 \pm 0.152$ & $0.476 \pm 0.122$ & $0.586 \pm 0.192$ & $0.086 \pm 0.070$ \\
+TRAK, gap rule & $2.30$ & $0.854 \pm 0.203$ & $0.490 \pm 0.116$ & $0.606 \pm 0.152$ & $0.079 \pm 0.070$ \\
+\midrule
+Planted contamination & $2$ & $1$ & $0.521 \pm 0.095$ & $0.550 \pm 0.148$ & $0.056 \pm 0.039$ \\
+\bottomrule
+\end{tabular}
+\end{table}

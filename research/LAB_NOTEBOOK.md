@@ -649,3 +649,54 @@ Held-out window:
 - Scope: one contamination rate and camouflage level, two contaminated trees per window, the convex final-layer variant of the detector, six benchmark seeds, many comparisons without correction.
 
 **Next step.** Repeat the small-budget comparison (2 trees, average precision and chain detection declared as primary) on fresh seeds and other contamination rates, measure transfer to unseen templates with detection instead of ROC AUC, and find a stopping rule for the budget that uses the training window only.
+
+## 2026-12-23 — How much to clean: a confirmatory small-budget test and a stopping rule
+
+**Question.** The previous entry ended with an observation made at a budget that had not been declared as primary: with two process trees removed, Gauss-Newton influence found the contamination more precisely than the detector's own held-out anomaly scores (self-anomaly) and detected more chains. Does that hold on fresh seeds as a declared test? Can the budget be read off the ranking's scores instead of being fixed by hand, including when the window is clean and the right budget is zero? And does attribution find contamination when the known attacks are of other kinds?
+
+**Built.**
+- `xpids/stopping.py`: two rules that turn unit scores into a budget (cut at the widest gap; remove units whose robust z-score exceeds a cut), the F1 score of a removed set against the planted contamination, and the choice of a rule on development windows.
+- `holm_adjusted` in `xpids/paired.py`, and per-template chain detection in `xpids/cleaning.py`.
+- `experiments/cleaning_budget.py`, `configs/cleaning_budget.toml`. Fixed before the run: two primary tests (Gauss-Newton against self-anomaly, two trees removed, 5% contamination, held-out average precision and chain detection, Holm-adjusted), ten confirmation seeds (20 to 29) that no experiment had used, six of them also at 0% and 10% contamination, and the grid of stopping rules, chosen per ranking on the seeds of the previous experiment (10 to 15) at all three rates. All other comparisons are secondary and their p-values are not corrected.
+- `experiments/contamination_signal.py`, `configs/contamination_signal.toml`: a follow-up written after seeing the first results, on the development windows only.
+
+**Commands.**
+```
+/usr/bin/time -l light python -m experiments.cleaning_budget --config configs/cleaning_budget.toml
+/usr/bin/time -l light python -m experiments.contamination_signal --config configs/contamination_signal.toml
+```
+Main run: 353 s, peak resident memory 467 MB, load average 7.5 and 72% of memory free beforehand ([env.json](results/2026-12-23-cleaning-budget/env.json)). Follow-up: 99 s, 471 MB, load average 5.0 beforehand ([env.json](results/2026-12-23-contamination-signal/env.json)). Both waited for other work on the machine to finish; its load rose again to about 12 while they ran. Results do not depend on timing.
+
+**Results** ([metrics.json](results/2026-12-23-cleaning-budget/metrics.json), [detection.csv](results/2026-12-23-cleaning-budget/detection.csv), [comparisons.csv](results/2026-12-23-cleaning-budget/comparisons.csv), [follow-up metrics.json](results/2026-12-23-contamination-signal/metrics.json)). Synthetic benchmark, mean ± sample standard deviation over benchmark seeds, each value an average over three classifier seeds.
+
+Held-out window, 5% contamination (two contaminated trees), ten seeds:
+
+| Removal | Trees | F1 against contamination | Process AP | Chains detected | False-alarm rate |
+|---|---|---|---|---|---|
+| none | 0 | 0 | 0.375 ± 0.089 | 0.086 ± 0.099 | 0.045 ± 0.038 |
+| random | 2 | 0.050 ± 0.105 | 0.384 ± 0.099 | 0.132 ± 0.138 | 0.041 ± 0.027 |
+| self-anomaly | 2 | 0.500 ± 0.333 | 0.423 ± 0.121 | 0.400 ± 0.234 | 0.062 ± 0.043 |
+| Gauss-Newton influence | 2 | 0.850 ± 0.242 | 0.483 ± 0.124 | 0.536 ± 0.166 | 0.067 ± 0.049 |
+| TRAK | 2 | 0.900 ± 0.211 | 0.510 ± 0.106 | 0.575 ± 0.113 | 0.057 ± 0.039 |
+| Gauss-Newton, attacks of absent templates only | 2 | 0.300 ± 0.258 | 0.396 ± 0.108 | 0.325 ± 0.132 | 0.082 ± 0.056 |
+| self-anomaly, gap rule | 5.00 | 0.554 ± 0.145 | 0.412 ± 0.118 | 0.664 ± 0.179 | 0.147 ± 0.090 |
+| Gauss-Newton, gap rule | 2.30 | 0.793 ± 0.152 | 0.476 ± 0.122 | 0.586 ± 0.192 | 0.086 ± 0.070 |
+| TRAK, gap rule | 2.30 | 0.854 ± 0.203 | 0.490 ± 0.116 | 0.606 ± 0.152 | 0.079 ± 0.070 |
+| planted contamination (ground truth) | 2 | 1 | 0.521 ± 0.095 | 0.550 ± 0.148 | 0.056 ± 0.039 |
+
+- **Primary tests: not confirmed.** Gauss-Newton exceeds self-anomaly by 0.060 in average precision (6 seeds higher, 2 lower, 2 equal; p = 0.055, Holm-adjusted 0.109) and by 0.136 in chain detection (6, 2, 2; p = 0.172, adjusted 0.172). Both differences have the direction seen before, but neither passes the declared test. Gauss-Newton also no longer finds both contaminated trees on every seed (1.7 of 2 on average, against 1.0 for self-anomaly).
+- **Secondary, same budget.** TRAK exceeds self-anomaly by 0.086 in average precision (8 seeds higher, none lower, p = 0.008) and by 0.175 in chain detection (p = 0.055). This was not a declared test. Against no cleaning, every ranking raises average precision and chain detection at this budget (p at most 0.027); random removal does not (p at least 0.125).
+- **Stopping rule: fails on clean windows.** The gap rule was chosen for all three rankings, with low development F1 (0.507 Gauss-Newton, 0.494 TRAK, 0.292 self-anomaly). It cannot return zero, so on every uncontaminated confirmation window it removed benign trees: 2.17 on average for Gauss-Newton, 1.50 for TRAK and 4.17 for self-anomaly. The mean false-alarm rate there rose from 0.039 to 0.078, 0.075 and 0.146, and self-anomaly's average precision fell on all six seeds (by 0.112).
+- **Stopping rule on contaminated windows.** For the attribution rankings it does about as well as the fixed budget of two, which was the correct number at 5%, but not better: at 10% (three contaminated trees) its F1 is 0.761 against 0.800 for Gauss-Newton and 0.693 against 0.733 for TRAK. For self-anomaly it removes 5.00 trees at 5% and 6.83 at 10%, which raises chain detection to 0.664 and 0.736 at false-alarm rates of 0.147 and 0.148.
+- **Cleaning a clean window has a cost.** With a fixed budget of two on uncontaminated windows, average precision falls on all six seeds for Gauss-Newton (by 0.028, p = 0.031), while chain detection and false alarms both tend to rise. Removing high-ranked benign trees therefore makes the detector more sensitive even when there is no contamination, which random removal does much less (chain detection +0.028 against +0.148), so a rise in chain detection alone does not show that contamination was removed.
+- **Known attacks of other kinds.** When the Gauss-Newton ranking sees only incident attacks whose templates are absent from the contamination, the F1 of the removed trees falls from 0.850 to 0.300 (lower on nine seeds, equal on one, p = 0.004). Chain detection still rises over no cleaning on all ten seeds (by 0.239), but held-out `phishing_dropper` chains, one of the two contaminated templates, are detected at 0.267 instead of 0.900. Attribution finds the training data that masks the attacks it is asked about, not contamination in general.
+- `credential_harvest` chains are never detected by any method at any rate.
+- **Follow-up: grid or signal?** Both. For Gauss-Newton the largest robust z-score separates contaminated from clean development windows with ROC AUC 0.917 (12 against 6 windows), but clean windows reach 74.9 and contaminated ones start at 47.9, far above the largest cut on the grid (10). The best single cut, fitted to these same windows, is 48.4 and reaches a mean F1 of 0.815; the best gap rule allowed to abstain reaches 0.730. These are upper bounds on the development windows, not performance estimates. TRAK is in between (0.806; best cut 0.735). For self-anomaly the signal is mostly missing (0.583; best cut 0.398): clean windows also hold benign trees that look extreme to a detector that did not train on them.
+
+**Interpretation and caveats.**
+- The case for attribution over self-anomaly at a small budget is suggestive and not established. Ten seeds were too few for differences whose standard deviation over seeds is larger than their mean.
+- The outlier grid assumed roughly normal scores. Unit scores are heavy-tailed even in clean windows, so conventional cuts of 2 to 10 flag many benign trees. The grid should have been set after looking at development scores, which the protocol allowed.
+- A rule tuned on windows with known contamination is itself something a defender may not have; on real data its cut would need clean reference windows.
+- Scope: one camouflage level, one window size, the convex final-layer variant of the detector. The contaminated templates always follow the generator's order, so the transfer result rests on `phishing_dropper` and `webshell_exfil` at 5%.
+
+**Next step.** Fix the outlier rule's cut from the development windows (about 48 for Gauss-Newton) and test it once on new seeds, with clean windows in the primary test; and either declare TRAK against self-anomaly as the next confirmatory test, with a seed count set from the spread measured here, or move on to post-hoc explanations (M5).

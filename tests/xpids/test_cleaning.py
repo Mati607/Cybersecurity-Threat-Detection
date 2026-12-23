@@ -175,6 +175,15 @@ def test_reports_use_the_threshold_recalibrated_on_the_cleaned_window(bench, uni
     assert ev.evaluate(CleaningPlan("none", ())).reports["w"][0].process_recall == 0.0
 
 
+def test_template_detection_averages_the_chains_of_each_template(bench, units):
+    ev = evaluator(bench, units, folds=4, quantile=0.5)
+    # removing t2 alone leaves y known from t3: m1 and m2 each score 1 for the unseen x
+    got = ev.evaluate(CleaningPlan("planted", ("t2",)))
+    assert ev.thresholds(CleaningPlan("planted", ("t2",))) == [0.0]
+    assert got.template_detection("w") == {"alpha": 1.0, "beta": 1.0}
+    assert ev.evaluate(CleaningPlan("none", ())).template_detection("w") == {"alpha": 0.0, "beta": 0.0}
+
+
 def test_means_average_over_classifier_seeds(bench, units):
     ev = evaluator(bench, units, seeds=(0, 2), folds=2, quantile=1.0)
     got = ev.evaluate(CleaningPlan("none", ()))

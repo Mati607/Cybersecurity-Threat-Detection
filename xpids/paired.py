@@ -10,7 +10,8 @@ difference would be equally likely to have either sign.
 With ``n`` seeds the smallest two-sided p-value the test can return is
 ``2 / 2**n`` (0.03125 for six seeds), so a small number of seeds limits how
 strong the evidence can be whatever the size of the effect. The p-values are
-not corrected for the number of comparisons made.
+not corrected for the number of comparisons made; :func:`holm_adjusted` does
+that for a family of tests declared in advance.
 
 Not responsible for: choosing the metric or the seeds, or averaging over
 classifier seeds within one benchmark.
@@ -21,7 +22,7 @@ from __future__ import annotations
 import itertools
 import math
 from dataclasses import asdict, dataclass
-from typing import Dict, Sequence
+from typing import Dict, Mapping, Sequence
 
 import numpy as np
 
@@ -84,3 +85,20 @@ def paired_comparison(a: Sequence[float], b: Sequence[float]) -> PairedCompariso
         losses=int(np.sum(differences < 0)),
         p_value=sign_flip_p_value(differences),
     )
+
+
+def holm_adjusted(p_values: Mapping[str, float]) -> Dict[str, float]:
+    """Holm's step-down adjustment of a family of p-values.
+
+    Rejecting every hypothesis whose adjusted value is at most ``alpha``
+    keeps the probability of any false rejection in the family at most
+    ``alpha``, whatever the dependence between the tests.
+    """
+    if any(not 0.0 <= p <= 1.0 for p in p_values.values()):
+        raise ValueError("p-values must lie between 0 and 1")
+    adjusted: Dict[str, float] = {}
+    running = 0.0
+    for position, name in enumerate(sorted(p_values, key=p_values.__getitem__)):
+        running = max(running, min(1.0, (len(p_values) - position) * p_values[name]))
+        adjusted[name] = running
+    return {name: adjusted[name] for name in p_values}
