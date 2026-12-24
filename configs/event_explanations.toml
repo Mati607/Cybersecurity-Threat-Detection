@@ -1,0 +1,48 @@
+# Event-level explanations of FLASH-style detections (milestone M5).
+# Fixed before the run: methods and their settings, seeds that no earlier
+# experiment used, the primary comparison and its metric (average precision
+# of attack steps within a target's scope, setting "fully_camouflaged"). The
+# code was tried on seeds 0 and 1 beforehand. All values are synthetic.
+
+seeds = [30, 31, 32, 33, 34, 35, 36, 37, 38, 39]
+classifier_seeds = [0, 1, 2]
+output_root = "research/results"
+slug = "event-explanations"
+
+[explanations]
+sizes = [1, 2, 3, 5, 8]
+overlap_size = 5
+shapley_orders = 25
+integration_steps = 64
+random_draws = 10
+
+# Notebook settings: 200 epochs; penalties are PyTorch Geometric's defaults.
+[explanations.masks]
+epochs = 200
+
+[primary]
+setting = "fully_camouflaged"
+metric = "average_precision"
+comparisons = [["integrated_gradients", "token_rarity"]]
+
+[base]
+train_sessions = 150
+test_sessions = 60
+test_attacks = 8
+benign_noise_rate = 0.05
+
+[detector.embedding]
+vector_size = 30
+window = 5
+epochs = 5
+
+[detector.classifier]
+hidden = 32
+dropout = 0.5
+epochs = 100
+
+[settings.tagged]
+camouflage = "none"
+
+[settings.fully_camouflaged]
+camouflage = "full"
