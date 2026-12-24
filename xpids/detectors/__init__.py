@@ -9,12 +9,14 @@ FLASH-style graph detector of milestone M2.
 
 from xpids.detectors.base import NodeDetector
 from xpids.detectors.baselines import NaiveBayesTypeDetector, TokenRarityDetector, VocabularyDetector
-from xpids.detectors.flash import FlashConfig, FlashDetector, FrozenEmbeddingFlash
+from xpids.detectors.flash import DroppedMessages, FlashConfig, FlashDetector, FrozenEmbeddingFlash, MessageAblatedFlash
 
 __all__ = [
+    "DroppedMessages",
     "FlashConfig",
     "FlashDetector",
     "FrozenEmbeddingFlash",
+    "MessageAblatedFlash",
     "NaiveBayesTypeDetector",
     "NodeDetector",
     "TokenRarityDetector",

@@ -12,7 +12,7 @@ Status values: todo, in progress, done (with the pull request that finished the 
 | M2 Detector | done (#3; one follow-up item open) |
 | M3 Attribution methods | in progress |
 | M4 Attribution evaluation | in progress |
-| M5 Post-hoc explanations | todo |
+| M5 Post-hoc explanations | in progress |
 | M6 Applications | in progress |
 | M7 Real-data readiness (never run here) | todo |
 | M8 Paper and artifact | todo |
@@ -67,9 +67,14 @@ Scope: port the notebooks' leave-one-out retraining attribution (remove all trai
 
 Scope: linear datamodeling score and removal-and-retrain curves against exact leave-one-out on small synthetic instances; cost (wall time, memory) against fidelity.
 
-## M5 Post-hoc explanations — todo
+## M5 Post-hoc explanations — in progress
 
-GNNExplainer as in the notebooks, PGExplainer, integrated gradients and saliency; fidelity+/−, sparsity, stability, and attack-path recall against the planted chains.
+- [x] Event-level explanations (`xpids/explain/`, 2026-12-24): the scope of events that can influence a node, a local event-masked model with exact gradients and true removal, occlusion, sampled Shapley values, gradient, integrated gradients, a token-rarity reference, the notebooks' GNNExplainer and an event-level mask; attack-step recovery, fidelity, stability between classifiers. Experiment `research/results/2026-12-24-event-explanations/`, ten fresh seeds: several methods are faithful (removing their top event lowers the anomaly score by about 0.16), but none ranks attack steps clearly above chance (ROC AUC 0.405 to 0.546), and integrated gradients do not differ from model-free token rarity in average precision (declared test, p = 0.311). In the notebooks' directed graph only 12 of 96 own attack steps deliver a message to a malicious process, so an edge mask cannot represent the others.
+- [x] What the detector relies on (`xpids/explain/creation.py`, 2026-12-24, `research/results/2026-12-24-creation-event/`): the message of the fork that created a process lowers a malicious process's score by 0.275 when removed, while removing all its other attack steps raises it by 0.118; processes without a recorded parent sit at the architecture's score floor and are ranked at chance (ROC AUC 0.515 against 0.812 within forked processes). Both declared tests hold on all ten seeds. Training without these messages lowers overall quality.
+- [ ] A detector that can score processes without a recorded parent, evaluated separately on forked and root processes, and the same check on the variant without output normalisation that M6 uses.
+- [ ] PGExplainer, and explanations of false alarms.
+
+Scope: GNNExplainer as in the notebooks, PGExplainer, integrated gradients and saliency; fidelity+/−, sparsity, stability, and attack-path recall against the planted chains.
 
 ## M6 Applications — in progress
 
@@ -77,7 +82,7 @@ GNNExplainer as in the notebooks, PGExplainer, integrated gradients and saliency
 - [x] The small-budget comparison on ten fresh seeds with its two primary tests declared (2026-12-23, `research/results/2026-12-23-cleaning-budget/`): not confirmed. With 2 trees removed, Gauss-Newton influence exceeds self-anomaly by 0.060 in average precision and 0.136 in chain detection, with Holm-adjusted p-values of 0.109 and 0.172. TRAK against self-anomaly, a secondary comparison, is higher in average precision on eight seeds and lower on none (+0.086, uncorrected p = 0.008).
 - [ ] A stopping rule for the cleaning budget. First attempt (`xpids/stopping.py`, 2026-12-23): the rule chosen on development windows cuts at the widest gap in the scores; it matches a fixed budget on contaminated windows for the attribution rankings but removes benign trees from every clean window. Follow-up `research/results/2026-12-23-contamination-signal/`: the largest robust z-score of the Gauss-Newton scores separates contaminated from clean development windows (ROC AUC 0.917), at cuts far above the grid that was tried; self-anomaly scores barely do (0.583). To do: a cut fixed on development windows, tested once on new seeds with clean windows included.
 - [x] Transfer of cleaning to attack templates absent from the incident, measured by detection (2026-12-23, same run): a Gauss-Newton ranking that sees only attacks of templates not in the contamination finds much less of it (F1 0.300 against 0.850) and detects fewer chains (0.325 against 0.536), though still more than no cleaning (0.086).
-- [ ] The failure on `credential_harvest`: its held-out chains are never detected, before or after cleaning, at any contamination rate tried.
+- [ ] The failure on `credential_harvest`: its held-out chains are never detected, before or after cleaning, at any contamination rate tried. The 2026-12-24 explanations suggest a cause for the default detector (the attack is a single process without a recorded parent, and such processes sit at the score floor); to be checked on the variant used here.
 - [ ] Detecting poisoned training samples; no ranking tried so far finds them.
 - [ ] Joint explanation reports that pair the evidence subgraph with the responsible training data (needs M5), later integrated with the threatpipe dashboard.
 

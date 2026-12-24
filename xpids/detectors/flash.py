@@ -22,6 +22,7 @@ gensim for 300, and the classifier is the numpy port of
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from enum import Enum
 from typing import List, Optional, Sequence
 
 import numpy as np
@@ -126,3 +127,34 @@ class FrozenEmbeddingFlash(FlashDetector):
         data = self.tensors(graph)
         self.classifier.fit(data.features, data.sources, data.targets, labels)
         return self
+
+
+class DroppedMessages(Enum):
+    """Which messages :class:`MessageAblatedFlash` withholds from the classifier."""
+
+    NONE = "none"
+    TO_PROCESSES = "to_processes"
+    ALL = "all"
+
+
+class MessageAblatedFlash(FrozenEmbeddingFlash):
+    """Frozen-embedding detector trained and applied without some of the graph's messages.
+
+    Node features are unchanged, so the forks' tokens remain; only the edges
+    the classifier aggregates over are dropped. ``TO_PROCESSES`` removes the
+    messages that forks deliver to the created process; ``ALL`` leaves a
+    classifier of single nodes.
+    """
+
+    def __init__(self, config: FlashConfig, embedding: SkipGramModel, dropped: DroppedMessages) -> None:
+        super().__init__(config, embedding, f"flash_without_messages_{dropped.value}")
+        self.dropped = dropped
+
+    def tensors(self, graph: ProvenanceGraph) -> GraphTensors:
+        data = super().tensors(graph)
+        if self.dropped is DroppedMessages.NONE:
+            return data
+        if self.dropped is DroppedMessages.ALL:
+            return GraphTensors(data.features, [], [])
+        kept = [i for i, e in enumerate(graph.events) if not graph.nodes[e.object_id].is_process()]
+        return GraphTensors(data.features, [data.sources[i] for i in kept], [data.targets[i] for i in kept])
