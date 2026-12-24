@@ -1,0 +1,36 @@
+\section{Which Events Explain a Detection}
+\label{sec:explanations}
+
+\paragraph{Events reach the classifier by two routes.} In FLASH's featurisation an event contributes its tokens to the features of both endpoints and a message from the acting process to the object. An explainer that masks edges, such as GNNExplainer~\cite{ying2019gnnexplainer}, covers only the second route. Because the graph is directed from actor to object, the only messages a process receives come from the forks that created it. On the synthetic benchmark 12 of the 96 attack steps that malicious processes take part in per seed deliver a message that can reach the process, and 40\% of these processes receive none. We therefore explain detections over \emph{events}: each event in the two-layer neighbourhood of a target gets one weight that applies to its tokens and to its message.
+
+\paragraph{Protocol.} We explain the anomaly score $1 - P(\text{true type})$ of every malicious test process by removing single events (occlusion), by Shapley values sampled over 25 insertion orders, by the gradient and integrated gradients~\cite{sundararajan2017axiomatic} with respect to event weights, and by a learned event mask. References are GNNExplainer on message edges and a ranking by token rarity that never uses the detector. Plausibility is the recovery of the planted attack steps. Fidelity follows the usual necessity and sufficiency measures~\cite{yuan2020explainability}, computed by truly removing events and recomputing features. Hypotheses came from two development seeds and were tested on ten seeds that no earlier section used, with clean training windows and full camouflage (\texttt{research/results/2026-12-24-event-explanations}, \texttt{research/results/2026-12-24-creation-event}).
+
+\paragraph{Faithful explanations do not show the attack.} Removing the top event of occlusion, Shapley values or integrated gradients lowers the score by about $0.16$, against $0.009$ for a random event (Table~\ref{tab:explanations}). The same rankings recover attack steps at about chance level by ROC AUC. Integrated gradients do not differ from token rarity in average precision (difference $-0.012$, $p = 0.311$, declared test).
+
+\paragraph{The creation event decides the score.} For forked malicious processes, removing the event that created the process lowers the score by $0.274 \pm 0.033$, and removing its message alone by $0.275 \pm 0.034$. Removing all other attack steps of the process raises the score by $0.118 \pm 0.057$. The difference between the two removals has the same sign on all ten seeds (Holm-adjusted $p = 0.004$).
+
+\paragraph{Processes without a recorded parent cannot be detected.} With an $L_2$-normalised output over three types, $1 - P(\text{process})$ is at least $0.370$. Every malicious process without a recorded parent, and $99.6\%$ of the benign ones, lie within $0.001$ of this floor. Process ROC AUC is $0.812 \pm 0.063$ among forked processes and $0.515 \pm 0.056$ among the others (Holm-adjusted $p = 0.004$). Having been forked, without any detector, gives $0.708 \pm 0.028$ over all processes, against $0.735 \pm 0.028$ for the detector. Retraining without the messages that reach processes, or without any message, lowers overall ROC AUC and average precision on every seed, so removing them is not a remedy. How often parents are missing is a property of the generator; its frequency in real traces has not been measured here.
+
+\begin{table}[t]
+\centering
+\caption{Event explanations of malicious test processes, synthetic benchmark (full camouflage), mean $\pm$ sample standard deviation over ten seeds. Necessity is the fall in the anomaly score after removing the top event or the top five.}
+\label{tab:explanations}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Method & Step AP & Step ROC AUC & Necessity, top 1 & Necessity, top 5 \\
+\midrule
+Random & $0.599 \pm 0.018$ & $0.504 \pm 0.009$ & $0.009 \pm 0.003$ & $0.041 \pm 0.009$ \\
+Token rarity & $0.661 \pm 0.031$ & $0.480 \pm 0.034$ & $0.016 \pm 0.012$ & $0.028 \pm 0.028$ \\
+\midrule
+GNNExplainer, message edges & $0.538 \pm 0.017$ & $0.546 \pm 0.000$ & $0.129 \pm 0.025$ & $0.161 \pm 0.022$ \\
+Learned event mask & $0.606 \pm 0.029$ & $0.536 \pm 0.030$ & $0.003 \pm 0.003$ & $0.048 \pm 0.015$ \\
+Gradient & $0.616 \pm 0.034$ & $0.474 \pm 0.050$ & $0.053 \pm 0.018$ & $0.071 \pm 0.021$ \\
+Integrated gradients & $0.649 \pm 0.043$ & $0.492 \pm 0.044$ & $0.160 \pm 0.020$ & $0.161 \pm 0.022$ \\
+Occlusion & $0.658 \pm 0.048$ & $0.500 \pm 0.052$ & $0.164 \pm 0.020$ & $0.155 \pm 0.026$ \\
+Shapley values & $0.588 \pm 0.023$ & $0.405 \pm 0.035$ & $0.164 \pm 0.020$ & $0.163 \pm 0.021$ \\
+\midrule
+Planted attack steps & $1$ & $1$ & $0.017 \pm 0.010$ & $0.070 \pm 0.013$ \\
+\bottomrule
+\end{tabular}
+\end{table}

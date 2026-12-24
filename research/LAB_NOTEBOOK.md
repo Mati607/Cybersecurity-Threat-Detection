@@ -700,3 +700,75 @@ Held-out window, 5% contamination (two contaminated trees), ten seeds:
 - Scope: one camouflage level, one window size, the convex final-layer variant of the detector. The contaminated templates always follow the generator's order, so the transfer result rests on `phishing_dropper` and `webshell_exfil` at 5%.
 
 **Next step.** Fix the outlier rule's cut from the development windows (about 48 for Gauss-Newton) and test it once on new seeds, with clean windows in the primary test; and either declare TRAK against self-anomaly as the next confirmatory test, with a seed count set from the spread measured here, or move on to post-hoc explanations (M5).
+
+## 2026-12-24 — Which events explain a detection, and the fork that decides it
+
+**Question.** First step of M5. The post-hoc notebooks explain an alert with GNNExplainer's edge mask and compare the edges with the ground truth. Which provenance events drive the FLASH-style detector's score for a malicious process, do explanations point at the planted attack steps, and can an edge mask represent those steps at all?
+
+**Built.**
+- `xpids/explain/scope.py`: the events that can influence a node through two message-passing layers, and which of them travel as messages. An event reaches the classifier as tokens in both endpoints' features and as a message from actor to object.
+- `xpids/explain/local_model.py`: the detector's output for one node as a differentiable function of event weights (hand-derived gradients, checked against finite differences), plus true removal of events with token positions reassigned, which reproduces rescoring the filtered graph to 1e-12.
+- `xpids/explain/methods.py`, `xpids/explain/learned_masks.py`: occlusion, sampled Shapley values, gradient, integrated gradients, a model-free token-rarity reference, a port of the notebooks' GNNExplainer (PyTorch Geometric's penalties and initialisation, read from its 2.8.1 source, which was installed for that purpose only), and a variant with one mask per event.
+- `xpids/explain/quality.py`: recovery of attack steps, fidelity by true removal (necessity: fall in the anomaly score without the top events; sufficiency gap: fall with only them), overlap between classifiers, and message coverage. PGExplainer is not ported yet.
+- `xpids/explain/creation.py`, `MessageAblatedFlash`: effects of the event that created a process, quality within forked and root processes, and detectors trained without some messages.
+- `experiments/event_explanations.py`, `experiments/creation_event.py` and their configurations.
+
+**Protocol.** The code was tried on seeds 0 and 1. That trial suggested that one event decides most scores, which led to the second experiment. Its first draft also declared that ROC AUC over all processes exceeds ROC AUC within forked processes; the trial showed the opposite, so before any fresh seed was run that hypothesis was replaced by the one below. Declared for seeds 30 to 39, which no experiment had used, on the fully camouflaged setting: (1) integrated gradients against token rarity in average precision of attack steps; and, as a family of two with Holm adjustment, (2) removing the creation event lowers a forked malicious process's score more than removing all its other attack steps, and (3) process ROC AUC is higher within forked than within root processes. Everything else is secondary and uncorrected. Training windows are clean; each value is an average over three classifier seeds.
+
+**Commands.**
+```
+/usr/bin/time -l light python -m experiments.event_explanations --config configs/event_explanations.toml
+/usr/bin/time -l light python -m experiments.creation_event --config configs/creation_event.toml
+```
+184 s and 83 MB ([env.json](results/2026-12-24-event-explanations/env.json)); 53 s and 82 MB ([env.json](results/2026-12-24-creation-event/env.json)). The two ran at the same time with one thread each; load average 1.5 and 79% of memory free beforehand.
+
+**Results: event explanations** ([metrics.json](results/2026-12-24-event-explanations/metrics.json), [summary.csv](results/2026-12-24-event-explanations/summary.csv)). Synthetic benchmark, full camouflage, 20 malicious processes per seed with 13.6 events in scope on average, half of them attack steps; mean ± sample standard deviation over ten seeds.
+
+| Method | Attack-step AP | Attack-step ROC AUC | Necessity, top 1 | Necessity, top 5 | Sufficiency gap, top 5 | Top-5 overlap between classifiers |
+|---|---|---|---|---|---|---|
+| random | 0.599 ± 0.018 | 0.504 ± 0.009 | 0.009 ± 0.003 | 0.041 ± 0.009 | 0.099 ± 0.023 | 0.299 ± 0.024 |
+| token rarity (no model) | 0.661 ± 0.031 | 0.480 ± 0.034 | 0.016 ± 0.012 | 0.028 ± 0.028 | 0.104 ± 0.020 | 0.841 ± 0.034 |
+| GNNExplainer, message edges | 0.538 ± 0.017 | 0.546 ± 0.000 | 0.129 ± 0.025 | 0.161 ± 0.022 | -0.035 ± 0.018 | 0.358 ± 0.022 |
+| learned event mask | 0.606 ± 0.029 | 0.536 ± 0.030 | 0.003 ± 0.003 | 0.048 ± 0.015 | 0.096 ± 0.029 | 0.329 ± 0.026 |
+| gradient | 0.616 ± 0.034 | 0.474 ± 0.050 | 0.053 ± 0.018 | 0.071 ± 0.021 | 0.076 ± 0.034 | 0.408 ± 0.031 |
+| integrated gradients | 0.649 ± 0.043 | 0.492 ± 0.044 | 0.160 ± 0.020 | 0.161 ± 0.022 | -0.057 ± 0.023 | 0.663 ± 0.092 |
+| occlusion | 0.658 ± 0.048 | 0.500 ± 0.052 | 0.164 ± 0.020 | 0.155 ± 0.026 | -0.041 ± 0.025 | 0.426 ± 0.038 |
+| Shapley, 25 orders | 0.588 ± 0.023 | 0.405 ± 0.035 | 0.164 ± 0.020 | 0.163 ± 0.021 | -0.092 ± 0.017 | 0.472 ± 0.043 |
+| planted steps (ground truth) | 1 | 1 | 0.017 ± 0.010 | 0.070 ± 0.013 | 0.073 ± 0.023 | — |
+
+- **Primary test: no difference.** Integrated gradients are 0.012 below token rarity in average precision (5 seeds higher, 5 lower, p = 0.311).
+- **Faithful, but not pointing at the attack.** Occlusion, Shapley values, integrated gradients and GNNExplainer find events whose removal lowers the score (each above random at five events on all ten seeds), and one event already gives the whole effect. The same rankings recover attack steps at about chance level by ROC AUC (0.405 to 0.546). Removing five true attack steps lowers the score by 0.070 only.
+- **An edge mask cannot show most of the attack.** In the notebooks' directed graph 12 of 96 own attack steps per seed (0.125) deliver a message that can reach the process, and 40% of the malicious processes receive none, so no edge-masking explainer can score the rest. With symmetric messages every own step is covered. These fractions are fixed by the attack templates, hence the zero spread.
+- **The rule "mask above zero" does not depend on the explainer.** The notebooks count an edge as explained when its mask is positive. A sigmoid mask always is, except where the library sets edges without gradient to zero, so the rule returns every message edge that can reach the target: here 0.9 edges per process, precision 1.000 where there are any, recall of the attack steps in scope 0.093. Edges need to be ranked by mask value, or cut at a level above zero.
+
+**Results: the creation event** ([metrics.json](results/2026-12-24-creation-event/metrics.json)). Full camouflage; per seed 12 forked and 8 root malicious processes, 13.9 forked and 60 root benign ones.
+
+| Fall in the anomaly score when removing | Forked malicious (score 0.645 ± 0.034) | Forked benign (score 0.411 ± 0.046) |
+|---|---|---|
+| the creation event | 0.274 ± 0.033 | 0.041 ± 0.046 |
+| only its message | 0.275 ± 0.034 | 0.041 ± 0.046 |
+| only its tokens | -0.013 ± 0.026 | 0.008 ± 0.012 |
+| all other own attack steps (4.7 on average) | -0.118 ± 0.057 | — |
+| everything except the creation event | 0.011 ± 0.087 | -0.199 ± 0.088 |
+
+| Detector | Process ROC AUC | Within forked | Within root | Average precision |
+|---|---|---|---|---|
+| all messages | 0.735 ± 0.028 | 0.812 ± 0.063 | 0.515 ± 0.056 | 0.626 ± 0.040 |
+| no messages to processes | 0.530 ± 0.067 | 0.614 ± 0.105 | 0.465 ± 0.072 | 0.332 ± 0.059 |
+| no messages | 0.577 ± 0.045 | 0.607 ± 0.099 | 0.575 ± 0.080 | 0.386 ± 0.079 |
+| having been forked (no detector) | 0.708 ± 0.028 | — | — | — |
+
+- **Both primary tests pass.** Removing the creation event lowers the score by 0.392 more than removing all other attack steps, and ROC AUC is 0.297 higher within forked than within root processes; both hold on all ten seeds (p = 0.002, Holm-adjusted 0.004).
+- **The creation message decides the score.** The effect is the fork's message, not its tokens. Removing the other attack steps *raises* the score. With nothing but its creation event, a benign forked process scores 0.199 higher than it does with its own activity, so for benign processes that activity brings the score down, and for malicious ones it mostly does not.
+- **Processes without a recorded parent are invisible.** With an L2-normalised three-class output, `1 - P(process)` cannot fall below 0.370. Every root malicious process and 99.6% of root benign ones are within 0.001 of that floor, none is flagged by the type rule, and ranking among roots is at chance. `credential_harvest` consists of a single root process (ROC AUC 0.372).
+- **Overall ranking owes much to being forked.** The fact of having been forked reaches ROC AUC 0.708 without any detector, against 0.735 for the detector. Within forked processes the detector does rank malicious ones higher (0.812).
+- **Dropping messages is not a remedy.** Withholding them from processes, or from all nodes, lowers ROC AUC and average precision on every seed. The classifier without any message ranks root processes slightly better (+0.060, p = 0.055) and `credential_harvest` at 0.669 instead of 0.372.
+- The tagged setting shows the same pattern: creation event 0.311, other steps -0.076, ROC AUC 0.874 within forked and 0.513 within root processes; there token rarity is well above integrated gradients in attack-step average precision (0.731 against 0.660).
+
+**Interpretation and caveats.**
+- The explanations are useful here as a debugging tool: they show what the detector relies on, which is not the attack's steps. Low agreement with the ground truth is therefore a finding about the detector as much as about the explainers.
+- How often malicious and benign processes are roots is a property of this generator (60 benign sessions start without a parent). In real traces, parents are missing when a process started before the window or its fork was not captured; how often is not known here, so the size of the effect does not carry over.
+- `credential_harvest` was also never detected in the M6 cleaning experiments, but those used the variant without output normalisation, to which the floor does not apply. That the cause is the same is likely but untested.
+- GNNExplainer explains the predicted class, as in the notebooks, while the other methods explain the anomaly score; its fidelity is measured on the latter. Scopes are small and half their events are attack steps, so average precision starts at 0.6 for random scores and ROC AUC is the safer reading.
+
+**Next step.** Check the root-process blind spot on the variant used in M6, then test a detector that gives a process its own incoming context (for example an explicit missing-parent message, or messages from its objects to it only), and port PGExplainer.
