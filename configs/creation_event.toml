@@ -1,0 +1,40 @@
+# Does the event that created a process decide its anomaly score? (milestone M5)
+# The hypotheses came from trials of this configuration and of
+# configs/event_explanations.toml on seeds 0 and 1; they are tested here on
+# seeds no earlier experiment used.
+# Primary family, setting "fully_camouflaged", Holm-adjusted together:
+#   creation_vs_other_steps: among forked malicious processes, removing the
+#     creation event lowers the anomaly score more than removing all of the
+#     process's other attack steps;
+#   within_forked_vs_within_root: process ROC AUC is higher among forked
+#     processes than among roots of the window, which receive no message.
+# All values are synthetic.
+
+seeds = [30, 31, 32, 33, 34, 35, 36, 37, 38, 39]
+classifier_seeds = [0, 1, 2]
+output_root = "research/results"
+slug = "creation-event"
+floor_tolerance = 0.001
+primary_setting = "fully_camouflaged"
+
+[base]
+train_sessions = 150
+test_sessions = 60
+test_attacks = 8
+benign_noise_rate = 0.05
+
+[detector.embedding]
+vector_size = 30
+window = 5
+epochs = 5
+
+[detector.classifier]
+hidden = 32
+dropout = 0.5
+epochs = 100
+
+[settings.tagged]
+camouflage = "none"
+
+[settings.fully_camouflaged]
+camouflage = "full"
