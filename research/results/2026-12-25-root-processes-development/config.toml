@@ -1,0 +1,59 @@
+# Choosing a remedy for unranked root processes (milestone M5), development run.
+# Benchmark seeds 0-5 were used by earlier experiments, so nothing measured
+# here counts as a test; the run only selects the condition that
+# configs/root_processes.toml then tests on fresh seeds.
+# Selection rule, fixed before this run: the candidate with the highest mean
+# process ROC AUC within root processes, for the convex output layer that the
+# cleaning experiments (M6) use.
+# All values are synthetic.
+
+seeds = [0, 1, 2, 3, 4, 5]
+classifier_seeds = [0, 1, 2]
+output_root = "research/results"
+slug = "root-processes-development"
+reference = "directed"
+
+[base]
+train_sessions = 150
+test_sessions = 60
+test_attacks = 8
+benign_noise_rate = 0.05
+camouflage = "full"
+
+[detector.embedding]
+vector_size = 30
+window = 5
+epochs = 5
+
+[detector.classifier]
+hidden = 32
+dropout = 0.5
+epochs = 100
+
+# The notebooks' final layer, and the one of the cleaning experiments.
+[outputs.notebook]
+[outputs.convex]
+normalize_output = false
+double_softmax = false
+
+[conditions.directed]
+[conditions.symmetric]
+symmetric = true
+[conditions.imputed_parent]
+imputed_parent = true
+[conditions.message_dropout_25]
+message_dropout = 0.25
+[conditions.message_dropout_50]
+message_dropout = 0.5
+[conditions.message_dropout_75]
+message_dropout = 0.75
+
+[calibration]
+conditions = []
+folds = 5
+quantile = 0.95
+
+[selection]
+output = "convex"
+field = "quality.within_root"
+candidates = ["symmetric", "imputed_parent", "message_dropout_25", "message_dropout_50", "message_dropout_75"]

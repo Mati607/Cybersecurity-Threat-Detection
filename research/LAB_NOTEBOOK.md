@@ -772,3 +772,63 @@ Held-out window, 5% contamination (two contaminated trees), ten seeds:
 - GNNExplainer explains the predicted class, as in the notebooks, while the other methods explain the anomaly score; its fidelity is measured on the latter. Scopes are small and half their events are attack steps, so average precision starts at 0.6 for random scores and ROC AUC is the safer reading.
 
 **Next step.** Check the root-process blind spot on the variant used in M6, then test a detector that gives a process its own incoming context (for example an explicit missing-parent message, or messages from its objects to it only), and port PGExplainer.
+
+## 2026-12-25 — Processes without a recorded parent: a shortcut, and remedies that do not suffice
+
+**Question.** On 2026-12-24 the detector ranked processes without a recorded parent (roots) at chance. Is that also true of the variant without output normalisation that the cleaning experiments (M6) use, what causes it, and can a change to the messages or to training repair it?
+
+**Built.**
+- `SageConfig.message_dropout` and `WithheldMessages` (`xpids/sage.py`): in every training epoch, randomly chosen nodes of any type receive no message in either layer. DropEdge (Rong et al., arXiv:1907.10903) drops single edges instead. At rate 0 training is unchanged. `GraphSageClassifier.fit` can restrict the loss to some nodes.
+- `ImputedParentFlash` (`xpids/detectors/flash.py`): roots receive one message from an artificial sender whose features are the average of the training window's forking processes.
+- `MessageShortcut` (`xpids/explain/shortcut.py`): the fraction of files and flows classified as processes once their messages are withheld.
+- `experiments/root_processes.py` with a development, a confirmatory and a descriptive configuration.
+
+**Protocol.** The suspected cause: in the directed graph every file and flow receives a message, so receiving none identifies a process, and the classifier need not read a root's tokens. Five remedies were compared on seeds 0 to 5, which earlier experiments had used. The selection rule was fixed before that run: highest mean ROC AUC within roots on the convex output layer. It chose 75% message dropout (0.666, against 0.655 at 50%, 0.646 at 25%, 0.595 for the imputed parent, 0.554 for symmetric messages and 0.525 for the unchanged detector). Four two-sided tests were then declared for the new seeds 40 to 49, with Holm adjustment, and a secondary family of five was adjusted separately. Fully camouflaged setting, clean training windows, three classifier seeds per benchmark, token embedding shared by all conditions and calibration folds.
+
+**Commands.**
+```
+/usr/bin/time -l light python -m experiments.root_processes --config configs/root_processes_development.toml
+/usr/bin/time -l light python -m experiments.root_processes --config configs/root_processes.toml
+/usr/bin/time -l light python -m experiments.root_processes --config configs/root_processes_notebook.toml
+```
+47 s, 82 s and 40 s, each at most 77 MB and one thread, at most two at a time; load average 1.4 and 80% of memory free beforehand. The development run was executed once before the confirmatory configuration was written and repeated from the committed code with identical metrics; a one-seed timing trial took 4 s.
+
+**Results: declared tests** ([metrics.json](results/2026-12-25-root-processes/metrics.json)). Synthetic benchmark, convex output layer, ten seeds.
+
+| Primary comparison | Difference | Seeds higher / lower | p | Holm p |
+|---|---|---|---|---|
+| unchanged detector, ROC AUC within forked − within roots | 0.411 | 10 / 0 | 0.002 | 0.008 |
+| message dropout − unchanged, ROC AUC within roots | 0.083 | 7 / 3 | 0.031 | 0.0625 |
+| message dropout − unchanged, ROC AUC overall | 0.010 | 5 / 5 | 0.424 | 0.424 |
+| message dropout − unchanged, average precision overall | -0.067 | 1 / 9 | 0.004 | 0.012 |
+
+**Results: all conditions** ([summary.csv](results/2026-12-25-root-processes/summary.csv), [notebook layer](results/2026-12-25-root-processes-notebook/summary.csv)). Mean ± sample standard deviation over seeds 40 to 49. "Called process" is the fraction of files and of flows classified as processes without their messages.
+
+| Output layer, condition | ROC AUC | Within forked | Within roots | Average precision | `credential_harvest` ROC AUC | Files / flows called process |
+|---|---|---|---|---|---|---|
+| convex, unchanged | 0.735 ± 0.045 | 0.871 ± 0.093 | 0.460 ± 0.117 | 0.648 ± 0.063 | 0.233 ± 0.105 | 1.000 / 1.000 |
+| convex, imputed parent | 0.767 ± 0.066 | 0.848 ± 0.101 | 0.559 ± 0.153 | 0.658 ± 0.073 | 0.410 ± 0.143 | 1.000 / 0.999 |
+| convex, message dropout 25% | 0.755 ± 0.066 | 0.850 ± 0.095 | 0.524 ± 0.171 | 0.636 ± 0.091 | 0.530 ± 0.292 | 0.439 / 0.000 |
+| convex, message dropout 50% | 0.753 ± 0.058 | 0.813 ± 0.113 | 0.535 ± 0.157 | 0.609 ± 0.097 | 0.564 ± 0.294 | 0.405 / 0.000 |
+| convex, message dropout 75% (selected) | 0.746 ± 0.057 | 0.794 ± 0.111 | 0.543 ± 0.149 | 0.581 ± 0.096 | 0.572 ± 0.289 | 0.387 / 0.000 |
+| notebook, unchanged | 0.733 ± 0.049 | 0.849 ± 0.078 | 0.460 ± 0.102 | 0.641 ± 0.057 | 0.379 ± 0.144 | 1.000 / 0.944 |
+| notebook, imputed parent | 0.738 ± 0.035 | 0.818 ± 0.039 | 0.498 ± 0.101 | 0.627 ± 0.037 | 0.439 ± 0.090 | 0.987 / 0.906 |
+| notebook, message dropout 25% | 0.765 ± 0.047 | 0.834 ± 0.077 | 0.589 ± 0.119 | 0.641 ± 0.057 | 0.556 ± 0.183 | 0.400 / 0.001 |
+| notebook, message dropout 50% | 0.765 ± 0.043 | 0.817 ± 0.095 | 0.613 ± 0.127 | 0.633 ± 0.074 | 0.599 ± 0.177 | 0.340 / 0.001 |
+| notebook, message dropout 75% | 0.741 ± 0.042 | 0.723 ± 0.120 | 0.605 ± 0.124 | 0.574 ± 0.081 | 0.625 ± 0.162 | 0.307 / 0.000 |
+| token rarity (no classifier) | 0.845 ± 0.046 | 0.948 ± 0.039 | 0.745 ± 0.089 | 0.691 ± 0.067 | 0.995 ± 0.006 | — |
+
+- **The blind spot does not come from output normalisation.** Without it there is no score floor, and roots are still ranked no better than chance (0.460), on all ten seeds far below forked processes. At the calibrated threshold no `credential_harvest` chain is detected on any seed.
+- **The shortcut is there and is complete.** With the convex layer every file and every flow is called a process once its messages are withheld, although its tokens are unchanged; with messages the fractions are 0.049 and 0.000.
+- **Training against the shortcut removes much of it, but does not repair the detector.** Message dropout brings the fractions down to 0.387 and 0.000. The gain within roots is not significant after adjustment, ROC AUC overall does not change, and average precision falls on nine seeds of ten. Detection at the threshold does not improve either: chain detection 0.637 against 0.662, false-alarm rate 0.055 against 0.045 (adjusted p = 0.641 and 0.629).
+- **The gain seen in development shrank.** Within roots it was 0.141 on the seeds used for selection and 0.083 on fresh ones.
+- **The tokens hold more than the detector uses.** Within roots, token rarity exceeds the selected remedy by 0.202 (adjusted p = 0.020), and it ranks `credential_harvest` almost perfectly, where message dropout reaches 0.572 (against 0.233 unchanged; adjusted p = 0.070).
+- **Uncorrected, for later runs:** the imputed parent, which leaves the shortcut in place, gains 0.098 within roots on the convex layer without losing average precision (+0.011), but only 0.038 on the notebooks' layer. Milder message dropout costs less average precision than the selected rate. The selection rule looked only at roots and so favoured the costliest rate.
+
+**Interpretation and caveats.**
+- The shortcut is a sufficient reason for the classifier to ignore a root's tokens, but it is not the whole explanation: with most of it gone, roots are still ranked near chance. A classifier trained to tell node types apart needs only what distinguishes a process from a file, and an attack process is still clearly a process. That reading is a hypothesis; this run does not test it.
+- Withholding a file's messages creates a node that does not occur in the benchmark, where files always have an actor. The measure shows what the classifier relies on, not an error it makes in use.
+- The M6 cleaning experiments used smaller and contaminated training windows, so this confirms the blind spot for their detector, not for their exact setting. The share of roots among processes is a property of the generator.
+- The calibration folds share an embedding fitted on the whole training window, which is slightly favourable to every condition alike.
+
+**Next step.** Test whether the node-type objective is the limit: score roots by how unusual their tokens or features are among training processes (for example token rarity for roots combined with the classifier for forked processes, on a common calibrated scale), on seeds from 50. PGExplainer remains to be ported.

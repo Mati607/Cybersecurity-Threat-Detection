@@ -1,0 +1,44 @@
+# The conditions of configs/root_processes.toml with the notebooks' final layer
+# (L2-normalised output, softmax applied twice in the loss), on the same
+# seeds. Descriptive only: no test is declared and no threshold is
+# calibrated. All values are synthetic.
+
+seeds = [40, 41, 42, 43, 44, 45, 46, 47, 48, 49]
+classifier_seeds = [0, 1, 2]
+output_root = "research/results"
+slug = "root-processes-notebook"
+reference = "directed"
+
+[base]
+train_sessions = 150
+test_sessions = 60
+test_attacks = 8
+benign_noise_rate = 0.05
+camouflage = "full"
+
+[detector.embedding]
+vector_size = 30
+window = 5
+epochs = 5
+
+[detector.classifier]
+hidden = 32
+dropout = 0.5
+epochs = 100
+
+[outputs.notebook]
+
+[conditions.directed]
+[conditions.imputed_parent]
+imputed_parent = true
+[conditions.message_dropout_25]
+message_dropout = 0.25
+[conditions.message_dropout_50]
+message_dropout = 0.5
+[conditions.message_dropout_75]
+message_dropout = 0.75
+
+[calibration]
+conditions = []
+folds = 5
+quantile = 0.95
