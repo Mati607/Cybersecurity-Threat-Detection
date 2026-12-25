@@ -88,6 +88,10 @@ class FlashDetector(NodeDetector):
         data = self.tensors(graph)
         if len(data.features) == 0:
             return np.zeros((0, self.config.classifier.classes))
+        return self.classify(data)
+
+    def classify(self, data: GraphTensors) -> np.ndarray:
+        """Classifier output per row of ``data``, whose features and edges the caller may have changed."""
         return self.classifier.predict_proba(data.features, data.sources, data.targets)
 
     def score(self, graph: ProvenanceGraph) -> List[float]:
@@ -158,3 +162,46 @@ class MessageAblatedFlash(FrozenEmbeddingFlash):
             return GraphTensors(data.features, [], [])
         kept = [i for i, e in enumerate(graph.events) if not graph.nodes[e.object_id].is_process()]
         return GraphTensors(data.features, [data.sources[i] for i in kept], [data.targets[i] for i in kept])
+
+
+class ImputedParentFlash(FrozenEmbeddingFlash):
+    """Frozen-embedding detector that gives every node without an incoming message an average parent.
+
+    In the notebooks' directed graph the only such nodes are processes whose
+    creation was not recorded. This detector adds one artificial sender whose
+    features are the mean, over the training window's forks, of the forking
+    process's features, and lets it send one message to each of them, in
+    training and at test time. The sender has no label and is left out of the
+    training loss.
+
+    Not responsible for: recovering the actual parent.
+    """
+
+    def __init__(self, config: FlashConfig, embedding: SkipGramModel, name: str = "flash_imputed_parent") -> None:
+        super().__init__(config, embedding, name)
+        self.parent_features = np.zeros(0)
+
+    def fit(self, graph: ProvenanceGraph, labels: Sequence[int]) -> "ImputedParentFlash":
+        check_labels(graph, labels)
+        data = self.tensors(graph)
+        forks = [i for i, e in enumerate(graph.events) if graph.nodes[e.object_id].is_process()]
+        if not forks:
+            raise ValueError("the training window records no fork to take parents from")
+        self.parent_features = data.features[[data.sources[i] for i in forks]].mean(axis=0)
+        extended = self.with_parent(data)
+        real = range(len(data.features))
+        self.classifier.fit(extended.features, extended.sources, extended.targets, [*labels, 0], real)
+        return self
+
+    def with_parent(self, data: GraphTensors) -> GraphTensors:
+        """``data`` with the artificial sender as its last row and its messages as the last edges."""
+        count = len(data.features)
+        orphans = sorted(set(range(count)) - set(data.targets))
+        return GraphTensors(
+            np.vstack([data.features, self.parent_features]),
+            [*data.sources, *[count] * len(orphans)],
+            [*data.targets, *orphans],
+        )
+
+    def classify(self, data: GraphTensors) -> np.ndarray:
+        return super().classify(self.with_parent(data))[:-1]

@@ -29,6 +29,14 @@ differences. With ``checkpoint_every`` set, :meth:`GraphSageClassifier.fit`
 also keeps the parameters, learning rate and Adam second-moment estimate of
 every ``checkpoint_every``-th epoch, which TracIn
 (:mod:`xpids.attribution.tracin`) replays.
+
+``message_dropout`` is an addition to the notebooks' training. In their
+directed graph every file and flow receives a message and only processes can
+receive none, so "no incoming message" identifies a process whatever its
+features say. With a positive rate, every training epoch withholds all
+incoming messages of randomly chosen nodes of any type, which removes that
+shortcut. It drops messages per receiving node, unlike DropEdge (Rong et al.,
+arXiv:1907.10903), which drops single edges; evaluation uses every message.
 """
 
 from __future__ import annotations
@@ -36,7 +44,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from enum import Enum
 from functools import cached_property
-from typing import Dict, List, Optional, Sequence, Tuple
+from typing import Dict, List, Optional, Sequence, Tuple, Union
 
 import numpy as np
 
@@ -79,7 +87,9 @@ class SageConfig:
     ``normalize_hidden=False`` drops the first layer's L2 normalisation, so
     that the loss is no longer invariant to rescaling the first layer's
     parameters; ``activation`` may be given as an :class:`Activation` or its
-    value (``"relu"``, ``"softplus"``).
+    value (``"relu"``, ``"softplus"``). ``message_dropout`` is the per-epoch
+    probability that a node receives no message in either layer during
+    training (0, the notebooks' setting, leaves training unchanged).
     """
 
     hidden: int = 32
@@ -93,12 +103,15 @@ class SageConfig:
     normalize_output: bool = True
     normalize_hidden: bool = True
     activation: Activation = Activation.RELU
+    message_dropout: float = 0.0
     seed: int = 0
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "activation", Activation(self.activation))
         if not 0.0 <= self.dropout < 1.0:
             raise ValueError("dropout must be in [0, 1)")
+        if not 0.0 <= self.message_dropout < 1.0:
+            raise ValueError("message_dropout must be in [0, 1)")
         if self.hidden < 1 or self.classes < 2 or self.epochs < 0:
             raise ValueError("invalid layer sizes or epochs")
 
@@ -146,6 +159,30 @@ class GraphStructure:
         result = np.zeros_like(grad)
         self.by_source.add(result, scaled[self.targets])
         return result
+
+
+@dataclass(frozen=True)
+class WithheldMessages:
+    """A graph structure some of whose nodes receive no message.
+
+    ``receives`` holds one entry per node, 1 to receive the usual mean over
+    incoming neighbours and 0 to receive zeros, as a node without incoming
+    edges does. Withheld nodes still send messages.
+    """
+
+    base: GraphStructure
+    receives: np.ndarray
+
+    def mean_neighbours(self, h: np.ndarray) -> np.ndarray:
+        """:meth:`GraphStructure.mean_neighbours` with zero rows for withheld nodes."""
+        return self.base.mean_neighbours(h) * self.receives[:, None]
+
+    def mean_neighbours_backward(self, grad: np.ndarray) -> np.ndarray:
+        """Gradient with respect to ``h`` of :meth:`mean_neighbours` given its output gradient."""
+        return self.base.mean_neighbours_backward(grad * self.receives[:, None])
+
+
+Structure = Union[GraphStructure, WithheldMessages]
 
 
 def softmax(x: np.ndarray) -> np.ndarray:
@@ -253,7 +290,7 @@ class GraphSageClassifier:
     def forward(
         self,
         x: np.ndarray,
-        graph: GraphStructure,
+        graph: Structure,
         mask: Optional[np.ndarray] = None,
         neighbours: Optional[np.ndarray] = None,
     ) -> ForwardCache:
@@ -304,7 +341,7 @@ class GraphSageClassifier:
             grad_out = weights[:, None] * (probabilities - onehot)
         return float(loss), grad_out
 
-    def backward(self, cache: ForwardCache, graph: GraphStructure, grad_y2: np.ndarray) -> Params:
+    def backward(self, cache: ForwardCache, graph: Structure, grad_y2: np.ndarray) -> Params:
         """Parameter gradients given the gradient at the normalised second-layer output."""
         p = self.params
         grads: Params = {}
@@ -319,7 +356,7 @@ class GraphSageClassifier:
     def loss_and_gradients(
         self,
         x: np.ndarray,
-        graph: GraphStructure,
+        graph: Structure,
         labels: Sequence[int],
         nodes: Optional[Sequence[int]] = None,
         mask: Optional[np.ndarray] = None,
@@ -339,9 +376,18 @@ class GraphSageClassifier:
         return loss, self.backward(cache, graph, grad_y2)
 
     def fit(
-        self, x: np.ndarray, sources: Sequence[int], targets: Sequence[int], labels: Sequence[int]
+        self,
+        x: np.ndarray,
+        sources: Sequence[int],
+        targets: Sequence[int],
+        labels: Sequence[int],
+        nodes: Optional[Sequence[int]] = None,
     ) -> "GraphSageClassifier":
-        """Train on one graph with node features ``x`` and node labels; returns ``self``."""
+        """Train on one graph with node features ``x`` and node labels; returns ``self``.
+
+        ``nodes`` restricts the training loss to some nodes (all by default);
+        the others still send messages and their labels are ignored.
+        """
         cfg = self.config
         rng = np.random.default_rng(cfg.seed)
         self.params = init_params(x.shape[1], cfg, rng)
@@ -353,7 +399,11 @@ class GraphSageClassifier:
         neighbours = graph.mean_neighbours(x)
         for epoch in range(1, cfg.epochs + 1):
             mask = (rng.random((len(x), cfg.hidden)) < keep) / keep
-            loss, grads = self.loss_and_gradients(x, graph, labels, mask=mask, neighbours=neighbours)
+            messages, received = graph, neighbours
+            if cfg.message_dropout > 0:
+                receives = (rng.random(len(x)) >= cfg.message_dropout).astype(float)
+                messages, received = WithheldMessages(graph, receives), neighbours * receives[:, None]
+            loss, grads = self.loss_and_gradients(x, messages, labels, nodes, mask, received)
             for name, value in self.params.items():
                 grads[name] = grads[name] + cfg.weight_decay * value
             adam.step(self.params, grads, cfg.learning_rate)
