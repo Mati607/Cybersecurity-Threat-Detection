@@ -1,0 +1,102 @@
+# Can the detector rank processes without a recorded parent? (milestone M5)
+# Convex output layer, as in the cleaning experiments (M6); the notebooks'
+# layer is in configs/root_processes_notebook.toml. The remedy, 75% message
+# dropout, was selected by configs/root_processes_development.toml on seeds
+# 0-5; it is tested here on seeds no earlier experiment used.
+# Primary family, two-sided, Holm-adjusted together, fixed before this run:
+#   blind_spot: ROC AUC of the unchanged detector within forked processes
+#     against within root processes;
+#   remedy_within_root, remedy_overall, remedy_average_precision: the remedy
+#     against the unchanged detector, within roots and over all processes.
+#     Development seeds suggested gains in ROC AUC and a loss in average
+#     precision.
+# The secondary family is adjusted separately. Everything else is descriptive.
+# All values are synthetic.
+
+seeds = [40, 41, 42, 43, 44, 45, 46, 47, 48, 49]
+classifier_seeds = [0, 1, 2]
+output_root = "research/results"
+slug = "root-processes"
+reference = "directed"
+
+[base]
+train_sessions = 150
+test_sessions = 60
+test_attacks = 8
+benign_noise_rate = 0.05
+camouflage = "full"
+
+[detector.embedding]
+vector_size = 30
+window = 5
+epochs = 5
+
+[detector.classifier]
+hidden = 32
+dropout = 0.5
+epochs = 100
+
+[outputs.convex]
+normalize_output = false
+double_softmax = false
+
+[conditions.directed]
+[conditions.imputed_parent]
+imputed_parent = true
+[conditions.message_dropout_25]
+message_dropout = 0.25
+[conditions.message_dropout_50]
+message_dropout = 0.5
+[conditions.message_dropout_75]
+message_dropout = 0.75
+
+# Detection at a threshold from out-of-fold training scores.
+[calibration]
+conditions = ["directed", "message_dropout_75"]
+folds = 5
+quantile = 0.95
+
+[primary.blind_spot]
+output = "convex"
+first = "directed.quality.within_forked"
+second = "directed.quality.within_root"
+
+[primary.remedy_within_root]
+output = "convex"
+first = "message_dropout_75.quality.within_root"
+second = "directed.quality.within_root"
+
+[primary.remedy_overall]
+output = "convex"
+first = "message_dropout_75.quality.overall"
+second = "directed.quality.overall"
+
+[primary.remedy_average_precision]
+output = "convex"
+first = "message_dropout_75.quality.average_precision"
+second = "directed.quality.average_precision"
+
+[secondary.credential_harvest]
+output = "convex"
+first = "message_dropout_75.templates.credential_harvest"
+second = "directed.templates.credential_harvest"
+
+[secondary.remedy_within_forked]
+output = "convex"
+first = "message_dropout_75.quality.within_forked"
+second = "directed.quality.within_forked"
+
+[secondary.chain_detection]
+output = "convex"
+first = "message_dropout_75.detection.chain_detection_rate"
+second = "directed.detection.chain_detection_rate"
+
+[secondary.false_alarm_rate]
+output = "convex"
+first = "message_dropout_75.detection.false_alarm_rate"
+second = "directed.detection.false_alarm_rate"
+
+[secondary.token_rarity_within_root]
+output = "convex"
+first = "token_rarity.quality.within_root"
+second = "message_dropout_75.quality.within_root"

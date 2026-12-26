@@ -1,0 +1,30 @@
+\section{A Shortcut Behind the Missing-Parent Blind Spot}
+\label{sec:root-processes}
+
+\paragraph{Hypothesis.} Section~\ref{sec:explanations} found that processes without a recorded parent (\emph{roots}) are ranked at chance. In a graph directed from actor to object, every file and flow receives a message, and only processes can receive none. The absence of a message therefore identifies a process in the training data, whatever its tokens say. Relying on such a cue is known as shortcut learning~\cite{geirhos2020shortcut}. We test for it by withholding the messages of files and flows while leaving their tokens unchanged, and counting how many the classifier then calls processes.
+
+\paragraph{Protocol.} We use the convex output layer of the cleaning experiments, clean training windows and full camouflage. Five remedies were compared on six seeds that earlier sections had used: symmetric messages, a message from an artificial average parent, and message dropout at three rates, which withholds all messages of randomly chosen nodes in each training epoch. DropEdge~\cite{rong2019dropedge}, in contrast, drops single edges. The rule fixed in advance, highest ROC AUC within roots, selected dropout at 75\%. Four comparisons were then declared for ten fresh seeds, with Holm adjustment (\texttt{research/results/2026-12-25-root-processes}).
+
+\paragraph{The shortcut is complete.} Without their messages, all files and all flows are classified as processes, against $4.9\%$ and none with messages. The blind spot does not depend on output normalisation: with the convex layer, process ROC AUC is $0.871 \pm 0.093$ within forked processes and $0.460 \pm 0.117$ within roots (all ten seeds, adjusted $p = 0.008$).
+
+\paragraph{Weakening it does not repair the detector.} Message dropout lowers the two fractions to $38.7\%$ and zero. ROC AUC within roots rises by $0.083$, which is not significant after adjustment ($p = 0.0625$). Overall ROC AUC does not change ($+0.010$, $p = 0.424$), and average precision falls by $0.067$ (adjusted $p = 0.012$). Token rarity, which uses no classifier, reaches $0.745 \pm 0.089$ within roots (Table~\ref{tab:root-processes}). The tokens of these processes thus carry information that the node-type classifier does not use, with or without the shortcut. One possible reason, not tested here, is that telling node types apart does not require separating unusual processes from usual ones.
+
+\begin{table}[t]
+\centering
+\caption{Process ranking by stratum, synthetic benchmark (full camouflage, clean training windows, convex output layer), mean $\pm$ sample standard deviation over ten seeds. The dropout rate of 75\% was selected on other seeds.}
+\label{tab:root-processes}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Condition & ROC AUC & Within forked & Within roots & Average precision \\
+\midrule
+Unchanged & $0.735 \pm 0.045$ & $0.871 \pm 0.093$ & $0.460 \pm 0.117$ & $0.648 \pm 0.063$ \\
+Imputed parent & $0.767 \pm 0.066$ & $0.848 \pm 0.101$ & $0.559 \pm 0.153$ & $0.658 \pm 0.073$ \\
+Message dropout, 25\% & $0.755 \pm 0.066$ & $0.850 \pm 0.095$ & $0.524 \pm 0.171$ & $0.636 \pm 0.091$ \\
+Message dropout, 50\% & $0.753 \pm 0.058$ & $0.813 \pm 0.113$ & $0.535 \pm 0.157$ & $0.609 \pm 0.097$ \\
+Message dropout, 75\% & $0.746 \pm 0.057$ & $0.794 \pm 0.111$ & $0.543 \pm 0.149$ & $0.581 \pm 0.096$ \\
+\midrule
+Token rarity & $0.845 \pm 0.046$ & $0.948 \pm 0.039$ & $0.745 \pm 0.089$ & $0.691 \pm 0.067$ \\
+\bottomrule
+\end{tabular}
+\end{table}

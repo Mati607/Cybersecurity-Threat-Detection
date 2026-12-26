@@ -29,6 +29,7 @@ from xpids.explain.quality import (
     top_events,
 )
 from xpids.explain.scope import EventScope
+from xpids.explain.shortcut import MessageShortcut
 
 __all__ = [
     "CreationEffect",
@@ -39,6 +40,7 @@ __all__ = [
     "MaskConfig",
     "MaskMode",
     "MessageCoverage",
+    "MessageShortcut",
     "StepRecovery",
     "StratifiedAuc",
     "creation_effect",
