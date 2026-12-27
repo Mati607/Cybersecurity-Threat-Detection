@@ -1,0 +1,3439 @@
+{
+  "note": "synthetic benchmark; no real data",
+  "per_seed": {
+    "contaminated": [
+      {
+        "conditions": {
+          "both_distance": {
+            "detected_templates": {
+              "credential_harvest": 0.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 1.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.25,
+              "false_alarm_rate": 0.041666666666666664,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.05000000000000001,
+              "process_precision": 0.4000000000000001,
+              "process_recall": 0.10000000000000002
+            },
+            "quality": {
+              "average_precision": 0.3604349241544364,
+              "average_precision_root": 0.14460913127792924,
+              "forked_indicator": 0.7166666666666667,
+              "overall": 0.6392361111111111,
+              "within_forked": 0.7638888888888888,
+              "within_root": 0.5135416666666667
+            },
+            "templates": {
+              "credential_harvest": 0.9027777777777778,
+              "phishing_dropper": 0.6782407407407408,
+              "privesc_tamper": 0.6643518518518519,
+              "webshell_exfil": 0.48726851851851855
+            }
+          },
+          "both_rarity": {
+            "detected_templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.5,
+              "privesc_tamper": 1.0,
+              "webshell_exfil": 1.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.875,
+              "false_alarm_rate": 0.013888888888888888,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.016666666666666666,
+              "process_precision": 0.875,
+              "process_recall": 0.3499999999999999
+            },
+            "quality": {
+              "average_precision": 0.6733937642075709,
+              "average_precision_root": 0.4879568960451313,
+              "forked_indicator": 0.7166666666666667,
+              "overall": 0.7944444444444444,
+              "within_forked": 0.9513888888888888,
+              "within_root": 0.6604166666666667
+            },
+            "templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.8842592592592592,
+              "privesc_tamper": 0.6689814814814815,
+              "webshell_exfil": 0.7615740740740741
+            }
+          },
+          "both_rarity_flash": {
+            "detected_templates": {
+              "credential_harvest": 0.5,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 1.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.375,
+              "false_alarm_rate": 0.05555555555555555,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.06666666666666667,
+              "process_precision": 0.42857142857142855,
+              "process_recall": 0.15
+            },
+            "quality": {
+              "average_precision": 0.42784850055574536,
+              "average_precision_root": 0.23030687166840327,
+              "forked_indicator": 0.7166666666666667,
+              "overall": 0.747337962962963,
+              "within_forked": 0.9409722222222222,
+              "within_root": 0.6520833333333333
+            },
+            "templates": {
+              "credential_harvest": 0.9375,
+              "phishing_dropper": 0.8819444444444445,
+              "privesc_tamper": 0.5972222222222222,
+              "webshell_exfil": 0.69945987654321
+            }
+          },
+          "distance": {
+            "detected_templates": {
+              "credential_harvest": 0.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 1.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.25,
+              "false_alarm_rate": 0.05555555555555555,
+              "false_alarm_rate_forked": 0.08333333333333333,
+              "false_alarm_rate_root": 0.05000000000000001,
+              "process_precision": 0.3333333333333333,
+              "process_recall": 0.10000000000000002
+            },
+            "quality": {
+              "average_precision": 0.36492728924997064,
+              "average_precision_root": 0.14498115508745305,
+              "forked_indicator": 0.7166666666666667,
+              "overall": 0.6284722222222222,
+              "within_forked": 0.7638888888888888,
+              "within_root": 0.5104166666666666
+            },
+            "templates": {
+              "credential_harvest": 0.9027777777777778,
+              "phishing_dropper": 0.6365740740740741,
+              "privesc_tamper": 0.6597222222222222,
+              "webshell_exfil": 0.4976851851851852
+            }
+          },
+          "flash": {
+            "detected_templates": {
+              "credential_harvest": 0.0,
+              "phishing_dropper": 1.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.8333333333333334
+            },
+            "detection": {
+              "chain_detection_rate": 0.4583333333333333,
+              "false_alarm_rate": 0.0,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.0,
+              "process_precision": 1.0,
+              "process_recall": 0.25
+            },
+            "quality": {
+              "average_precision": 0.5922977202309413,
+              "average_precision_root": 0.12730460375115096,
+              "forked_indicator": 0.7166666666666667,
+              "overall": 0.7222222222222222,
+              "within_forked": 0.7291666666666666,
+              "within_root": 0.45069444444444445
+            },
+            "templates": {
+              "credential_harvest": 0.06944444444444443,
+              "phishing_dropper": 0.8310185185185185,
+              "privesc_tamper": 0.79320987654321,
+              "webshell_exfil": 0.7600308641975309
+            }
+          },
+          "rarity": {
+            "detected_templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 1.0,
+              "webshell_exfil": 1.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.75,
+              "false_alarm_rate": 0.0,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.0,
+              "process_precision": 1.0,
+              "process_recall": 0.3
+            },
+            "quality": {
+              "average_precision": 0.6689770825038023,
+              "average_precision_root": 0.48903914712738245,
+              "forked_indicator": 0.7166666666666667,
+              "overall": 0.7833333333333333,
+              "within_forked": 0.9444444444444443,
+              "within_root": 0.6625
+            },
+            "templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.8888888888888888,
+              "privesc_tamper": 0.6018518518518519,
+              "webshell_exfil": 0.7870370370370371
+            }
+          },
+          "root_rarity_forked_flash": {
+            "detected_templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.6666666666666666,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.4166666666666667,
+              "false_alarm_rate": 0.013888888888888888,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.016666666666666666,
+              "process_precision": 0.7777777777777778,
+              "process_recall": 0.18333333333333335
+            },
+            "quality": {
+              "average_precision": 0.46653565490794,
+              "average_precision_root": 0.4879568960451313,
+              "forked_indicator": 0.7166666666666667,
+              "overall": 0.6304398148148148,
+              "within_forked": 0.732638888888889,
+              "within_root": 0.6604166666666667
+            },
+            "templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.9174382716049383,
+              "privesc_tamper": 0.4108796296296296,
+              "webshell_exfil": 0.4398148148148148
+            }
+          },
+          "selected": {
+            "detected_templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.5,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 1.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.625,
+              "false_alarm_rate": 0.013888888888888888,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.016666666666666666,
+              "process_precision": 0.8333333333333334,
+              "process_recall": 0.25
+            },
+            "quality": {
+              "average_precision": 0.6208315887736401,
+              "average_precision_root": 0.4879568960451313,
+              "forked_indicator": 0.7166666666666667,
+              "overall": 0.779050925925926,
+              "within_forked": 0.9409722222222222,
+              "within_root": 0.6604166666666667
+            },
+            "templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.9367283950617283,
+              "privesc_tamper": 0.6099537037037037,
+              "webshell_exfil": 0.7168209876543209
+            }
+          }
+        },
+        "seed": 50
+      },
+      {
+        "conditions": {
+          "both_distance": {
+            "detected_templates": {
+              "credential_harvest": 0.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.0,
+              "false_alarm_rate": 0.014705882352941175,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.016666666666666666,
+              "process_precision": 0.0,
+              "process_recall": 0.0
+            },
+            "quality": {
+              "average_precision": 0.41442798867798875,
+              "average_precision_root": 0.2610562267436133,
+              "forked_indicator": 0.7411764705882353,
+              "overall": 0.6481617647058824,
+              "within_forked": 0.8333333333333334,
+              "within_root": 0.628125
+            },
+            "templates": {
+              "credential_harvest": 0.9705882352941176,
+              "phishing_dropper": 0.5024509803921569,
+              "privesc_tamper": 0.7512254901960785,
+              "webshell_exfil": 0.5833333333333334
+            }
+          },
+          "both_rarity": {
+            "detected_templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.5,
+              "privesc_tamper": 1.0,
+              "webshell_exfil": 1.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.875,
+              "false_alarm_rate": 0.014705882352941175,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.016666666666666666,
+              "process_precision": 0.875,
+              "process_recall": 0.3499999999999999
+            },
+            "quality": {
+              "average_precision": 0.6536674243253191,
+              "average_precision_root": 0.5001866058469833,
+              "forked_indicator": 0.7411764705882353,
+              "overall": 0.8183823529411764,
+              "within_forked": 0.9479166666666666,
+              "within_root": 0.7125
+            },
+            "templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.8651960784313726,
+              "privesc_tamper": 0.7769607843137255,
+              "webshell_exfil": 0.7524509803921569
+            }
+          },
+          "both_rarity_flash": {
+            "detected_templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.5,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.375,
+              "false_alarm_rate": 0.04411764705882353,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.049999999999999996,
+              "process_precision": 0.525,
+              "process_recall": 0.15
+            },
+            "quality": {
+              "average_precision": 0.4269037922513177,
+              "average_precision_root": 0.32080997342799406,
+              "forked_indicator": 0.7411764705882353,
+              "overall": 0.7514705882352941,
+              "within_forked": 0.9444444444444443,
+              "within_root": 0.6847222222222222
+            },
+            "templates": {
+              "credential_harvest": 0.9705882352941178,
+              "phishing_dropper": 0.8096405228758169,
+              "privesc_tamper": 0.7205882352941178,
+              "webshell_exfil": 0.6511437908496732
+            }
+          },
+          "distance": {
+            "detected_templates": {
+              "credential_harvest": 0.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 1.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.25,
+              "false_alarm_rate": 0.0,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.0,
+              "process_precision": 1.0,
+              "process_recall": 0.10000000000000002
+            },
+            "quality": {
+              "average_precision": 0.5230240744576841,
+              "average_precision_root": 0.2624684174940393,
+              "forked_indicator": 0.7411764705882353,
+              "overall": 0.7132352941176471,
+              "within_forked": 0.8125,
+              "within_root": 0.625
+            },
+            "templates": {
+              "credential_harvest": 0.9705882352941176,
+              "phishing_dropper": 0.6299019607843137,
+              "privesc_tamper": 0.8259803921568626,
+              "webshell_exfil": 0.5980392156862745
+            }
+          },
+          "flash": {
+            "detected_templates": {
+              "credential_harvest": 0.0,
+              "phishing_dropper": 1.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.25,
+              "false_alarm_rate": 0.0,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.0,
+              "process_precision": 1.0,
+              "process_recall": 0.10000000000000002
+            },
+            "quality": {
+              "average_precision": 0.5897075693199278,
+              "average_precision_root": 0.12430985165591853,
+              "forked_indicator": 0.7411764705882353,
+              "overall": 0.746078431372549,
+              "within_forked": 0.6597222222222222,
+              "within_root": 0.48194444444444445
+            },
+            "templates": {
+              "credential_harvest": 0.3995098039215686,
+              "phishing_dropper": 0.7336601307189543,
+              "privesc_tamper": 0.8562091503267975,
+              "webshell_exfil": 0.763888888888889
+            }
+          },
+          "rarity": {
+            "detected_templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.5,
+              "privesc_tamper": 1.0,
+              "webshell_exfil": 1.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.875,
+              "false_alarm_rate": 0.0,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.0,
+              "process_precision": 1.0,
+              "process_recall": 0.3499999999999999
+            },
+            "quality": {
+              "average_precision": 0.697085194133809,
+              "average_precision_root": 0.5005586296565071,
+              "forked_indicator": 0.7411764705882353,
+              "overall": 0.8191176470588234,
+              "within_forked": 0.9375,
+              "within_root": 0.7104166666666667
+            },
+            "templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.8774509803921569,
+              "privesc_tamper": 0.75,
+              "webshell_exfil": 0.7696078431372549
+            }
+          },
+          "root_rarity_forked_flash": {
+            "detected_templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.5,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.375,
+              "false_alarm_rate": 0.014705882352941175,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.016666666666666666,
+              "process_precision": 0.75,
+              "process_recall": 0.15
+            },
+            "quality": {
+              "average_precision": 0.4059812021285296,
+              "average_precision_root": 0.5001866058469833,
+              "forked_indicator": 0.7411764705882353,
+              "overall": 0.6327205882352941,
+              "within_forked": 0.6510416666666666,
+              "within_root": 0.7125
+            },
+            "templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.8075980392156863,
+              "privesc_tamper": 0.4950980392156863,
+              "webshell_exfil": 0.47303921568627455
+            }
+          },
+          "selected": {
+            "detected_templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.5,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.375,
+              "false_alarm_rate": 0.014705882352941175,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.016666666666666666,
+              "process_precision": 0.75,
+              "process_recall": 0.15
+            },
+            "quality": {
+              "average_precision": 0.5072159685270493,
+              "average_precision_root": 0.5001866058469833,
+              "forked_indicator": 0.7411764705882353,
+              "overall": 0.7676470588235293,
+              "within_forked": 0.9444444444444443,
+              "within_root": 0.7125
+            },
+            "templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.8578431372549019,
+              "privesc_tamper": 0.7001633986928105,
+              "webshell_exfil": 0.6674836601307189
+            }
+          }
+        },
+        "seed": 51
+      },
+      {
+        "conditions": {
+          "both_distance": {
+            "detected_templates": {
+              "credential_harvest": 0.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.0,
+              "false_alarm_rate": 0.02702702702702703,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.03333333333333333,
+              "process_precision": 0.0,
+              "process_recall": 0.0
+            },
+            "quality": {
+              "average_precision": 0.28077355479046173,
+              "average_precision_root": 0.10744389713720327,
+              "forked_indicator": 0.7054054054054054,
+              "overall": 0.5777027027027027,
+              "within_forked": 0.7380952380952381,
+              "within_root": 0.42291666666666666
+            },
+            "templates": {
+              "credential_harvest": 0.38851351351351343,
+              "phishing_dropper": 0.6114864864864865,
+              "privesc_tamper": 0.5855855855855856,
+              "webshell_exfil": 0.5990990990990991
+            }
+          },
+          "both_rarity": {
+            "detected_templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.25,
+              "false_alarm_rate": 0.04054054054054054,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.05000000000000001,
+              "process_precision": 0.4000000000000001,
+              "process_recall": 0.10000000000000002
+            },
+            "quality": {
+              "average_precision": 0.5392206771171651,
+              "average_precision_root": 0.37311832022585195,
+              "forked_indicator": 0.7054054054054054,
+              "overall": 0.8439189189189188,
+              "within_forked": 0.9166666666666666,
+              "within_root": 0.8020833333333334
+            },
+            "templates": {
+              "credential_harvest": 0.9797297297297297,
+              "phishing_dropper": 0.7972972972972973,
+              "privesc_tamper": 0.8186936936936937,
+              "webshell_exfil": 0.8704954954954957
+            }
+          },
+          "both_rarity_flash": {
+            "detected_templates": {
+              "credential_harvest": 0.5,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.8333333333333334
+            },
+            "detection": {
+              "chain_detection_rate": 0.3333333333333333,
+              "false_alarm_rate": 0.022522522522522525,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.027777777777777776,
+              "process_precision": 0.6166666666666667,
+              "process_recall": 0.13333333333333333
+            },
+            "quality": {
+              "average_precision": 0.4292602437874278,
+              "average_precision_root": 0.22366868086374406,
+              "forked_indicator": 0.7054054054054054,
+              "overall": 0.7512387387387388,
+              "within_forked": 0.8759920634920636,
+              "within_root": 0.6333333333333333
+            },
+            "templates": {
+              "credential_harvest": 0.963963963963964,
+              "phishing_dropper": 0.7391141141141141,
+              "privesc_tamper": 0.6918168168168167,
+              "webshell_exfil": 0.751876876876877
+            }
+          },
+          "distance": {
+            "detected_templates": {
+              "credential_harvest": 0.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 1.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.25,
+              "false_alarm_rate": 0.02702702702702703,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.03333333333333333,
+              "process_precision": 0.5,
+              "process_recall": 0.10000000000000002
+            },
+            "quality": {
+              "average_precision": 0.32571862467446633,
+              "average_precision_root": 0.1081139465777445,
+              "forked_indicator": 0.7054054054054054,
+              "overall": 0.6087837837837838,
+              "within_forked": 0.7261904761904762,
+              "within_root": 0.42291666666666666
+            },
+            "templates": {
+              "credential_harvest": 0.3378378378378379,
+              "phishing_dropper": 0.6441441441441441,
+              "privesc_tamper": 0.6351351351351351,
+              "webshell_exfil": 0.6373873873873874
+            }
+          },
+          "flash": {
+            "detected_templates": {
+              "credential_harvest": 0.0,
+              "phishing_dropper": 0.6666666666666666,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 1.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.4166666666666667,
+              "false_alarm_rate": 0.02702702702702703,
+              "false_alarm_rate_forked": 0.14285714285714285,
+              "false_alarm_rate_root": 0.0,
+              "process_precision": 0.6444444444444444,
+              "process_recall": 0.18333333333333335
+            },
+            "quality": {
+              "average_precision": 0.4689615548024066,
+              "average_precision_root": 0.08903345899068486,
+              "forked_indicator": 0.7054054054054054,
+              "overall": 0.6432432432432432,
+              "within_forked": 0.5873015873015873,
+              "within_root": 0.28125
+            },
+            "templates": {
+              "credential_harvest": 0.20495495495495497,
+              "phishing_dropper": 0.7147147147147147,
+              "privesc_tamper": 0.6516516516516516,
+              "webshell_exfil": 0.7094594594594593
+            }
+          },
+          "rarity": {
+            "detected_templates": {
+              "credential_harvest": 0.5,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 1.0,
+              "webshell_exfil": 1.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.625,
+              "false_alarm_rate": 0.013513513513513514,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.016666666666666666,
+              "process_precision": 0.875,
+              "process_recall": 0.3499999999999999
+            },
+            "quality": {
+              "average_precision": 0.6562183206864058,
+              "average_precision_root": 0.37616886840211167,
+              "forked_indicator": 0.7054054054054054,
+              "overall": 0.8601351351351352,
+              "within_forked": 0.9166666666666666,
+              "within_root": 0.8041666666666667
+            },
+            "templates": {
+              "credential_harvest": 0.9797297297297297,
+              "phishing_dropper": 0.8018018018018017,
+              "privesc_tamper": 0.8400900900900901,
+              "webshell_exfil": 0.8986486486486487
+            }
+          },
+          "root_rarity_forked_flash": {
+            "detected_templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.25,
+              "false_alarm_rate": 0.04054054054054054,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.05000000000000001,
+              "process_precision": 0.4000000000000001,
+              "process_recall": 0.10000000000000002
+            },
+            "quality": {
+              "average_precision": 0.3762407171508553,
+              "average_precision_root": 0.37311832022585195,
+              "forked_indicator": 0.7054054054054054,
+              "overall": 0.6632882882882883,
+              "within_forked": 0.5853174603174603,
+              "within_root": 0.8020833333333334
+            },
+            "templates": {
+              "credential_harvest": 0.9797297297297297,
+              "phishing_dropper": 0.7612612612612613,
+              "privesc_tamper": 0.5777027027027027,
+              "webshell_exfil": 0.5454204204204204
+            }
+          },
+          "selected": {
+            "detected_templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.8333333333333334
+            },
+            "detection": {
+              "chain_detection_rate": 0.4583333333333333,
+              "false_alarm_rate": 0.04054054054054054,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.05000000000000001,
+              "process_precision": 0.5476190476190476,
+              "process_recall": 0.18333333333333335
+            },
+            "quality": {
+              "average_precision": 0.48288238980094184,
+              "average_precision_root": 0.37311832022585195,
+              "forked_indicator": 0.7054054054054054,
+              "overall": 0.809572072072072,
+              "within_forked": 0.8759920634920636,
+              "within_root": 0.8020833333333334
+            },
+            "templates": {
+              "credential_harvest": 0.9797297297297297,
+              "phishing_dropper": 0.7954204204204204,
+              "privesc_tamper": 0.7661411411411412,
+              "webshell_exfil": 0.8104354354354354
+            }
+          }
+        },
+        "seed": 52
+      },
+      {
+        "conditions": {
+          "both_distance": {
+            "detected_templates": {
+              "credential_harvest": 0.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.0,
+              "false_alarm_rate": 0.05128205128205129,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.06666666666666667,
+              "process_precision": 0.0,
+              "process_recall": 0.0
+            },
+            "quality": {
+              "average_precision": 0.3160582551017712,
+              "average_precision_root": 0.18598295677920293,
+              "forked_indicator": 0.6846153846153845,
+              "overall": 0.6439102564102565,
+              "within_forked": 0.6898148148148148,
+              "within_root": 0.6677083333333332
+            },
+            "templates": {
+              "credential_harvest": 0.7948717948717948,
+              "phishing_dropper": 0.6773504273504273,
+              "privesc_tamper": 0.6773504273504273,
+              "webshell_exfil": 0.5267094017094017
+            }
+          },
+          "both_rarity": {
+            "detected_templates": {
+              "credential_harvest": 0.5,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 1.0,
+              "webshell_exfil": 1.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.625,
+              "false_alarm_rate": 0.012820512820512822,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.016666666666666666,
+              "process_precision": 0.8333333333333334,
+              "process_recall": 0.25
+            },
+            "quality": {
+              "average_precision": 0.5599330521966228,
+              "average_precision_root": 0.28152179356318463,
+              "forked_indicator": 0.6846153846153845,
+              "overall": 0.8105769230769231,
+              "within_forked": 0.9629629629629629,
+              "within_root": 0.6489583333333333
+            },
+            "templates": {
+              "credential_harvest": 0.9807692307692307,
+              "phishing_dropper": 0.8910256410256411,
+              "privesc_tamper": 0.7307692307692307,
+              "webshell_exfil": 0.7532051282051282
+            }
+          },
+          "both_rarity_flash": {
+            "detected_templates": {
+              "credential_harvest": 0.0,
+              "phishing_dropper": 0.3333333333333333,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.08333333333333333,
+              "false_alarm_rate": 0.012820512820512822,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.016666666666666666,
+              "process_precision": 0.3333333333333333,
+              "process_recall": 0.03333333333333333
+            },
+            "quality": {
+              "average_precision": 0.4440136625971461,
+              "average_precision_root": 0.15309402086743776,
+              "forked_indicator": 0.6846153846153845,
+              "overall": 0.757051282051282,
+              "within_forked": 0.95679012345679,
+              "within_root": 0.5354166666666667
+            },
+            "templates": {
+              "credential_harvest": 0.8696581196581197,
+              "phishing_dropper": 0.8643162393162394,
+              "privesc_tamper": 0.6915954415954415,
+              "webshell_exfil": 0.6777065527065527
+            }
+          },
+          "distance": {
+            "detected_templates": {
+              "credential_harvest": 0.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 1.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.25,
+              "false_alarm_rate": 0.05128205128205129,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.06666666666666667,
+              "process_precision": 0.3333333333333333,
+              "process_recall": 0.10000000000000002
+            },
+            "quality": {
+              "average_precision": 0.34424408668032086,
+              "average_precision_root": 0.18717343296967912,
+              "forked_indicator": 0.6846153846153845,
+              "overall": 0.6615384615384615,
+              "within_forked": 0.6851851851851852,
+              "within_root": 0.6666666666666666
+            },
+            "templates": {
+              "credential_harvest": 0.7692307692307693,
+              "phishing_dropper": 0.717948717948718,
+              "privesc_tamper": 0.7008547008547007,
+              "webshell_exfil": 0.5299145299145299
+            }
+          },
+          "flash": {
+            "detected_templates": {
+              "credential_harvest": 0.0,
+              "phishing_dropper": 1.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.3333333333333333
+            },
+            "detection": {
+              "chain_detection_rate": 0.3333333333333333,
+              "false_alarm_rate": 0.021367521367521364,
+              "false_alarm_rate_forked": 0.0925925925925926,
+              "false_alarm_rate_root": 0.0,
+              "process_precision": 0.7071428571428572,
+              "process_recall": 0.18333333333333335
+            },
+            "quality": {
+              "average_precision": 0.5111645512218165,
+              "average_precision_root": 0.0900779895444469,
+              "forked_indicator": 0.6846153846153845,
+              "overall": 0.661965811965812,
+              "within_forked": 0.8333333333333334,
+              "within_root": 0.28055555555555556
+            },
+            "templates": {
+              "credential_harvest": 0.12606837606837606,
+              "phishing_dropper": 0.7514245014245015,
+              "privesc_tamper": 0.7336182336182336,
+              "webshell_exfil": 0.6794871794871794
+            }
+          },
+          "rarity": {
+            "detected_templates": {
+              "credential_harvest": 0.5,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.125,
+              "false_alarm_rate": 0.012820512820512822,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.016666666666666666,
+              "process_precision": 0.5,
+              "process_recall": 0.05000000000000001
+            },
+            "quality": {
+              "average_precision": 0.5206097236097237,
+              "average_precision_root": 0.28199101278240385,
+              "forked_indicator": 0.6846153846153845,
+              "overall": 0.7967948717948717,
+              "within_forked": 0.9629629629629629,
+              "within_root": 0.65
+            },
+            "templates": {
+              "credential_harvest": 0.9807692307692307,
+              "phishing_dropper": 0.8867521367521367,
+              "privesc_tamper": 0.6837606837606837,
+              "webshell_exfil": 0.7585470085470085
+            }
+          },
+          "root_rarity_forked_flash": {
+            "detected_templates": {
+              "credential_harvest": 0.5,
+              "phishing_dropper": 0.3333333333333333,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.20833333333333334,
+              "false_alarm_rate": 0.012820512820512822,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.016666666666666666,
+              "process_precision": 0.611111111111111,
+              "process_recall": 0.08333333333333333
+            },
+            "quality": {
+              "average_precision": 0.38134811356609116,
+              "average_precision_root": 0.28152179356318463,
+              "forked_indicator": 0.6846153846153845,
+              "overall": 0.7012820512820513,
+              "within_forked": 0.8356481481481483,
+              "within_root": 0.6489583333333333
+            },
+            "templates": {
+              "credential_harvest": 0.9807692307692307,
+              "phishing_dropper": 0.8896011396011395,
+              "privesc_tamper": 0.563034188034188,
+              "webshell_exfil": 0.5580484330484331
+            }
+          },
+          "selected": {
+            "detected_templates": {
+              "credential_harvest": 0.5,
+              "phishing_dropper": 0.3333333333333333,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.20833333333333334,
+              "false_alarm_rate": 0.012820512820512822,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.016666666666666666,
+              "process_precision": 0.611111111111111,
+              "process_recall": 0.08333333333333333
+            },
+            "quality": {
+              "average_precision": 0.4852388111036913,
+              "average_precision_root": 0.28152179356318463,
+              "forked_indicator": 0.6846153846153845,
+              "overall": 0.7958333333333334,
+              "within_forked": 0.95679012345679,
+              "within_root": 0.6489583333333333
+            },
+            "templates": {
+              "credential_harvest": 0.9807692307692307,
+              "phishing_dropper": 0.9113247863247863,
+              "privesc_tamper": 0.6816239316239315,
+              "webshell_exfil": 0.732905982905983
+            }
+          }
+        },
+        "seed": 53
+      },
+      {
+        "conditions": {
+          "both_distance": {
+            "detected_templates": {
+              "credential_harvest": 0.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.0,
+              "false_alarm_rate": 0.04054054054054054,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.05000000000000001,
+              "process_precision": 0.0,
+              "process_recall": 0.0
+            },
+            "quality": {
+              "average_precision": 0.28512599334530553,
+              "average_precision_root": 0.16468686804324628,
+              "forked_indicator": 0.7054054054054054,
+              "overall": 0.6125,
+              "within_forked": 0.7797619047619048,
+              "within_root": 0.609375
+            },
+            "templates": {
+              "credential_harvest": 0.6452702702702703,
+              "phishing_dropper": 0.46396396396396394,
+              "privesc_tamper": 0.7545045045045043,
+              "webshell_exfil": 0.6081081081081081
+            }
+          },
+          "both_rarity": {
+            "detected_templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 1.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.5,
+              "false_alarm_rate": 0.06756756756756757,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.08333333333333333,
+              "process_precision": 0.4444444444444444,
+              "process_recall": 0.20000000000000004
+            },
+            "quality": {
+              "average_precision": 0.43448741414530895,
+              "average_precision_root": 0.25691849816849816,
+              "forked_indicator": 0.7054054054054054,
+              "overall": 0.7591216216216217,
+              "within_forked": 0.9345238095238096,
+              "within_root": 0.6906250000000002
+            },
+            "templates": {
+              "credential_harvest": 0.9594594594594593,
+              "phishing_dropper": 0.8063063063063063,
+              "privesc_tamper": 0.5495495495495496,
+              "webshell_exfil": 0.8547297297297297
+            }
+          },
+          "both_rarity_flash": {
+            "detected_templates": {
+              "credential_harvest": 0.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.0,
+              "false_alarm_rate": 0.022522522522522525,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.027777777777777776,
+              "process_precision": 0.0,
+              "process_recall": 0.0
+            },
+            "quality": {
+              "average_precision": 0.40802073694545893,
+              "average_precision_root": 0.22644899245718433,
+              "forked_indicator": 0.7054054054054054,
+              "overall": 0.7578828828828829,
+              "within_forked": 0.9295634920634921,
+              "within_root": 0.6934027777777777
+            },
+            "templates": {
+              "credential_harvest": 0.918918918918919,
+              "phishing_dropper": 0.8104354354354354,
+              "privesc_tamper": 0.5585585585585585,
+              "webshell_exfil": 0.850975975975976
+            }
+          },
+          "distance": {
+            "detected_templates": {
+              "credential_harvest": 0.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 1.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.25,
+              "false_alarm_rate": 0.04054054054054054,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.05000000000000001,
+              "process_precision": 0.4000000000000001,
+              "process_recall": 0.10000000000000002
+            },
+            "quality": {
+              "average_precision": 0.32282702345229297,
+              "average_precision_root": 0.16300603531800567,
+              "forked_indicator": 0.7054054054054054,
+              "overall": 0.6452702702702703,
+              "within_forked": 0.7619047619047619,
+              "within_root": 0.6104166666666667
+            },
+            "templates": {
+              "credential_harvest": 0.6351351351351351,
+              "phishing_dropper": 0.5495495495495496,
+              "privesc_tamper": 0.7567567567567567,
+              "webshell_exfil": 0.6328828828828829
+            }
+          },
+          "flash": {
+            "detected_templates": {
+              "credential_harvest": 0.0,
+              "phishing_dropper": 0.8333333333333334,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.5
+            },
+            "detection": {
+              "chain_detection_rate": 0.3333333333333333,
+              "false_alarm_rate": 0.0,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.0,
+              "process_precision": 1.0,
+              "process_recall": 0.13333333333333333
+            },
+            "quality": {
+              "average_precision": 0.603108072557615,
+              "average_precision_root": 0.1520488080893043,
+              "forked_indicator": 0.7054054054054054,
+              "overall": 0.7245495495495495,
+              "within_forked": 0.7976190476190476,
+              "within_root": 0.4548611111111111
+            },
+            "templates": {
+              "credential_harvest": 0.05180180180180181,
+              "phishing_dropper": 0.7469969969969971,
+              "privesc_tamper": 0.7905405405405407,
+              "webshell_exfil": 0.8603603603603603
+            }
+          },
+          "rarity": {
+            "detected_templates": {
+              "credential_harvest": 0.5,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 1.0,
+              "webshell_exfil": 1.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.625,
+              "false_alarm_rate": 0.05405405405405406,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.06666666666666667,
+              "process_precision": 0.5555555555555556,
+              "process_recall": 0.25
+            },
+            "quality": {
+              "average_precision": 0.49258519853111743,
+              "average_precision_root": 0.2574245710429921,
+              "forked_indicator": 0.7054054054054054,
+              "overall": 0.7837837837837838,
+              "within_forked": 0.9285714285714285,
+              "within_root": 0.6895833333333333
+            },
+            "templates": {
+              "credential_harvest": 0.9594594594594593,
+              "phishing_dropper": 0.8558558558558559,
+              "privesc_tamper": 0.5630630630630631,
+              "webshell_exfil": 0.8738738738738738
+            }
+          },
+          "root_rarity_forked_flash": {
+            "detected_templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.25,
+              "false_alarm_rate": 0.06756756756756757,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.08333333333333333,
+              "process_precision": 0.2857142857142857,
+              "process_recall": 0.10000000000000002
+            },
+            "quality": {
+              "average_precision": 0.2736525058095995,
+              "average_precision_root": 0.25691849816849816,
+              "forked_indicator": 0.7054054054054054,
+              "overall": 0.5861486486486487,
+              "within_forked": 0.7936507936507936,
+              "within_root": 0.6906250000000002
+            },
+            "templates": {
+              "credential_harvest": 0.9594594594594593,
+              "phishing_dropper": 0.6906906906906908,
+              "privesc_tamper": 0.3183183183183183,
+              "webshell_exfil": 0.625
+            }
+          },
+          "selected": {
+            "detected_templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.25,
+              "false_alarm_rate": 0.06756756756756757,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.08333333333333333,
+              "process_precision": 0.2857142857142857,
+              "process_recall": 0.10000000000000002
+            },
+            "quality": {
+              "average_precision": 0.3599923142742559,
+              "average_precision_root": 0.25691849816849816,
+              "forked_indicator": 0.7054054054054054,
+              "overall": 0.7238738738738739,
+              "within_forked": 0.9295634920634921,
+              "within_root": 0.6906250000000002
+            },
+            "templates": {
+              "credential_harvest": 0.9594594594594593,
+              "phishing_dropper": 0.7792792792792792,
+              "privesc_tamper": 0.5056306306306306,
+              "webshell_exfil": 0.8081831831831833
+            }
+          }
+        },
+        "seed": 54
+      },
+      {
+        "conditions": {
+          "both_distance": {
+            "detected_templates": {
+              "credential_harvest": 0.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.0,
+              "false_alarm_rate": 0.06329113924050633,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.08333333333333333,
+              "process_precision": 0.0,
+              "process_recall": 0.0
+            },
+            "quality": {
+              "average_precision": 0.25170610570981233,
+              "average_precision_root": 0.13986396533505516,
+              "forked_indicator": 0.6797468354430379,
+              "overall": 0.5791139240506329,
+              "within_forked": 0.7149122807017544,
+              "within_root": 0.5083333333333333
+            },
+            "templates": {
+              "credential_harvest": 0.6455696202531646,
+              "phishing_dropper": 0.6075949367088608,
+              "privesc_tamper": 0.7109704641350211,
+              "webshell_exfil": 0.39662447257383965
+            }
+          },
+          "both_rarity": {
+            "detected_templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 1.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.5,
+              "false_alarm_rate": 0.02531645569620253,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.03333333333333333,
+              "process_precision": 0.6666666666666666,
+              "process_recall": 0.20000000000000004
+            },
+            "quality": {
+              "average_precision": 0.5147579177332546,
+              "average_precision_root": 0.3037055746290601,
+              "forked_indicator": 0.6797468354430379,
+              "overall": 0.8170886075949367,
+              "within_forked": 0.9122807017543858,
+              "within_root": 0.7312499999999998
+            },
+            "templates": {
+              "credential_harvest": 0.9810126582278481,
+              "phishing_dropper": 0.8818565400843882,
+              "privesc_tamper": 0.7151898734177214,
+              "webshell_exfil": 0.79957805907173
+            }
+          },
+          "both_rarity_flash": {
+            "detected_templates": {
+              "credential_harvest": 0.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.0,
+              "false_alarm_rate": 0.042194092827004225,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.05555555555555556,
+              "process_precision": 0.0,
+              "process_recall": 0.0
+            },
+            "quality": {
+              "average_precision": 0.37457842027357574,
+              "average_precision_root": 0.21808324692931258,
+              "forked_indicator": 0.6797468354430379,
+              "overall": 0.7927215189873418,
+              "within_forked": 0.9451754385964911,
+              "within_root": 0.7284722222222223
+            },
+            "templates": {
+              "credential_harvest": 0.90084388185654,
+              "phishing_dropper": 0.8210267229254571,
+              "privesc_tamper": 0.7285513361462729,
+              "webshell_exfil": 0.7925457102672292
+            }
+          },
+          "distance": {
+            "detected_templates": {
+              "credential_harvest": 0.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 1.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.25,
+              "false_alarm_rate": 0.06329113924050633,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.08333333333333333,
+              "process_precision": 0.2857142857142857,
+              "process_recall": 0.10000000000000002
+            },
+            "quality": {
+              "average_precision": 0.2642996548962819,
+              "average_precision_root": 0.13986396533505516,
+              "forked_indicator": 0.6797468354430379,
+              "overall": 0.5772151898734177,
+              "within_forked": 0.7192982456140351,
+              "within_root": 0.5020833333333333
+            },
+            "templates": {
+              "credential_harvest": 0.6265822784810127,
+              "phishing_dropper": 0.6286919831223629,
+              "privesc_tamper": 0.7130801687763713,
+              "webshell_exfil": 0.37341772151898733
+            }
+          },
+          "flash": {
+            "detected_templates": {
+              "credential_harvest": 0.0,
+              "phishing_dropper": 1.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.25,
+              "false_alarm_rate": 0.0379746835443038,
+              "false_alarm_rate_forked": 0.15789473684210525,
+              "false_alarm_rate_root": 0.0,
+              "process_precision": 0.5,
+              "process_recall": 0.15
+            },
+            "quality": {
+              "average_precision": 0.5348456531427573,
+              "average_precision_root": 0.17461801368848354,
+              "forked_indicator": 0.6797468354430379,
+              "overall": 0.7474683544303797,
+              "within_forked": 0.8333333333333334,
+              "within_root": 0.5520833333333334
+            },
+            "templates": {
+              "credential_harvest": 0.2658227848101266,
+              "phishing_dropper": 0.7644163150492265,
+              "privesc_tamper": 0.7918424753867792,
+              "webshell_exfil": 0.8466947960618847
+            }
+          },
+          "rarity": {
+            "detected_templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.25,
+              "false_alarm_rate": 0.02531645569620253,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.03333333333333333,
+              "process_precision": 0.5,
+              "process_recall": 0.10000000000000002
+            },
+            "quality": {
+              "average_precision": 0.5022181618555,
+              "average_precision_root": 0.3056508008120912,
+              "forked_indicator": 0.6797468354430379,
+              "overall": 0.8139240506329114,
+              "within_forked": 0.9122807017543858,
+              "within_root": 0.7333333333333333
+            },
+            "templates": {
+              "credential_harvest": 0.9810126582278481,
+              "phishing_dropper": 0.8670886075949366,
+              "privesc_tamper": 0.7109704641350211,
+              "webshell_exfil": 0.8080168776371308
+            }
+          },
+          "root_rarity_forked_flash": {
+            "detected_templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.25,
+              "false_alarm_rate": 0.02531645569620253,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.03333333333333333,
+              "process_precision": 0.5,
+              "process_recall": 0.10000000000000002
+            },
+            "quality": {
+              "average_precision": 0.3709351592365277,
+              "average_precision_root": 0.3037055746290601,
+              "forked_indicator": 0.6797468354430379,
+              "overall": 0.750210970464135,
+              "within_forked": 0.827485380116959,
+              "within_root": 0.7312499999999998
+            },
+            "templates": {
+              "credential_harvest": 0.9810126582278481,
+              "phishing_dropper": 0.8702531645569621,
+              "privesc_tamper": 0.6677215189873418,
+              "webshell_exfil": 0.6357243319268636
+            }
+          },
+          "selected": {
+            "detected_templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.25,
+              "false_alarm_rate": 0.02531645569620253,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.03333333333333333,
+              "process_precision": 0.5,
+              "process_recall": 0.10000000000000002
+            },
+            "quality": {
+              "average_precision": 0.4335936135217435,
+              "average_precision_root": 0.3037055746290601,
+              "forked_indicator": 0.6797468354430379,
+              "overall": 0.8015822784810126,
+              "within_forked": 0.9451754385964911,
+              "within_root": 0.7312499999999998
+            },
+            "templates": {
+              "credential_harvest": 0.9810126582278481,
+              "phishing_dropper": 0.8881856540084389,
+              "privesc_tamper": 0.7211673699015471,
+              "webshell_exfil": 0.7355836849507735
+            }
+          }
+        },
+        "seed": 55
+      },
+      {
+        "conditions": {
+          "both_distance": {
+            "detected_templates": {
+              "credential_harvest": 0.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.0,
+              "false_alarm_rate": 0.014084507042253521,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.016666666666666666,
+              "process_precision": 0.0,
+              "process_recall": 0.0
+            },
+            "quality": {
+              "average_precision": 0.2886501509673542,
+              "average_precision_root": 0.18568331947524022,
+              "forked_indicator": 0.7225352112676057,
+              "overall": 0.5559859154929577,
+              "within_forked": 0.42424242424242425,
+              "within_root": 0.6489583333333333
+            },
+            "templates": {
+              "credential_harvest": 0.7676056338028169,
+              "phishing_dropper": 0.43779342723004694,
+              "privesc_tamper": 0.676056338028169,
+              "webshell_exfil": 0.4835680751173708
+            }
+          },
+          "both_rarity": {
+            "detected_templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.25,
+              "false_alarm_rate": 0.0,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.0,
+              "process_precision": 1.0,
+              "process_recall": 0.10000000000000002
+            },
+            "quality": {
+              "average_precision": 0.6297129406527903,
+              "average_precision_root": 0.456483538391433,
+              "forked_indicator": 0.7225352112676057,
+              "overall": 0.7954225352112676,
+              "within_forked": 0.8787878787878788,
+              "within_root": 0.6989583333333332
+            },
+            "templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.795774647887324,
+              "privesc_tamper": 0.7582159624413145,
+              "webshell_exfil": 0.7640845070422535
+            }
+          },
+          "both_rarity_flash": {
+            "detected_templates": {
+              "credential_harvest": 0.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.0,
+              "false_alarm_rate": 0.014084507042253521,
+              "false_alarm_rate_forked": 0.06060606060606061,
+              "false_alarm_rate_root": 0.005555555555555556,
+              "process_precision": 0.0,
+              "process_recall": 0.0
+            },
+            "quality": {
+              "average_precision": 0.4030218713116529,
+              "average_precision_root": 0.2806286006271986,
+              "forked_indicator": 0.7225352112676057,
+              "overall": 0.7062206572769952,
+              "within_forked": 0.63510101010101,
+              "within_root": 0.6156250000000001
+            },
+            "templates": {
+              "credential_harvest": 0.971830985915493,
+              "phishing_dropper": 0.7288732394366196,
+              "privesc_tamper": 0.6443661971830986,
+              "webshell_exfil": 0.656885758998435
+            }
+          },
+          "distance": {
+            "detected_templates": {
+              "credential_harvest": 0.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 1.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.25,
+              "false_alarm_rate": 0.028169014084507043,
+              "false_alarm_rate_forked": 0.0909090909090909,
+              "false_alarm_rate_root": 0.016666666666666666,
+              "process_precision": 0.5,
+              "process_recall": 0.10000000000000002
+            },
+            "quality": {
+              "average_precision": 0.357449186520394,
+              "average_precision_root": 0.18568331947524022,
+              "forked_indicator": 0.7225352112676057,
+              "overall": 0.6633802816901408,
+              "within_forked": 0.42424242424242425,
+              "within_root": 0.6458333333333334
+            },
+            "templates": {
+              "credential_harvest": 0.7394366197183099,
+              "phishing_dropper": 0.607981220657277,
+              "privesc_tamper": 0.7769953051643194,
+              "webshell_exfil": 0.57981220657277
+            }
+          },
+          "flash": {
+            "detected_templates": {
+              "credential_harvest": 0.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.3333333333333333
+            },
+            "detection": {
+              "chain_detection_rate": 0.08333333333333333,
+              "false_alarm_rate": 0.04225352112676056,
+              "false_alarm_rate_forked": 0.2727272727272727,
+              "false_alarm_rate_root": 0.0,
+              "process_precision": 0.13333333333333333,
+              "process_recall": 0.03333333333333333
+            },
+            "quality": {
+              "average_precision": 0.4015102321888679,
+              "average_precision_root": 0.10371964980676189,
+              "forked_indicator": 0.7225352112676057,
+              "overall": 0.6814553990610328,
+              "within_forked": 0.43939393939393945,
+              "within_root": 0.39513888888888893
+            },
+            "templates": {
+              "credential_harvest": 0.49765258215962443,
+              "phishing_dropper": 0.717527386541471,
+              "privesc_tamper": 0.7261345852895148,
+              "webshell_exfil": 0.6619718309859155
+            }
+          },
+          "rarity": {
+            "detected_templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 1.0,
+              "webshell_exfil": 1.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.75,
+              "false_alarm_rate": 0.0,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.0,
+              "process_precision": 1.0,
+              "process_recall": 0.3
+            },
+            "quality": {
+              "average_precision": 0.6681127736642442,
+              "average_precision_root": 0.4580333351394006,
+              "forked_indicator": 0.7225352112676057,
+              "overall": 0.8091549295774648,
+              "within_forked": 0.8787878787878788,
+              "within_root": 0.6999999999999998
+            },
+            "templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.8215962441314554,
+              "privesc_tamper": 0.7746478873239436,
+              "webshell_exfil": 0.7676056338028169
+            }
+          },
+          "root_rarity_forked_flash": {
+            "detected_templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.25,
+              "false_alarm_rate": 0.04225352112676056,
+              "false_alarm_rate_forked": 0.2727272727272727,
+              "false_alarm_rate_root": 0.0,
+              "process_precision": 0.4000000000000001,
+              "process_recall": 0.10000000000000002
+            },
+            "quality": {
+              "average_precision": 0.30880123585405733,
+              "average_precision_root": 0.456483538391433,
+              "forked_indicator": 0.7225352112676057,
+              "overall": 0.4764084507042254,
+              "within_forked": 0.43560606060606055,
+              "within_root": 0.6989583333333332
+            },
+            "templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.5457746478873239,
+              "privesc_tamper": 0.35015649452269165,
+              "webshell_exfil": 0.3587636932707355
+            }
+          },
+          "selected": {
+            "detected_templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.25,
+              "false_alarm_rate": 0.009389671361502348,
+              "false_alarm_rate_forked": 0.06060606060606061,
+              "false_alarm_rate_root": 0.0,
+              "process_precision": 0.7777777777777777,
+              "process_recall": 0.10000000000000002
+            },
+            "quality": {
+              "average_precision": 0.4396401443622519,
+              "average_precision_root": 0.456483538391433,
+              "forked_indicator": 0.7225352112676057,
+              "overall": 0.6895539906103286,
+              "within_forked": 0.63510101010101,
+              "within_root": 0.6989583333333332
+            },
+            "templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.6971830985915494,
+              "privesc_tamper": 0.5970266040688575,
+              "webshell_exfil": 0.6709702660406887
+            }
+          }
+        },
+        "seed": 56
+      },
+      {
+        "conditions": {
+          "both_distance": {
+            "detected_templates": {
+              "credential_harvest": 0.0,
+              "phishing_dropper": 0.5,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 1.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.375,
+              "false_alarm_rate": 0.041666666666666664,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.05000000000000001,
+              "process_precision": 0.5,
+              "process_recall": 0.15
+            },
+            "quality": {
+              "average_precision": 0.38054336734550026,
+              "average_precision_root": 0.2821713235621221,
+              "forked_indicator": 0.7166666666666667,
+              "overall": 0.6451388888888889,
+              "within_forked": 0.5902777777777778,
+              "within_root": 0.6270833333333333
+            },
+            "templates": {
+              "credential_harvest": 0.6180555555555556,
+              "phishing_dropper": 0.6481481481481481,
+              "privesc_tamper": 0.7893518518518517,
+              "webshell_exfil": 0.5069444444444444
+            }
+          },
+          "both_rarity": {
+            "detected_templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 1.0,
+              "privesc_tamper": 1.0,
+              "webshell_exfil": 1.0
+            },
+            "detection": {
+              "chain_detection_rate": 1.0,
+              "false_alarm_rate": 0.027777777777777776,
+              "false_alarm_rate_forked": 0.08333333333333333,
+              "false_alarm_rate_root": 0.016666666666666666,
+              "process_precision": 0.8000000000000002,
+              "process_recall": 0.4000000000000001
+            },
+            "quality": {
+              "average_precision": 0.6607283439716647,
+              "average_precision_root": 0.620336682836683,
+              "forked_indicator": 0.7166666666666667,
+              "overall": 0.8534722222222223,
+              "within_forked": 0.8611111111111112,
+              "within_root": 0.8000000000000002
+            },
+            "templates": {
+              "credential_harvest": 0.9861111111111112,
+              "phishing_dropper": 0.9305555555555557,
+              "privesc_tamper": 0.7638888888888888,
+              "webshell_exfil": 0.8217592592592592
+            }
+          },
+          "both_rarity_flash": {
+            "detected_templates": {
+              "credential_harvest": 0.0,
+              "phishing_dropper": 0.8333333333333334,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 1.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.4583333333333333,
+              "false_alarm_rate": 0.0,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.0,
+              "process_precision": 1.0,
+              "process_recall": 0.18333333333333335
+            },
+            "quality": {
+              "average_precision": 0.7167084128131399,
+              "average_precision_root": 0.6513592416398942,
+              "forked_indicator": 0.7166666666666667,
+              "overall": 0.8546296296296297,
+              "within_forked": 0.9085648148148149,
+              "within_root": 0.7815972222222222
+            },
+            "templates": {
+              "credential_harvest": 0.9768518518518517,
+              "phishing_dropper": 0.9440586419753085,
+              "privesc_tamper": 0.7665895061728395,
+              "webshell_exfil": 0.8125
+            }
+          },
+          "distance": {
+            "detected_templates": {
+              "credential_harvest": 0.0,
+              "phishing_dropper": 0.5,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 1.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.375,
+              "false_alarm_rate": 0.041666666666666664,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.05000000000000001,
+              "process_precision": 0.5,
+              "process_recall": 0.15
+            },
+            "quality": {
+              "average_precision": 0.39444275243379295,
+              "average_precision_root": 0.286569126730417,
+              "forked_indicator": 0.7166666666666667,
+              "overall": 0.6506944444444445,
+              "within_forked": 0.5972222222222222,
+              "within_root": 0.6333333333333333
+            },
+            "templates": {
+              "credential_harvest": 0.6180555555555556,
+              "phishing_dropper": 0.6481481481481481,
+              "privesc_tamper": 0.7847222222222222,
+              "webshell_exfil": 0.5300925925925926
+            }
+          },
+          "flash": {
+            "detected_templates": {
+              "credential_harvest": 0.0,
+              "phishing_dropper": 1.0,
+              "privesc_tamper": 0.16666666666666666,
+              "webshell_exfil": 1.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.5416666666666666,
+              "false_alarm_rate": 0.004629629629629629,
+              "false_alarm_rate_forked": 0.027777777777777776,
+              "false_alarm_rate_root": 0.0,
+              "process_precision": 0.9444444444444445,
+              "process_recall": 0.25
+            },
+            "quality": {
+              "average_precision": 0.657443579423661,
+              "average_precision_root": 0.29046922333881503,
+              "forked_indicator": 0.7166666666666667,
+              "overall": 0.743287037037037,
+              "within_forked": 0.8819444444444445,
+              "within_root": 0.46527777777777785
+            },
+            "templates": {
+              "credential_harvest": 0.2199074074074074,
+              "phishing_dropper": 0.7885802469135803,
+              "privesc_tamper": 0.8024691358024691,
+              "webshell_exfil": 0.8132716049382717
+            }
+          },
+          "rarity": {
+            "detected_templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 1.0,
+              "privesc_tamper": 1.0,
+              "webshell_exfil": 1.0
+            },
+            "detection": {
+              "chain_detection_rate": 1.0,
+              "false_alarm_rate": 0.041666666666666664,
+              "false_alarm_rate_forked": 0.16666666666666666,
+              "false_alarm_rate_root": 0.016666666666666666,
+              "process_precision": 0.7692307692307693,
+              "process_recall": 0.5
+            },
+            "quality": {
+              "average_precision": 0.6531724468925918,
+              "average_precision_root": 0.6214368521549374,
+              "forked_indicator": 0.7166666666666667,
+              "overall": 0.8527777777777777,
+              "within_forked": 0.8611111111111112,
+              "within_root": 0.7979166666666667
+            },
+            "templates": {
+              "credential_harvest": 0.9861111111111112,
+              "phishing_dropper": 0.9259259259259259,
+              "privesc_tamper": 0.7523148148148148,
+              "webshell_exfil": 0.8356481481481483
+            }
+          },
+          "root_rarity_forked_flash": {
+            "detected_templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 1.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.5
+            },
+            "detection": {
+              "chain_detection_rate": 0.625,
+              "false_alarm_rate": 0.013888888888888888,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.016666666666666666,
+              "process_precision": 0.8571428571428571,
+              "process_recall": 0.3
+            },
+            "quality": {
+              "average_precision": 0.6115213625390156,
+              "average_precision_root": 0.620336682836683,
+              "forked_indicator": 0.7166666666666667,
+              "overall": 0.7814814814814813,
+              "within_forked": 0.8819444444444445,
+              "within_root": 0.8000000000000002
+            },
+            "templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.9463734567901234,
+              "privesc_tamper": 0.6547067901234568,
+              "webshell_exfil": 0.6705246913580246
+            }
+          },
+          "selected": {
+            "detected_templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 1.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 1.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.75,
+              "false_alarm_rate": 0.013888888888888888,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.016666666666666666,
+              "process_precision": 0.875,
+              "process_recall": 0.3499999999999999
+            },
+            "quality": {
+              "average_precision": 0.6871329356696932,
+              "average_precision_root": 0.620336682836683,
+              "forked_indicator": 0.7166666666666667,
+              "overall": 0.8582175925925926,
+              "within_forked": 0.9085648148148149,
+              "within_root": 0.8000000000000002
+            },
+            "templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.9463734567901234,
+              "privesc_tamper": 0.7743055555555555,
+              "webshell_exfil": 0.8067129629629629
+            }
+          }
+        },
+        "seed": 57
+      },
+      {
+        "conditions": {
+          "both_distance": {
+            "detected_templates": {
+              "credential_harvest": 0.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.0,
+              "false_alarm_rate": 0.0,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.0,
+              "process_precision": 0.0,
+              "process_recall": 0.0
+            },
+            "quality": {
+              "average_precision": 0.32239940480773666,
+              "average_precision_root": 0.11280770544346365,
+              "forked_indicator": 0.7054054054054054,
+              "overall": 0.48918918918918913,
+              "within_forked": 0.625,
+              "within_root": 0.4124999999999999
+            },
+            "templates": {
+              "credential_harvest": 0.5675675675675675,
+              "phishing_dropper": 0.1981981981981982,
+              "privesc_tamper": 0.7646396396396397,
+              "webshell_exfil": 0.4786036036036036
+            }
+          },
+          "both_rarity": {
+            "detected_templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.5,
+              "privesc_tamper": 1.0,
+              "webshell_exfil": 1.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.875,
+              "false_alarm_rate": 0.02702702702702703,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.03333333333333333,
+              "process_precision": 0.7777777777777778,
+              "process_recall": 0.3499999999999999
+            },
+            "quality": {
+              "average_precision": 0.5810763367484629,
+              "average_precision_root": 0.44123015873015875,
+              "forked_indicator": 0.7054054054054054,
+              "overall": 0.8054054054054053,
+              "within_forked": 0.8392857142857143,
+              "within_root": 0.7375000000000002
+            },
+            "templates": {
+              "credential_harvest": 0.9932432432432433,
+              "phishing_dropper": 0.8581081081081082,
+              "privesc_tamper": 0.6858108108108109,
+              "webshell_exfil": 0.8096846846846847
+            }
+          },
+          "both_rarity_flash": {
+            "detected_templates": {
+              "credential_harvest": 0.5,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.125,
+              "false_alarm_rate": 0.036036036036036036,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.044444444444444446,
+              "process_precision": 0.27777777777777773,
+              "process_recall": 0.05000000000000001
+            },
+            "quality": {
+              "average_precision": 0.4479399613725752,
+              "average_precision_root": 0.28644872883436867,
+              "forked_indicator": 0.7054054054054054,
+              "overall": 0.7770270270270271,
+              "within_forked": 0.8849206349206349,
+              "within_root": 0.7152777777777778
+            },
+            "templates": {
+              "credential_harvest": 0.954954954954955,
+              "phishing_dropper": 0.8277027027027026,
+              "privesc_tamper": 0.6940690690690691,
+              "webshell_exfil": 0.75
+            }
+          },
+          "distance": {
+            "detected_templates": {
+              "credential_harvest": 0.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 1.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.25,
+              "false_alarm_rate": 0.0,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.0,
+              "process_precision": 1.0,
+              "process_recall": 0.10000000000000002
+            },
+            "quality": {
+              "average_precision": 0.3993911299388378,
+              "average_precision_root": 0.11121499080401391,
+              "forked_indicator": 0.7054054054054054,
+              "overall": 0.5243243243243243,
+              "within_forked": 0.6428571428571429,
+              "within_root": 0.4124999999999999
+            },
+            "templates": {
+              "credential_harvest": 0.5067567567567568,
+              "phishing_dropper": 0.25,
+              "privesc_tamper": 0.8063063063063063,
+              "webshell_exfil": 0.5225225225225225
+            }
+          },
+          "flash": {
+            "detected_templates": {
+              "credential_harvest": 0.0,
+              "phishing_dropper": 1.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 1.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.5,
+              "false_alarm_rate": 0.009009009009009009,
+              "false_alarm_rate_forked": 0.047619047619047616,
+              "false_alarm_rate_root": 0.0,
+              "process_precision": 0.8888888888888888,
+              "process_recall": 0.20000000000000004
+            },
+            "quality": {
+              "average_precision": 0.5924119611476737,
+              "average_precision_root": 0.12909578302762925,
+              "forked_indicator": 0.7054054054054054,
+              "overall": 0.7128378378378378,
+              "within_forked": 0.7916666666666666,
+              "within_root": 0.42083333333333334
+            },
+            "templates": {
+              "credential_harvest": 0.1936936936936937,
+              "phishing_dropper": 0.7304804804804804,
+              "privesc_tamper": 0.8303303303303303,
+              "webshell_exfil": 0.7507507507507508
+            }
+          },
+          "rarity": {
+            "detected_templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.5,
+              "privesc_tamper": 1.0,
+              "webshell_exfil": 1.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.875,
+              "false_alarm_rate": 0.02702702702702703,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.03333333333333333,
+              "process_precision": 0.7777777777777778,
+              "process_recall": 0.3499999999999999
+            },
+            "quality": {
+              "average_precision": 0.584273065903413,
+              "average_precision_root": 0.44123015873015875,
+              "forked_indicator": 0.7054054054054054,
+              "overall": 0.7993243243243243,
+              "within_forked": 0.8095238095238096,
+              "within_root": 0.7354166666666667
+            },
+            "templates": {
+              "credential_harvest": 0.9932432432432433,
+              "phishing_dropper": 0.8423423423423423,
+              "privesc_tamper": 0.6801801801801802,
+              "webshell_exfil": 0.8108108108108109
+            }
+          },
+          "root_rarity_forked_flash": {
+            "detected_templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.5,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.375,
+              "false_alarm_rate": 0.02702702702702703,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.03333333333333333,
+              "process_precision": 0.6,
+              "process_recall": 0.15
+            },
+            "quality": {
+              "average_precision": 0.3974432311860428,
+              "average_precision_root": 0.44123015873015875,
+              "forked_indicator": 0.7054054054054054,
+              "overall": 0.6630630630630631,
+              "within_forked": 0.7896825396825397,
+              "within_root": 0.7375000000000002
+            },
+            "templates": {
+              "credential_harvest": 0.9932432432432433,
+              "phishing_dropper": 0.8479729729729729,
+              "privesc_tamper": 0.47259759759759756,
+              "webshell_exfil": 0.5585585585585585
+            }
+          },
+          "selected": {
+            "detected_templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.5,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.375,
+              "false_alarm_rate": 0.02702702702702703,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.03333333333333333,
+              "process_precision": 0.6,
+              "process_recall": 0.15
+            },
+            "quality": {
+              "average_precision": 0.5002085076010675,
+              "average_precision_root": 0.44123015873015875,
+              "forked_indicator": 0.7054054054054054,
+              "overall": 0.7786036036036036,
+              "within_forked": 0.8849206349206349,
+              "within_root": 0.7375000000000002
+            },
+            "templates": {
+              "credential_harvest": 0.9932432432432433,
+              "phishing_dropper": 0.8787537537537538,
+              "privesc_tamper": 0.6107357357357357,
+              "webshell_exfil": 0.7747747747747749
+            }
+          }
+        },
+        "seed": 58
+      },
+      {
+        "conditions": {
+          "both_distance": {
+            "detected_templates": {
+              "credential_harvest": 0.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 1.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.25,
+              "false_alarm_rate": 0.037037037037037035,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.05000000000000001,
+              "process_precision": 0.4000000000000001,
+              "process_recall": 0.10000000000000002
+            },
+            "quality": {
+              "average_precision": 0.3329875424583301,
+              "average_precision_root": 0.22107907027261867,
+              "forked_indicator": 0.6703703703703704,
+              "overall": 0.6540123456790123,
+              "within_forked": 0.6666666666666666,
+              "within_root": 0.7114583333333333
+            },
+            "templates": {
+              "credential_harvest": 0.7777777777777778,
+              "phishing_dropper": 0.5997942386831275,
+              "privesc_tamper": 0.8230452674897121,
+              "webshell_exfil": 0.49794238683127573
+            }
+          },
+          "both_rarity": {
+            "detected_templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 1.0,
+              "webshell_exfil": 1.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.75,
+              "false_alarm_rate": 0.07407407407407407,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.10000000000000002,
+              "process_precision": 0.5,
+              "process_recall": 0.3
+            },
+            "quality": {
+              "average_precision": 0.5105152143670596,
+              "average_precision_root": 0.3398299958281184,
+              "forked_indicator": 0.6703703703703704,
+              "overall": 0.8067901234567901,
+              "within_forked": 0.9682539682539683,
+              "within_root": 0.6666666666666666
+            },
+            "templates": {
+              "credential_harvest": 0.9876543209876543,
+              "phishing_dropper": 0.8806584362139919,
+              "privesc_tamper": 0.7530864197530865,
+              "webshell_exfil": 0.7263374485596708
+            }
+          },
+          "both_rarity_flash": {
+            "detected_templates": {
+              "credential_harvest": 0.5,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.5,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.25,
+              "false_alarm_rate": 0.012345679012345678,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.016666666666666666,
+              "process_precision": 0.6666666666666666,
+              "process_recall": 0.10000000000000002
+            },
+            "quality": {
+              "average_precision": 0.47271386298887746,
+              "average_precision_root": 0.3314499633978441,
+              "forked_indicator": 0.6703703703703704,
+              "overall": 0.7733539094650205,
+              "within_forked": 0.9616402116402116,
+              "within_root": 0.6128472222222222
+            },
+            "templates": {
+              "credential_harvest": 0.9670781893004116,
+              "phishing_dropper": 0.8124142661179699,
+              "privesc_tamper": 0.7266803840877915,
+              "webshell_exfil": 0.71639231824417
+            }
+          },
+          "distance": {
+            "detected_templates": {
+              "credential_harvest": 0.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 1.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.25,
+              "false_alarm_rate": 0.037037037037037035,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.05000000000000001,
+              "process_precision": 0.4000000000000001,
+              "process_recall": 0.10000000000000002
+            },
+            "quality": {
+              "average_precision": 0.33812812228337114,
+              "average_precision_root": 0.22107907027261867,
+              "forked_indicator": 0.6703703703703704,
+              "overall": 0.6666666666666666,
+              "within_forked": 0.6587301587301587,
+              "within_root": 0.7104166666666667
+            },
+            "templates": {
+              "credential_harvest": 0.7592592592592592,
+              "phishing_dropper": 0.6419753086419753,
+              "privesc_tamper": 0.8353909465020576,
+              "webshell_exfil": 0.49176954732510286
+            }
+          },
+          "flash": {
+            "detected_templates": {
+              "credential_harvest": 0.0,
+              "phishing_dropper": 0.8333333333333334,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.16666666666666666
+            },
+            "detection": {
+              "chain_detection_rate": 0.25,
+              "false_alarm_rate": 0.012345679012345678,
+              "false_alarm_rate_forked": 0.047619047619047616,
+              "false_alarm_rate_root": 0.0,
+              "process_precision": 0.8055555555555555,
+              "process_recall": 0.15
+            },
+            "quality": {
+              "average_precision": 0.5570392566983259,
+              "average_precision_root": 0.21518674866920784,
+              "forked_indicator": 0.6703703703703704,
+              "overall": 0.6911522633744855,
+              "within_forked": 0.8134920634920636,
+              "within_root": 0.3847222222222222
+            },
+            "templates": {
+              "credential_harvest": 0.1707818930041152,
+              "phishing_dropper": 0.7085048010973937,
+              "privesc_tamper": 0.803840877914952,
+              "webshell_exfil": 0.7345679012345679
+            }
+          },
+          "rarity": {
+            "detected_templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 1.0,
+              "webshell_exfil": 1.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.75,
+              "false_alarm_rate": 0.06172839506172839,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.08333333333333333,
+              "process_precision": 0.5454545454545454,
+              "process_recall": 0.3
+            },
+            "quality": {
+              "average_precision": 0.5252224254329663,
+              "average_precision_root": 0.3401871386852613,
+              "forked_indicator": 0.6703703703703704,
+              "overall": 0.7950617283950617,
+              "within_forked": 0.9682539682539683,
+              "within_root": 0.6645833333333333
+            },
+            "templates": {
+              "credential_harvest": 0.9876543209876543,
+              "phishing_dropper": 0.8724279835390947,
+              "privesc_tamper": 0.7119341563786007,
+              "webshell_exfil": 0.7366255144032922
+            }
+          },
+          "root_rarity_forked_flash": {
+            "detected_templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.25,
+              "false_alarm_rate": 0.07407407407407407,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.10000000000000002,
+              "process_precision": 0.25,
+              "process_recall": 0.10000000000000002
+            },
+            "quality": {
+              "average_precision": 0.382145947209319,
+              "average_precision_root": 0.3398299958281184,
+              "forked_indicator": 0.6703703703703704,
+              "overall": 0.7079218106995885,
+              "within_forked": 0.8101851851851852,
+              "within_root": 0.6666666666666666
+            },
+            "templates": {
+              "credential_harvest": 0.9876543209876543,
+              "phishing_dropper": 0.8823731138545954,
+              "privesc_tamper": 0.602880658436214,
+              "webshell_exfil": 0.5452674897119342
+            }
+          },
+          "selected": {
+            "detected_templates": {
+              "credential_harvest": 1.0,
+              "phishing_dropper": 0.0,
+              "privesc_tamper": 0.0,
+              "webshell_exfil": 0.0
+            },
+            "detection": {
+              "chain_detection_rate": 0.25,
+              "false_alarm_rate": 0.07407407407407407,
+              "false_alarm_rate_forked": 0.0,
+              "false_alarm_rate_root": 0.10000000000000002,
+              "process_precision": 0.25,
+              "process_recall": 0.10000000000000002
+            },
+            "quality": {
+              "average_precision": 0.47080057072739145,
+              "average_precision_root": 0.3398299958281184,
+              "forked_indicator": 0.6703703703703704,
+              "overall": 0.791769547325103,
+              "within_forked": 0.9616402116402116,
+              "within_root": 0.6666666666666666
+            },
+            "templates": {
+              "credential_harvest": 0.9876543209876543,
+              "phishing_dropper": 0.8861454046639232,
+              "privesc_tamper": 0.7208504801097394,
+              "webshell_exfil": 0.7030178326474622
+            }
+          }
+        },
+        "seed": 59
+      }
+    ]
+  },
+  "secondary": {
+    "chains_over_flash": {
+      "first": "selected.detection.chain_detection_rate",
+      "holm_p_value": 0.57421875,
+      "losses": 3,
+      "mean_difference": 0.03750000000000001,
+      "p_value": 0.4140625,
+      "pairs": 10,
+      "second": "flash.detection.chain_detection_rate",
+      "setting": "contaminated",
+      "std_difference": 0.12492281567649366,
+      "wins": 5
+    },
+    "chains_over_rarity": {
+      "first": "selected.detection.chain_detection_rate",
+      "holm_p_value": 0.046875,
+      "losses": 8,
+      "mean_difference": -0.2833333333333333,
+      "p_value": 0.0078125,
+      "pairs": 10,
+      "second": "rarity.detection.chain_detection_rate",
+      "setting": "contaminated",
+      "std_difference": 0.22377926734580925,
+      "wins": 1
+    },
+    "false_alarms_over_flash": {
+      "first": "selected.detection.false_alarm_rate",
+      "holm_p_value": 0.57421875,
+      "losses": 3,
+      "mean_difference": 0.01446124385015488,
+      "p_value": 0.19140625,
+      "pairs": 10,
+      "second": "flash.detection.false_alarm_rate",
+      "setting": "contaminated",
+      "std_difference": 0.030912011381523427,
+      "wins": 7
+    },
+    "false_alarms_over_rarity": {
+      "first": "selected.detection.false_alarm_rate",
+      "holm_p_value": 0.57421875,
+      "losses": 1,
+      "mean_difference": 0.006309288437844085,
+      "p_value": 0.25,
+      "pairs": 10,
+      "second": "rarity.detection.false_alarm_rate",
+      "setting": "contaminated",
+      "std_difference": 0.014668010918137369,
+      "wins": 6
+    },
+    "over_flash_average_precision": {
+      "first": "selected.quality.average_precision",
+      "holm_p_value": 0.296875,
+      "losses": 6,
+      "mean_difference": -0.0520953306372267,
+      "p_value": 0.07421875,
+      "pairs": 10,
+      "second": "flash.quality.average_precision",
+      "setting": "contaminated",
+      "std_difference": 0.08754486347948144,
+      "wins": 4
+    },
+    "over_flash_roc_auc": {
+      "first": "selected.quality.overall",
+      "holm_p_value": 0.03125,
+      "losses": 1,
+      "mean_difference": 0.07214441265472261,
+      "p_value": 0.00390625,
+      "pairs": 10,
+      "second": "flash.quality.overall",
+      "setting": "contaminated",
+      "std_difference": 0.05566237901051426,
+      "wins": 9
+    },
+    "over_rarity_average_precision": {
+      "first": "selected.quality.average_precision",
+      "holm_p_value": 0.03125,
+      "losses": 9,
+      "mean_difference": -0.09809375488518474,
+      "p_value": 0.00390625,
+      "pairs": 10,
+      "second": "rarity.quality.average_precision",
+      "setting": "contaminated",
+      "std_difference": 0.0810437174695775,
+      "wins": 1
+    },
+    "over_rarity_roc_auc": {
+      "first": "selected.quality.overall",
+      "holm_p_value": 0.068359375,
+      "losses": 9,
+      "mean_difference": -0.031770330517211245,
+      "p_value": 0.013671875,
+      "pairs": 10,
+      "second": "rarity.quality.overall",
+      "setting": "contaminated",
+      "std_difference": 0.03894048009887882,
+      "wins": 1
+    }
+  },
+  "summary": {
+    "contaminated": {
+      "both_distance": {
+        "detected_templates": {
+          "credential_harvest": {
+            "mean": 0.0,
+            "n": 10,
+            "std": 0.0
+          },
+          "phishing_dropper": {
+            "mean": 0.05,
+            "n": 10,
+            "std": 0.15811388300841897
+          },
+          "privesc_tamper": {
+            "mean": 0.1,
+            "n": 10,
+            "std": 0.31622776601683794
+          },
+          "webshell_exfil": {
+            "mean": 0.2,
+            "n": 10,
+            "std": 0.42163702135578396
+          }
+        },
+        "detection": {
+          "chain_detection_rate": {
+            "mean": 0.0875,
+            "n": 10,
+            "std": 0.1449377260910507
+          },
+          "false_alarm_rate": {
+            "mean": 0.03313015178556902,
+            "n": 10,
+            "std": 0.019125735375995483
+          },
+          "false_alarm_rate_forked": {
+            "mean": 0.0,
+            "n": 10,
+            "std": 0.0
+          },
+          "false_alarm_rate_root": {
+            "mean": 0.04166666666666667,
+            "n": 10,
+            "std": 0.02515384760593727
+          },
+          "process_precision": {
+            "mean": 0.13000000000000003,
+            "n": 10,
+            "std": 0.2110818693198342
+          },
+          "process_recall": {
+            "mean": 0.035,
+            "n": 10,
+            "std": 0.05797509043642029
+          }
+        },
+        "quality": {
+          "average_precision": {
+            "mean": 0.3233107287358697,
+            "n": 10,
+            "std": 0.050220921215997735
+          },
+          "average_precision_root": {
+            "mean": 0.1805384464069695,
+            "n": 10,
+            "std": 0.059291068562755955
+          },
+          "forked_indicator": {
+            "mean": 0.7047993821834183,
+            "n": 10,
+            "std": 0.021450199633862948
+          },
+          "overall": {
+            "mean": 0.6044951098230633,
+            "n": 10,
+            "std": 0.05358881965510929
+          },
+          "within_forked": {
+            "mean": 0.6825993329282803,
+            "n": 10,
+            "std": 0.1163273046354694
+          },
+          "within_root": {
+            "mean": 0.575,
+            "n": 10,
+            "std": 0.10390128231186266
+          }
+        },
+        "templates": {
+          "credential_harvest": {
+            "mean": 0.7078597746684355,
+            "n": 10,
+            "std": 0.1701550611505962
+          },
+          "phishing_dropper": {
+            "mean": 0.5425021547902157,
+            "n": 10,
+            "std": 0.14807275371560477
+          },
+          "privesc_tamper": {
+            "mean": 0.719708142063284,
+            "n": 10,
+            "std": 0.07038067867778436
+          },
+          "webshell_exfil": {
+            "mean": 0.5168201443338994,
+            "n": 10,
+            "std": 0.06494914405132535
+          }
+        }
+      },
+      "both_rarity": {
+        "detected_templates": {
+          "credential_harvest": {
+            "mean": 0.95,
+            "n": 10,
+            "std": 0.15811388300841897
+          },
+          "phishing_dropper": {
+            "mean": 0.25,
+            "n": 10,
+            "std": 0.3535533905932738
+          },
+          "privesc_tamper": {
+            "mean": 0.7,
+            "n": 10,
+            "std": 0.4830458915396479
+          },
+          "webshell_exfil": {
+            "mean": 0.7,
+            "n": 10,
+            "std": 0.4830458915396479
+          }
+        },
+        "detection": {
+          "chain_detection_rate": {
+            "mean": 0.65,
+            "n": 10,
+            "std": 0.268741924943285
+          },
+          "false_alarm_rate": {
+            "mean": 0.03037187267455324,
+            "n": 10,
+            "std": 0.024009006141659323
+          },
+          "false_alarm_rate_forked": {
+            "mean": 0.008333333333333333,
+            "n": 10,
+            "std": 0.02635231383473649
+          },
+          "false_alarm_rate_root": {
+            "mean": 0.03666666666666667,
+            "n": 10,
+            "std": 0.03220305943597653
+          },
+          "process_precision": {
+            "mean": 0.7172222222222222,
+            "n": 10,
+            "std": 0.205082873275261
+          },
+          "process_recall": {
+            "mean": 0.25999999999999995,
+            "n": 10,
+            "std": 0.10749676997731396
+          }
+        },
+        "quality": {
+          "average_precision": {
+            "mean": 0.575749308546522,
+            "n": 10,
+            "std": 0.07837404208509902
+          },
+          "average_precision_root": {
+            "mean": 0.4061288064265103,
+            "n": 10,
+            "std": 0.11496946010252095
+          },
+          "forked_indicator": {
+            "mean": 0.7047993821834183,
+            "n": 10,
+            "std": 0.021450199633862948
+          },
+          "overall": {
+            "mean": 0.8104623154893706,
+            "n": 10,
+            "std": 0.026317581005405977
+          },
+          "within_forked": {
+            "mean": 0.9173178368902052,
+            "n": 10,
+            "std": 0.04450930000214789
+          },
+          "within_root": {
+            "mean": 0.7148958333333334,
+            "n": 10,
+            "std": 0.053865459719300735
+          }
+        },
+        "templates": {
+          "credential_harvest": {
+            "mean": 0.9867979753528278,
+            "n": 10,
+            "std": 0.012617435713227787
+          },
+          "phishing_dropper": {
+            "mean": 0.8591037870169245,
+            "n": 10,
+            "std": 0.045210313281938516
+          },
+          "privesc_tamper": {
+            "mean": 0.7221146695119504,
+            "n": 10,
+            "std": 0.07482269633049173
+          },
+          "webshell_exfil": {
+            "mean": 0.7913899366514183,
+            "n": 10,
+            "std": 0.04764962166365665
+          }
+        }
+      },
+      "both_rarity_flash": {
+        "detected_templates": {
+          "credential_harvest": {
+            "mean": 0.3,
+            "n": 10,
+            "std": 0.34960294939005054
+          },
+          "phishing_dropper": {
+            "mean": 0.16666666666666666,
+            "n": 10,
+            "std": 0.2939723678960656
+          },
+          "privesc_tamper": {
+            "mean": 0.05,
+            "n": 10,
+            "std": 0.15811388300841897
+          },
+          "webshell_exfil": {
+            "mean": 0.2833333333333333,
+            "n": 10,
+            "std": 0.45845957857283903
+          }
+        },
+        "detection": {
+          "chain_detection_rate": {
+            "mean": 0.19999999999999998,
+            "n": 10,
+            "std": 0.17873008824606013
+          },
+          "false_alarm_rate": {
+            "mean": 0.026219907539757635,
+            "n": 10,
+            "std": 0.017532734791046164
+          },
+          "false_alarm_rate_forked": {
+            "mean": 0.006060606060606061,
+            "n": 10,
+            "std": 0.019165319152535634
+          },
+          "false_alarm_rate_root": {
+            "mean": 0.03111111111111111,
+            "n": 10,
+            "std": 0.022253065015999707
+          },
+          "process_precision": {
+            "mean": 0.38480158730158726,
+            "n": 10,
+            "std": 0.33192530629814193
+          },
+          "process_recall": {
+            "mean": 0.08,
+            "n": 10,
+            "std": 0.07149203529842406
+          }
+        },
+        "quality": {
+          "average_precision": {
+            "mean": 0.4551009464896917,
+            "n": 10,
+            "std": 0.09576653294965065
+          },
+          "average_precision_root": {
+            "mean": 0.2922298320713382,
+            "n": 10,
+            "std": 0.1371194447317373
+          },
+          "forked_indicator": {
+            "mean": 0.7047993821834183,
+            "n": 10,
+            "std": 0.021450199633862948
+          },
+          "overall": {
+            "mean": 0.7668934197257176,
+            "n": 10,
+            "std": 0.038346014384989205
+          },
+          "within_forked": {
+            "mean": 0.8983164455752174,
+            "n": 10,
+            "std": 0.09696147080059662
+          },
+          "within_root": {
+            "mean": 0.6652777777777777,
+            "n": 10,
+            "std": 0.07028961009063929
+          }
+        },
+        "templates": {
+          "credential_harvest": {
+            "mean": 0.943218910171437,
+            "n": 10,
+            "std": 0.036003535691738475
+          },
+          "phishing_dropper": {
+            "mean": 0.8239526329344107,
+            "n": 10,
+            "std": 0.06341985202479165
+          },
+          "privesc_tamper": {
+            "mean": 0.682003776714623,
+            "n": 10,
+            "std": 0.0641034484588432
+          },
+          "webshell_exfil": {
+            "mean": 0.7359486860462123,
+            "n": 10,
+            "std": 0.06773690808598744
+          }
+        }
+      },
+      "distance": {
+        "detected_templates": {
+          "credential_harvest": {
+            "mean": 0.0,
+            "n": 10,
+            "std": 0.0
+          },
+          "phishing_dropper": {
+            "mean": 0.05,
+            "n": 10,
+            "std": 0.15811388300841897
+          },
+          "privesc_tamper": {
+            "mean": 0.2,
+            "n": 10,
+            "std": 0.42163702135578396
+          },
+          "webshell_exfil": {
+            "mean": 0.8,
+            "n": 10,
+            "std": 0.4216370213557839
+          }
+        },
+        "detection": {
+          "chain_detection_rate": {
+            "mean": 0.2625,
+            "n": 10,
+            "std": 0.03952847075210474
+          },
+          "false_alarm_rate": {
+            "mean": 0.03445690314338915,
+            "n": 10,
+            "std": 0.021407675923834964
+          },
+          "false_alarm_rate_forked": {
+            "mean": 0.017424242424242422,
+            "n": 10,
+            "std": 0.03677690249444631
+          },
+          "false_alarm_rate_root": {
+            "mean": 0.04,
+            "n": 10,
+            "std": 0.027442420078285488
+          },
+          "process_precision": {
+            "mean": 0.5252380952380953,
+            "n": 10,
+            "std": 0.26142861961622904
+          },
+          "process_recall": {
+            "mean": 0.10500000000000001,
+            "n": 10,
+            "std": 0.01581138830084189
+          }
+        },
+        "quality": {
+          "average_precision": {
+            "mean": 0.3634451944587413,
+            "n": 10,
+            "std": 0.0680433939303273
+          },
+          "average_precision_root": {
+            "mean": 0.18101534600642666,
+            "n": 10,
+            "std": 0.060501566036834355
+          },
+          "forked_indicator": {
+            "mean": 0.7047993821834183,
+            "n": 10,
+            "std": 0.021450199633862948
+          },
+          "overall": {
+            "mean": 0.633958093893138,
+            "n": 10,
+            "std": 0.05301184254550593
+          },
+          "within_forked": {
+            "mean": 0.6792019505835295,
+            "n": 10,
+            "std": 0.11009920337436276
+          },
+          "within_root": {
+            "mean": 0.5739583333333332,
+            "n": 10,
+            "std": 0.10431124226249866
+          }
+        },
+        "templates": {
+          "credential_harvest": {
+            "mean": 0.6865660225046532,
+            "n": 10,
+            "std": 0.18475473116212307
+          },
+          "phishing_dropper": {
+            "mean": 0.5954915107070563,
+            "n": 10,
+            "std": 0.12819320460368247
+          },
+          "privesc_tamper": {
+            "mean": 0.7494944156096954,
+            "n": 10,
+            "std": 0.06939008846637654
+          },
+          "webshell_exfil": {
+            "mean": 0.5393523791588235,
+            "n": 10,
+            "std": 0.0784804382181588
+          }
+        }
+      },
+      "flash": {
+        "detected_templates": {
+          "credential_harvest": {
+            "mean": 0.0,
+            "n": 10,
+            "std": 0.0
+          },
+          "phishing_dropper": {
+            "mean": 0.8333333333333334,
+            "n": 10,
+            "std": 0.3142696805273545
+          },
+          "privesc_tamper": {
+            "mean": 0.016666666666666666,
+            "n": 10,
+            "std": 0.05270462766947298
+          },
+          "webshell_exfil": {
+            "mean": 0.5166666666666667,
+            "n": 10,
+            "std": 0.4116363011742823
+          }
+        },
+        "detection": {
+          "chain_detection_rate": {
+            "mean": 0.3416666666666667,
+            "n": 10,
+            "std": 0.13999559075949058
+          },
+          "false_alarm_rate": {
+            "mean": 0.015460707071659705,
+            "n": 10,
+            "std": 0.015913462748258465
+          },
+          "false_alarm_rate_forked": {
+            "mean": 0.07890876180349866,
+            "n": 10,
+            "std": 0.08902764247191668
+          },
+          "false_alarm_rate_root": {
+            "mean": 0.0,
+            "n": 10,
+            "std": 0.0
+          },
+          "process_precision": {
+            "mean": 0.7623809523809524,
+            "n": 10,
+            "std": 0.279266657346003
+          },
+          "process_recall": {
+            "mean": 0.16333333333333333,
+            "n": 10,
+            "std": 0.06610877680286008
+          }
+        },
+        "quality": {
+          "average_precision": {
+            "mean": 0.5508490150733993,
+            "n": 10,
+            "std": 0.07448026039802108
+          },
+          "average_precision_root": {
+            "mean": 0.1495864130562403,
+            "n": 10,
+            "std": 0.06293818561111358
+          },
+          "forked_indicator": {
+            "mean": 0.7047993821834183,
+            "n": 10,
+            "std": 0.021450199633862948
+          },
+          "overall": {
+            "mean": 0.7074260150094148,
+            "n": 10,
+            "std": 0.03659114690225857
+          },
+          "within_forked": {
+            "mean": 0.7366973304473304,
+            "n": 10,
+            "std": 0.1370703571926045
+          },
+          "within_root": {
+            "mean": 0.4167361111111111,
+            "n": 10,
+            "std": 0.08559836516144896
+          }
+        },
+        "templates": {
+          "credential_harvest": {
+            "mean": 0.2199637742266113,
+            "n": 10,
+            "std": 0.13925835522122387
+          },
+          "phishing_dropper": {
+            "mean": 0.7487324092455838,
+            "n": 10,
+            "std": 0.03789550220663394
+          },
+          "privesc_tamper": {
+            "mean": 0.7779846857404479,
+            "n": 10,
+            "std": 0.058996712796698235
+          },
+          "webshell_exfil": {
+            "mean": 0.7580483636364809,
+            "n": 10,
+            "std": 0.06648442736428352
+          }
+        }
+      },
+      "rarity": {
+        "detected_templates": {
+          "credential_harvest": {
+            "mean": 0.85,
+            "n": 10,
+            "std": 0.24152294576982394
+          },
+          "phishing_dropper": {
+            "mean": 0.2,
+            "n": 10,
+            "std": 0.34960294939005054
+          },
+          "privesc_tamper": {
+            "mean": 0.8,
+            "n": 10,
+            "std": 0.42163702135578396
+          },
+          "webshell_exfil": {
+            "mean": 0.8,
+            "n": 10,
+            "std": 0.42163702135578396
+          }
+        },
+        "detection": {
+          "chain_detection_rate": {
+            "mean": 0.6625,
+            "n": 10,
+            "std": 0.2766992952647332
+          },
+          "false_alarm_rate": {
+            "mean": 0.023612662483970502,
+            "n": 10,
+            "std": 0.022635105594004796
+          },
+          "false_alarm_rate_forked": {
+            "mean": 0.016666666666666666,
+            "n": 10,
+            "std": 0.05270462766947298
+          },
+          "false_alarm_rate_root": {
+            "mean": 0.026666666666666665,
+            "n": 10,
+            "std": 0.028544961285922505
+          },
+          "process_precision": {
+            "mean": 0.7523018648018647,
+            "n": 10,
+            "std": 0.21314077939196624
+          },
+          "process_recall": {
+            "mean": 0.28500000000000003,
+            "n": 10,
+            "std": 0.1292069829554287
+          }
+        },
+        "quality": {
+          "average_precision": {
+            "mean": 0.5968474393213573,
+            "n": 10,
+            "std": 0.08024421793849068
+          },
+          "average_precision_root": {
+            "mean": 0.40717205145332463,
+            "n": 10,
+            "std": 0.11495353871763817
+          },
+          "forked_indicator": {
+            "mean": 0.7047993821834183,
+            "n": 10,
+            "std": 0.021450199633862948
+          },
+          "overall": {
+            "mean": 0.8113407581813487,
+            "n": 10,
+            "std": 0.026530142294061036
+          },
+          "within_forked": {
+            "mean": 0.9120102972076657,
+            "n": 10,
+            "std": 0.04939094146780356
+          },
+          "within_root": {
+            "mean": 0.7147916666666667,
+            "n": 10,
+            "std": 0.05374165525232045
+          }
+        },
+        "templates": {
+          "credential_harvest": {
+            "mean": 0.9867979753528278,
+            "n": 10,
+            "std": 0.012617435713227787
+          },
+          "phishing_dropper": {
+            "mean": 0.8640130767224594,
+            "n": 10,
+            "std": 0.03564564797423425
+          },
+          "privesc_tamper": {
+            "mean": 0.7068813191598249,
+            "n": 10,
+            "std": 0.0811479815882969
+          },
+          "webshell_exfil": {
+            "mean": 0.8046421396046022,
+            "n": 10,
+            "std": 0.051962740324192076
+          }
+        }
+      },
+      "root_rarity_forked_flash": {
+        "detected_templates": {
+          "credential_harvest": {
+            "mean": 0.95,
+            "n": 10,
+            "std": 0.15811388300841897
+          },
+          "phishing_dropper": {
+            "mean": 0.3,
+            "n": 10,
+            "std": 0.35832256659104667
+          },
+          "privesc_tamper": {
+            "mean": 0.0,
+            "n": 10,
+            "std": 0.0
+          },
+          "webshell_exfil": {
+            "mean": 0.05,
+            "n": 10,
+            "std": 0.15811388300841897
+          }
+        },
+        "detection": {
+          "chain_detection_rate": {
+            "mean": 0.325,
+            "n": 10,
+            "std": 0.1269903272295829
+          },
+          "false_alarm_rate": {
+            "mean": 0.03320833589834041,
+            "n": 10,
+            "std": 0.02258593095348594
+          },
+          "false_alarm_rate_forked": {
+            "mean": 0.02727272727272727,
+            "n": 10,
+            "std": 0.08624393618641034
+          },
+          "false_alarm_rate_root": {
+            "mean": 0.03666666666666667,
+            "n": 10,
+            "std": 0.03220305943597653
+          },
+          "process_precision": {
+            "mean": 0.5431746031746031,
+            "n": 10,
+            "std": 0.21064322047844145
+          },
+          "process_recall": {
+            "mean": 0.13666666666666666,
+            "n": 10,
+            "std": 0.06564024661218634
+          }
+        },
+        "quality": {
+          "average_precision": {
+            "mean": 0.39746051295879775,
+            "n": 10,
+            "std": 0.09159265770815199
+          },
+          "average_precision_root": {
+            "mean": 0.4061288064265103,
+            "n": 10,
+            "std": 0.11496946010252095
+          },
+          "forked_indicator": {
+            "mean": 0.7047993821834183,
+            "n": 10,
+            "std": 0.021450199633862948
+          },
+          "overall": {
+            "mean": 0.659296516768159,
+            "n": 10,
+            "std": 0.0867240665470231
+          },
+          "within_forked": {
+            "mean": 0.7343200567707147,
+            "n": 10,
+            "std": 0.1380220271522404
+          },
+          "within_root": {
+            "mean": 0.7148958333333334,
+            "n": 10,
+            "std": 0.053865459719300735
+          }
+        },
+        "templates": {
+          "credential_harvest": {
+            "mean": 0.9881868642417168,
+            "n": 10,
+            "std": 0.013280431320966329
+          },
+          "phishing_dropper": {
+            "mean": 0.8159336758435695,
+            "n": 10,
+            "std": 0.1215027198776078
+          },
+          "privesc_tamper": {
+            "mean": 0.5113095937567828,
+            "n": 10,
+            "std": 0.12272813195809448
+          },
+          "webshell_exfil": {
+            "mean": 0.5410161648796058,
+            "n": 10,
+            "std": 0.09516606955233824
+          }
+        }
+      },
+      "selected": {
+        "detected_templates": {
+          "credential_harvest": {
+            "mean": 0.95,
+            "n": 10,
+            "std": 0.15811388300841897
+          },
+          "phishing_dropper": {
+            "mean": 0.2833333333333333,
+            "n": 10,
+            "std": 0.3429177636002437
+          },
+          "privesc_tamper": {
+            "mean": 0.0,
+            "n": 10,
+            "std": 0.0
+          },
+          "webshell_exfil": {
+            "mean": 0.2833333333333333,
+            "n": 10,
+            "std": 0.45845957857283903
+          }
+        },
+        "detection": {
+          "chain_detection_rate": {
+            "mean": 0.37916666666666665,
+            "n": 10,
+            "std": 0.1826270063730721
+          },
+          "false_alarm_rate": {
+            "mean": 0.02992195092181459,
+            "n": 10,
+            "std": 0.023496166674784682
+          },
+          "false_alarm_rate_forked": {
+            "mean": 0.006060606060606061,
+            "n": 10,
+            "std": 0.019165319152535634
+          },
+          "false_alarm_rate_root": {
+            "mean": 0.03666666666666667,
+            "n": 10,
+            "std": 0.03220305943597653
+          },
+          "process_precision": {
+            "mean": 0.6030555555555555,
+            "n": 10,
+            "std": 0.2155674036596492
+          },
+          "process_recall": {
+            "mean": 0.15666666666666668,
+            "n": 10,
+            "std": 0.0850562631511317
+          }
+        },
+        "quality": {
+          "average_precision": {
+            "mean": 0.4987536844361726,
+            "n": 10,
+            "std": 0.09349650822753273
+          },
+          "average_precision_root": {
+            "mean": 0.4061288064265103,
+            "n": 10,
+            "std": 0.11496946010252095
+          },
+          "forked_indicator": {
+            "mean": 0.7047993821834183,
+            "n": 10,
+            "std": 0.021450199633862948
+          },
+          "overall": {
+            "mean": 0.7795704276641375,
+            "n": 10,
+            "std": 0.046346201828627795
+          },
+          "within_forked": {
+            "mean": 0.8983164455752174,
+            "n": 10,
+            "std": 0.09696147080059662
+          },
+          "within_root": {
+            "mean": 0.7148958333333334,
+            "n": 10,
+            "std": 0.053865459719300735
+          }
+        },
+        "templates": {
+          "credential_harvest": {
+            "mean": 0.9881868642417168,
+            "n": 10,
+            "std": 0.013280431320966329
+          },
+          "phishing_dropper": {
+            "mean": 0.8577237386148905,
+            "n": 10,
+            "std": 0.07814524193182694
+          },
+          "privesc_tamper": {
+            "mean": 0.6687598551163652,
+            "n": 10,
+            "std": 0.08551570527737157
+          },
+          "webshell_exfil": {
+            "mean": 0.7426888770686303,
+            "n": 10,
+            "std": 0.05497090217569626
+          }
+        }
+      }
+    }
+  }
+}

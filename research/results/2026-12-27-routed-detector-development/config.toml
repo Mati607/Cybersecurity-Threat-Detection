@@ -1,0 +1,96 @@
+# Choosing how to combine the component scores (milestone M5), on seeds that
+# earlier experiments used. The confirmatory run is configs/routed_detector.toml.
+# Selection rule, fixed before this run: highest mean average precision over
+# all test processes among the ten combinations below, on clean training
+# windows. The 2026-12-25 rule looked only at processes without a recorded
+# parent and chose a remedy that cost average precision overall.
+# All values are synthetic.
+
+seeds = [0, 1, 2, 3, 4, 5]
+classifier_seeds = [0, 1, 2]
+output_root = "research/results"
+slug = "routed-detector-development"
+neighbours = 5
+folds = 5
+quantile = 0.95
+
+[base]
+train_sessions = 150
+test_sessions = 60
+test_attacks = 8
+benign_noise_rate = 0.05
+camouflage = "full"
+
+[settings.clean]
+
+[detector.embedding]
+vector_size = 30
+window = 5
+epochs = 5
+
+[detector.classifier]
+hidden = 32
+dropout = 0.5
+epochs = 100
+normalize_output = false
+double_softmax = false
+
+[conditions.flash]
+raw = "flash"
+[conditions.distance]
+raw = "distance"
+[conditions.rarity]
+raw = "rarity"
+
+[conditions.root_rarity_forked_flash]
+root = ["rarity"]
+forked = ["flash"]
+[conditions.root_distance_forked_flash]
+root = ["distance"]
+forked = ["flash"]
+[conditions.both_rarity]
+root = ["rarity"]
+forked = ["rarity"]
+[conditions.both_distance]
+root = ["distance"]
+forked = ["distance"]
+[conditions.root_rarity_forked_rarity_flash]
+root = ["rarity"]
+forked = ["rarity", "flash"]
+
+[conditions.root_rarity_forked_flash_empirical]
+root = ["rarity"]
+forked = ["flash"]
+tail = "empirical"
+[conditions.root_distance_forked_flash_empirical]
+root = ["distance"]
+forked = ["flash"]
+tail = "empirical"
+[conditions.both_rarity_empirical]
+root = ["rarity"]
+forked = ["rarity"]
+tail = "empirical"
+[conditions.both_distance_empirical]
+root = ["distance"]
+forked = ["distance"]
+tail = "empirical"
+[conditions.root_rarity_forked_rarity_flash_empirical]
+root = ["rarity"]
+forked = ["rarity", "flash"]
+tail = "empirical"
+
+[selection]
+setting = "clean"
+field = "quality.average_precision"
+candidates = [
+    "root_rarity_forked_flash",
+    "root_distance_forked_flash",
+    "both_rarity",
+    "both_distance",
+    "root_rarity_forked_rarity_flash",
+    "root_rarity_forked_flash_empirical",
+    "root_distance_forked_flash_empirical",
+    "both_rarity_empirical",
+    "both_distance_empirical",
+    "root_rarity_forked_rarity_flash_empirical",
+]

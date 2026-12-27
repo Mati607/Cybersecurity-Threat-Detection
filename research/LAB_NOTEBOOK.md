@@ -832,3 +832,63 @@ Held-out window, 5% contamination (two contaminated trees), ten seeds:
 - The calibration folds share an embedding fitted on the whole training window, which is slightly favourable to every condition alike.
 
 **Next step.** Test whether the node-type objective is the limit: score roots by how unusual their tokens or features are among training processes (for example token rarity for roots combined with the classifier for forked processes, on a common calibrated scale), on seeds from 50. PGExplainer remains to be ported.
+
+## 2026-12-27 — Scoring processes without a recorded parent by unusualness, on one scale with the rest
+
+**Question.** On 2026-12-25 training changes did not repair the detector for processes without a recorded parent (roots). Does it help to ask a different question about them, namely how unusual they are among training processes? If so, is the node-type objective to blame, or the features? And does the repaired detector survive attack activity in the training window?
+
+**Built.**
+- `NeighbourDistanceDetector` (`xpids/detectors/distance.py`): mean distance to the five nearest training processes in FLASH's own node features. It shares the features with the classifier and changes only the objective.
+- `TailScale` and `RoutedDetector` (`xpids/detectors/routed.py`): each stratum (roots, forked processes) is scored by its own component or sum of components. A score becomes the surprisal `-log p` of its upper-tail fraction among cross-fitted training scores of the same stratum, with an exponential fitted to the upper 20%. The form is that of a conformal p-value (Bates et al., doi:10.1214/22-aos2244), without its guarantee, because training and new processes are not scored by the same fit. Routed scores are thresholded at `-log(0.05)`, single components at the harness's out-of-fold 95% quantile.
+- `cross_fitted_scores` (`xpids/detectors/crossfit.py`), moved out of the evaluation harness so that detectors can use it; the harness calls it.
+- `experiments/routed_detector.py` with a development, a confirmatory and a contaminated configuration.
+
+**Protocol.** Ten combinations (five routes, with an empirical or an exponential tail) were compared on seeds 0 to 5. The selection rule was fixed before that run: highest mean average precision over all processes. It chose token rarity for roots and the sum of token rarity and the classifier for forked processes, with the exponential tail (0.801; the next best was token rarity for both strata at 0.747). Five two-sided tests were then declared for the new seeds 50 to 59, with Holm adjustment, and a secondary family of six was adjusted separately. A second run repeats the same seeds with a contamination rate of 0.05 and has its own family of eight. Fully camouflaged setting, convex output layer, three classifier seeds per benchmark, shared token embedding.
+
+**Commands.**
+```
+/usr/bin/time -l light python -m experiments.routed_detector --config configs/routed_detector_development.toml
+/usr/bin/time -l light python -m experiments.routed_detector --config configs/routed_detector.toml
+/usr/bin/time -l light python -m experiments.routed_detector --config configs/routed_detector_contaminated.toml
+```
+26 s, 43 s and 46 s, each at most 155 MB and one thread, at most two at a time; load average 1.5 and 79% of memory free beforehand. The development run was executed once (27 s) before the other two configurations were written and repeated from the committed code with identical metrics.
+
+**Results: declared tests on clean windows** ([metrics.json](results/2026-12-27-routed-detector/metrics.json)). Synthetic benchmark, ten seeds. "Combination" is the selected one.
+
+| Primary comparison | Difference | Seeds higher / lower | p | Holm p |
+|---|---|---|---|---|
+| combination − classifier, average precision | 0.145 | 10 / 0 | 0.002 | 0.010 |
+| combination − classifier, ROC AUC | 0.129 | 10 / 0 | 0.002 | 0.010 |
+| combination − token rarity, average precision | 0.083 | 10 / 0 | 0.002 | 0.010 |
+| combination − token rarity, ROC AUC | 0.025 | 10 / 0 | 0.002 | 0.010 |
+| distance − classifier, ROC AUC within roots | 0.032 | 6 / 4 | 0.424 | 0.424 |
+
+**Results: main conditions** ([clean](results/2026-12-27-routed-detector/summary.csv), [contaminated](results/2026-12-27-routed-detector-contaminated/summary.csv)). Mean ± sample standard deviation over seeds 50 to 59.
+
+| Training window, condition | ROC AUC | Within forked | Within roots | Average precision | Chain detection | False-alarm rate |
+|---|---|---|---|---|---|---|
+| clean, classifier alone | 0.759 ± 0.033 | 0.866 ± 0.082 | 0.531 ± 0.089 | 0.659 ± 0.035 | 0.633 ± 0.085 | 0.036 ± 0.023 |
+| clean, distance alone | 0.730 ± 0.060 | 0.849 ± 0.111 | 0.562 ± 0.100 | 0.522 ± 0.039 | 0.588 ± 0.145 | 0.029 ± 0.029 |
+| clean, token rarity alone | 0.863 ± 0.034 | 0.941 ± 0.040 | 0.788 ± 0.075 | 0.722 ± 0.054 | 0.863 ± 0.092 | 0.037 ± 0.023 |
+| clean, rarity for roots, classifier for forked | 0.814 ± 0.043 | 0.867 ± 0.083 | 0.787 ± 0.076 | 0.676 ± 0.080 | 0.708 ± 0.118 | 0.040 ± 0.027 |
+| clean, rarity + classifier for both strata | 0.884 ± 0.032 | 0.958 ± 0.023 | 0.774 ± 0.077 | 0.784 ± 0.053 | 0.900 ± 0.115 | 0.032 ± 0.020 |
+| clean, combination | 0.888 ± 0.034 | 0.958 ± 0.023 | 0.787 ± 0.076 | 0.805 ± 0.042 | 0.988 ± 0.040 | 0.040 ± 0.025 |
+| contaminated, classifier alone | 0.707 ± 0.037 | 0.737 ± 0.137 | 0.417 ± 0.086 | 0.551 ± 0.074 | 0.342 ± 0.140 | 0.015 ± 0.016 |
+| contaminated, token rarity alone | 0.811 ± 0.027 | 0.912 ± 0.049 | 0.715 ± 0.054 | 0.597 ± 0.080 | 0.662 ± 0.277 | 0.024 ± 0.023 |
+| contaminated, token rarity for both strata | 0.810 ± 0.026 | 0.917 ± 0.045 | 0.715 ± 0.054 | 0.576 ± 0.078 | 0.650 ± 0.269 | 0.030 ± 0.024 |
+| contaminated, combination | 0.780 ± 0.046 | 0.898 ± 0.097 | 0.715 ± 0.054 | 0.499 ± 0.093 | 0.379 ± 0.183 | 0.030 ± 0.023 |
+
+- **On clean windows the combination is better than either part.** All four comparisons hold on every seed. Against the classifier it also detects more attack chains (+0.354, adjusted p = 0.012) at a similar false-alarm rate (+0.003, adjusted p = 1). Against token rarity the gain in chain detection (+0.125) is not significant after adjustment (p = 0.0625). `credential_harvest`, which the classifier never detects, is detected on every seed, but token rarity alone does that too.
+- **The gain has two sources.** Replacing the classifier for roots only raises ROC AUC within roots from 0.531 to 0.787, but its average precision (0.676) stays 0.129 below the full combination (adjusted p = 0.012). The rest comes from adding token rarity to the classifier for forked processes.
+- **Treating roots separately adds little beyond the sum.** Adding both scores in both strata reaches average precision 0.784 against 0.805 (six seeds higher, four lower, adjusted p = 1).
+- **The objective alone does not explain the blind spot.** Asking the unusualness question of the same node features does not rank roots better than the classifier. Token counts do. So what separates these processes is not visible, at least to a nearest-neighbour distance, once a node's token vectors have been averaged.
+- **With contaminated training windows the advantage is gone.** The combination falls below token rarity in average precision (-0.098, one seed higher and nine lower, adjusted p = 0.031) and in chain detection (-0.283, adjusted p = 0.047), and is not better than the classifier in average precision (-0.052, adjusted p = 0.297). It keeps only a gain in ROC AUC over the classifier (+0.072, adjusted p = 0.031).
+
+**Interpretation and caveats.**
+- Under contamination the combination still ranks well within each stratum (0.898 and 0.715, against 0.912 and 0.715 for token rarity). The loss is therefore mostly in comparing the strata. A likely cause, not tested here, is the scale: there are only 17 to 55 forked training processes per clean window, contamination adds 6 to 8 more, and attack processes in the upper tail stretch the exponential, which shrinks every surprisal of that stratum.
+- Token rarity is favoured by this benchmark. Attacks touch sensitive files and perform actions that benign training processes rarely do, even under full camouflage; the variant that removes this cue is still open (M1). The size of these gains should not be expected elsewhere.
+- One distance (five neighbours, standardised features) was tried. Another density model on the same features could do better.
+- The combination was chosen among ten on six seeds, but the reported values come from other seeds and did not shrink (average precision 0.801 in development, 0.805 here).
+- The contaminated run uses the same seeds as the clean one, so the two are not independent. Seeds 50 to 59 are now used.
+
+**Next step.** Make the scale robust to a few attack processes in the training window (for example a tail estimated from trimmed scores), chosen on seeds 0 to 5 with contamination and tested on seeds from 60. Then combine it with the cleaning of M6. PGExplainer remains to be ported.
