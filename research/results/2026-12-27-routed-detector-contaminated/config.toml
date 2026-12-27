@@ -1,0 +1,103 @@
+# configs/routed_detector.toml with attack activity left inside the training
+# window, at the rate the cleaning experiments (M6) use, on the same benchmark
+# seeds. Token rarity counts training tokens, so contamination could remove
+# what the combination gains from it. One family of tests, secondary to the
+# primary tests on clean windows, Holm-adjusted together and fixed before the
+# run. All values are synthetic.
+
+seeds = [50, 51, 52, 53, 54, 55, 56, 57, 58, 59]
+classifier_seeds = [0, 1, 2]
+output_root = "research/results"
+slug = "routed-detector-contaminated"
+neighbours = 5
+folds = 5
+quantile = 0.95
+
+[base]
+train_sessions = 150
+test_sessions = 60
+test_attacks = 8
+benign_noise_rate = 0.05
+camouflage = "full"
+
+[settings.contaminated]
+contamination_rate = 0.05
+
+[detector.embedding]
+vector_size = 30
+window = 5
+epochs = 5
+
+[detector.classifier]
+hidden = 32
+dropout = 0.5
+epochs = 100
+normalize_output = false
+double_softmax = false
+
+[conditions.flash]
+raw = "flash"
+[conditions.distance]
+raw = "distance"
+[conditions.rarity]
+raw = "rarity"
+
+# The combination selected on seeds 0-5.
+[conditions.selected]
+root = ["rarity"]
+forked = ["rarity", "flash"]
+
+# Ablations: the classifier alone for forked processes, no classifier, and
+# the same sum for both strata.
+[conditions.root_rarity_forked_flash]
+root = ["rarity"]
+forked = ["flash"]
+[conditions.both_rarity]
+root = ["rarity"]
+forked = ["rarity"]
+[conditions.both_distance]
+root = ["distance"]
+forked = ["distance"]
+[conditions.both_rarity_flash]
+root = ["rarity", "flash"]
+forked = ["rarity", "flash"]
+
+[secondary.over_flash_average_precision]
+setting = "contaminated"
+first = "selected.quality.average_precision"
+second = "flash.quality.average_precision"
+
+[secondary.over_flash_roc_auc]
+setting = "contaminated"
+first = "selected.quality.overall"
+second = "flash.quality.overall"
+
+[secondary.over_rarity_average_precision]
+setting = "contaminated"
+first = "selected.quality.average_precision"
+second = "rarity.quality.average_precision"
+
+[secondary.over_rarity_roc_auc]
+setting = "contaminated"
+first = "selected.quality.overall"
+second = "rarity.quality.overall"
+
+[secondary.chains_over_flash]
+setting = "contaminated"
+first = "selected.detection.chain_detection_rate"
+second = "flash.detection.chain_detection_rate"
+
+[secondary.chains_over_rarity]
+setting = "contaminated"
+first = "selected.detection.chain_detection_rate"
+second = "rarity.detection.chain_detection_rate"
+
+[secondary.false_alarms_over_flash]
+setting = "contaminated"
+first = "selected.detection.false_alarm_rate"
+second = "flash.detection.false_alarm_rate"
+
+[secondary.false_alarms_over_rarity]
+setting = "contaminated"
+first = "selected.detection.false_alarm_rate"
+second = "rarity.detection.false_alarm_rate"

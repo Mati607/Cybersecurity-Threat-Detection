@@ -1,0 +1,35 @@
+\section{Scoring Processes Without a Recorded Parent by Unusualness}
+\label{sec:routed-detector}
+
+\paragraph{Design.} Section~\ref{sec:root-processes} left open whether the detector fails on roots because of its features or because of its question: whether a node looks like its own type. We keep the node features and replace the question with the mean distance to the five nearest training processes (\emph{distance}), and we also use token rarity, which needs no learned features. Roots and forked processes may be scored by different components. To compare them, a score $s$ becomes the surprisal $-\log p(s)$, where $p(s)$ is the fraction of training processes of the same group that score at least $s$, with an exponential fitted to the upper $20\%$. Training scores are cross-fitted. This has the form of a conformal p-value~\cite{bates2023conformal}, but not its guarantee, because training and new processes are scored by different fits. A process is flagged when $p < 0.05$.
+
+\paragraph{Protocol.} Ten combinations were compared on six seeds that earlier sections had used. The rule fixed in advance, highest average precision over all processes, selected token rarity for roots and the summed surprisals of token rarity and the classifier for forked processes. Five comparisons were then declared for ten fresh seeds, with Holm adjustment (\texttt{research/results/2026-12-27-routed-detector}). A second run on the same seeds leaves attack activity in the training window at a rate of $0.05$ (\texttt{research/results/2026-12-27-routed-detector-contaminated}).
+
+\paragraph{Clean training windows.} The combination exceeds the classifier by $0.145$ in average precision and $0.129$ in ROC AUC, and token rarity by $0.083$ and $0.025$. All four differences hold on all ten seeds (adjusted $p = 0.010$ each). It detects $98.8\%$ of the attack chains, against $63.3\%$ for the classifier (adjusted $p = 0.012$ in a secondary family) and $86.3\%$ for token rarity (adjusted $p = 0.0625$), at similar false-alarm rates (Table~\ref{tab:routed-detector}). Summing both scores for roots as well gives nearly the same average precision ($0.784$ against $0.805$, adjusted $p = 1$), so most of the gain comes from combining the scores and not from treating roots separately.
+
+\paragraph{The objective is not the whole explanation.} Within roots, distance in the classifier's own features reaches ROC AUC $0.562$ against $0.531$ for the classifier ($p = 0.424$), and token rarity $0.788$. Changing the question without changing the features does not help, at least with this distance. Averaging a node's token vectors may hide the few unusual tokens that token rarity counts.
+
+\paragraph{Contaminated training windows.} The advantage does not survive contamination. The combination falls below token rarity by $0.098$ in average precision (adjusted $p = 0.031$) and by $0.283$ in chain detection (adjusted $p = 0.047$). It still ranks processes well within each group, so the loss lies mostly in the common scale. A likely reason, not tested here, is that the upper tail of the forked group is estimated from a few dozen training processes, some of which now belong to attacks. Token rarity is also favoured by this benchmark, where attacks touch files and perform actions that are rare in benign training data.
+
+\begin{table}[t]
+\centering
+\caption{Scores for processes with and without a recorded parent, synthetic benchmark (full camouflage, convex output layer), mean $\pm$ sample standard deviation over ten seeds. The combination was selected on other seeds, with clean training windows.}
+\label{tab:routed-detector}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Condition & ROC AUC & Within roots & Average precision & Chain detection \\
+\midrule
+\multicolumn{5}{l}{\emph{Clean training window}} \\
+Classifier & $0.759 \pm 0.033$ & $0.531 \pm 0.089$ & $0.659 \pm 0.035$ & $0.633 \pm 0.085$ \\
+Distance & $0.730 \pm 0.060$ & $0.562 \pm 0.100$ & $0.522 \pm 0.039$ & $0.588 \pm 0.145$ \\
+Token rarity & $0.863 \pm 0.034$ & $0.788 \pm 0.075$ & $0.722 \pm 0.054$ & $0.863 \pm 0.092$ \\
+Combination & $0.888 \pm 0.034$ & $0.787 \pm 0.076$ & $0.805 \pm 0.042$ & $0.988 \pm 0.040$ \\
+\midrule
+\multicolumn{5}{l}{\emph{Contaminated training window}} \\
+Classifier & $0.707 \pm 0.037$ & $0.417 \pm 0.086$ & $0.551 \pm 0.074$ & $0.342 \pm 0.140$ \\
+Token rarity & $0.811 \pm 0.027$ & $0.715 \pm 0.054$ & $0.597 \pm 0.080$ & $0.662 \pm 0.277$ \\
+Combination & $0.780 \pm 0.046$ & $0.715 \pm 0.054$ & $0.499 \pm 0.093$ & $0.379 \pm 0.183$ \\
+\bottomrule
+\end{tabular}
+\end{table}
