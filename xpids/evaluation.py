@@ -18,15 +18,12 @@ what to compare.
 from __future__ import annotations
 
 import math
-import random
 from dataclasses import asdict, dataclass, field
-from typing import Callable, Dict, List, Sequence
+from typing import Dict, List, Sequence
 
-from xpids.detectors.base import NodeDetector
+from xpids.detectors.crossfit import DetectorFactory, cross_fitted_scores
 from xpids.synth.generator import Benchmark
 from xpids.truth import Split
-
-DetectorFactory = Callable[[], NodeDetector]
 
 
 @dataclass(frozen=True)
@@ -135,26 +132,8 @@ def training_processes(bench: Benchmark) -> List[str]:
 
 
 def out_of_fold_scores(factory: DetectorFactory, bench: Benchmark, folds: int, seed: int) -> Dict[str, float]:
-    """Score every training process with a detector fitted without that process's fold.
-
-    Processes are shuffled with ``seed`` and dealt into ``folds`` folds. For
-    each fold, the detector is fitted on the training graph without the
-    events the fold's processes performed, using the observed (possibly
-    noisy) labels, and scores the fold's processes in the full training graph.
-    """
-    if folds < 2:
-        raise ValueError("need at least two folds")
-    processes = training_processes(bench)
-    random.Random(seed).shuffle(processes)
-    observed = dict(zip(bench.train.node_order(), bench.observed_train_labels()))
-    held_out_scores: Dict[str, float] = {}
-    for fold in range(folds):
-        held_out = processes[fold::folds]
-        fit_graph = bench.train.without_actors(held_out)
-        labels = [observed[u] for u in fit_graph.node_order()]
-        scores = factory().fit(fit_graph, labels).score_by_node(bench.train)
-        held_out_scores.update({u: scores[u] for u in held_out})
-    return held_out_scores
+    """:func:`~xpids.detectors.crossfit.cross_fitted_scores` of the training window with its observed labels."""
+    return cross_fitted_scores(factory, bench.train, bench.observed_train_labels(), folds, seed)
 
 
 def calibrate_threshold(factory: DetectorFactory, bench: Benchmark, folds: int = 5,
