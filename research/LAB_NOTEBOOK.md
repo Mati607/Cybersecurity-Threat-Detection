@@ -892,3 +892,77 @@ Held-out window, 5% contamination (two contaminated trees), ten seeds:
 - The contaminated run uses the same seeds as the clean one, so the two are not independent. Seeds 50 to 59 are now used.
 
 **Next step.** Make the scale robust to a few attack processes in the training window (for example a tail estimated from trimmed scores), chosen on seeds 0 to 5 with contamination and tested on seeds from 60. Then combine it with the cleaning of M6. PGExplainer remains to be ported.
+
+## 2026-12-28 — Calibrating on a training window that holds attacks
+
+**Question.** On 2026-12-27 the calibrated combination of token rarity and the classifier was better than either part on clean training windows and worse than token rarity alone once 5% of the training processes were attack activity. The suspected cause was the scale: a few attack processes among the few forked training processes stretch its upper tail. Is that the cause, and does a scale that tolerates them repair the detector without a label?
+
+**Built.**
+- `ReferenceRule` (`xpids/detectors/reference.py`): which training scores a scale is fitted on: all, all but a top fraction, or all but the scores more than a cut above the median in scaled median absolute deviations. The robust centre and scale moved from `xpids/stopping.py` to `xpids/robust.py`.
+- `ScaleScope` (`xpids/detectors/routed.py`): one scale per stratum (roots, forked processes) as before, or one for the whole window. `RoutedDetector.calibrate` can leave out named processes, which gives a reference that knows the planted contamination.
+- `ReferenceComposition` (`xpids/detectors/composition.py`): how much contamination and how many benign processes a rule dropped, and the score needed to be flagged.
+- `experiments/contamination_tolerance.py` with a development, a confirmatory and a rate configuration. It separates the two places where contamination acts: the scale, and the fitting of the detectors.
+
+**Protocol.** A prototype on seeds 0 to 5 compared most of the settings below. The development grid was then written down (two routes, two scopes, five rules) with its selection rule: highest average precision, averaged over clean windows and windows with a contamination rate of 0.05. It chose the simplest setting: token rarity plus classifier for every process, one scale for the window, no score dropped (0.750; the next best was the same with the top 10% trimmed, 0.730; the combination of 2026-12-27 reached 0.657). Five two-sided primary tests, a secondary family of eight, and a separate family of three for other contamination rates were committed before any of the new seeds 60 to 69 was run. Fully camouflaged setting, convex output layer, three classifier seeds per benchmark.
+
+**Commands.**
+```
+/usr/bin/time -l light python -m experiments.contamination_tolerance --config configs/contamination_tolerance_development.toml
+/usr/bin/time -l light python -m experiments.contamination_tolerance --config configs/contamination_tolerance.toml
+/usr/bin/time -l light python -m experiments.contamination_tolerance --config configs/contamination_tolerance_rates.toml
+```
+81 s, 127 s and 141 s, each at most 90 MB; the last two ran at the same time with one thread each. The prototype took another 47 s. Load average 1.9 and 78% of memory free before the confirmatory runs.
+
+**Results: declared tests** ([metrics.json](results/2026-12-28-contamination-tolerance/metrics.json)). Synthetic benchmark, average precision over all processes, ten seeds. "Previous" is the combination of 2026-12-27, "selected" the one chosen today.
+
+| Primary comparison | Difference | Seeds higher / lower | p | Holm p |
+|---|---|---|---|---|
+| contaminated: selected − token rarity | 0.079 | 8 / 2 | 0.029 | 0.059 |
+| contaminated: selected − previous | 0.172 | 10 / 0 | 0.002 | 0.010 |
+| clean: selected − token rarity | 0.101 | 10 / 0 | 0.002 | 0.010 |
+| clean: selected − previous | 0.014 | 6 / 4 | 0.146 | 0.146 |
+| contaminated: previous with contamination left out of the scale − previous | 0.124 | 10 / 0 | 0.002 | 0.010 |
+
+**Results: conditions** ([summary.csv](results/2026-12-28-contamination-tolerance/summary.csv)). Mean ± sample standard deviation over seeds 60 to 69. The last five rows use the ground truth and are references, not methods.
+
+| Training window, condition | Average precision | ROC AUC | Chain detection | False-alarm rate |
+|---|---|---|---|---|
+| clean, classifier | 0.652 ± 0.055 | 0.744 ± 0.039 | 0.608 ± 0.125 | 0.030 ± 0.022 |
+| clean, token rarity | 0.678 ± 0.083 | 0.832 ± 0.025 | 0.875 ± 0.083 | 0.058 ± 0.029 |
+| clean, previous | 0.765 ± 0.051 | 0.859 ± 0.023 | 1.000 ± 0.000 | 0.046 ± 0.027 |
+| clean, selected | 0.779 ± 0.035 | 0.850 ± 0.030 | 0.954 ± 0.082 | 0.034 ± 0.022 |
+| contaminated, classifier | 0.532 ± 0.098 | 0.714 ± 0.057 | 0.425 ± 0.096 | 0.020 ± 0.015 |
+| contaminated, token rarity | 0.607 ± 0.101 | 0.792 ± 0.042 | 0.713 ± 0.119 | 0.029 ± 0.030 |
+| contaminated, previous | 0.514 ± 0.092 | 0.770 ± 0.051 | 0.367 ± 0.133 | 0.031 ± 0.028 |
+| contaminated, previous with a shared scale | 0.638 ± 0.107 | 0.814 ± 0.042 | 0.812 ± 0.128 | 0.039 ± 0.027 |
+| contaminated, previous with outliers beyond 2 dropped | 0.619 ± 0.097 | 0.802 ± 0.047 | 0.963 ± 0.080 | 0.101 ± 0.059 |
+| contaminated, selected | 0.686 ± 0.095 | 0.817 ± 0.043 | 0.658 ± 0.141 | 0.013 ± 0.013 |
+| contaminated, previous, scale without contamination | 0.637 ± 0.110 | 0.803 ± 0.050 | 0.746 ± 0.161 | 0.038 ± 0.024 |
+| contaminated, previous, refitted without contamination | 0.769 ± 0.061 | 0.862 ± 0.036 | 1.000 ± 0.000 | 0.046 ± 0.027 |
+| contaminated, selected, scale without contamination | 0.684 ± 0.099 | 0.817 ± 0.044 | 0.858 ± 0.093 | 0.035 ± 0.031 |
+| contaminated, selected, refitted without contamination | 0.787 ± 0.050 | 0.855 ± 0.045 | 0.946 ± 0.071 | 0.034 ± 0.022 |
+| contaminated, token rarity refitted without contamination | 0.682 ± 0.085 | 0.833 ± 0.034 | 0.850 ± 0.099 | 0.058 ± 0.029 |
+
+**Results: other contamination rates** ([summary.csv](results/2026-12-28-contamination-tolerance-rates/summary.csv), same seeds). Average precision; the difference is selected − token rarity with p-values adjusted over these three tests.
+
+| Rate | Attack share among forked training processes | Token rarity | Previous | Selected | Difference | Holm p |
+|---|---|---|---|---|---|---|
+| 0.025 | 0.097 | 0.641 ± 0.086 | 0.573 ± 0.075 | 0.736 ± 0.054 | 0.094 | 0.018 |
+| 0.10 | 0.269 | 0.507 ± 0.093 | 0.427 ± 0.092 | 0.613 ± 0.151 | 0.105 | 0.051 |
+| 0.20 | 0.442 | 0.404 ± 0.067 | 0.340 ± 0.057 | 0.456 ± 0.104 | 0.052 | 0.057 |
+
+- **The scale was a cause, and not the only one.** Leaving the contamination out of the scales alone recovers 0.124 of average precision on every seed. Refitting the detectors without it recovers another 0.132 (secondary, all ten seeds, adjusted p = 0.016). The two halves are about equal.
+- **Sharing one scale removes the ranking part of the problem.** The selected combination gains 0.172 over the previous one under contamination and loses nothing measurable on clean windows. Telling it which training processes are attacks when fitting its scale does not change its average precision (0.684 against 0.686). With 45 forked processes per window, 14.5% of them attacks, a scale of their own is fragile; attacks are 5.3% of all training processes.
+- **The advantage over token rarity under contamination is not confirmed.** It is 0.079 on average and positive on eight of ten seeds, but the adjusted p-value of the declared test is 0.059. At a rate of 0.025 the corresponding test passes; at 0.10 and 0.20 it does not.
+- **Detection at the threshold does not improve on token rarity.** The selected combination detects 0.658 of the attack chains against 0.713 (adjusted p = 0.391), at a false-alarm rate of 0.013 where 0.05 was asked for. Contaminated scores make the threshold too strict: without them in the scale, chain detection is 0.858 at a false-alarm rate of 0.035. This matches what Bashari et al. (arXiv:2502.04807) show for conformal outlier detection with contaminated reference data, namely conservative error control at a loss of power.
+- **Dropping outliers trades false alarms for detections.** With the previous combination, a cut of 2 drops 74% of the attack processes from the forked scale and 13% of the benign ones. It gains 0.105 in average precision over keeping all (secondary, adjusted p = 0.029) and detects 0.963 of the chains, but its false-alarm rate is 0.101, and 0.107 on clean windows. At a rate of 0.20 it drops only 6% of the attack processes, because they are then nearly half of the forked ones and no longer outliers.
+- **`credential_harvest` pays for the shared scale.** It is a single root process, and roots are now compared with forked processes and scored partly by the classifier that cannot rank them. Its chains are detected on 0.133 of the contaminated runs, against 0.800 for the previous combination and for token rarity (clean: 0.817 against 1.000).
+
+**Interpretation and caveats.**
+- Yesterday's hypothesis is confirmed as far as it went, but the remedy it suggested, a robust tail, was not the best one. A larger reference sample was.
+- The development grid was drawn up after a prototype on the same seeds. The confirmatory values come from other seeds, and are lower than in development on clean windows (0.779 against 0.814) and equal on contaminated ones (0.686 in both).
+- The rate sweep uses the same seeds as the confirmatory run, so the two do not count as independent evidence. Differences between rates also include different benchmarks, because the contamination changes the random stream.
+- Token rarity is favoured by this benchmark, as noted on 2026-12-27, and the share of roots is a property of the generator. A shared scale also keeps the information that attacks are more often forked than benign processes are, which may help it here and was not separated.
+- Seeds 60 to 69 are now used.
+
+**Next step.** What remains is the fitting: 0.101 of average precision lies between the selected combination and the same one refitted without the contamination. Use its own cross-fitted scores to choose training process trees to remove, refit, and compare with the attribution rankings of M6, on seeds from 70. PGExplainer remains to be ported.

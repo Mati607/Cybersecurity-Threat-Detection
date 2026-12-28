@@ -1,0 +1,186 @@
+# Choosing a calibration that tolerates attack activity in the training window
+# (milestone M5), on seeds that earlier experiments used. The confirmatory run
+# is configs/contamination_tolerance.toml.
+# Grid: two routes (token rarity for roots with rarity + classifier for forked
+# processes, as selected on 2026-12-27; rarity + classifier for both), two
+# scale scopes, five reference rules. Selection rule, fixed before this run:
+# highest process average precision, averaged over clean windows and windows
+# with a contamination rate of 0.05. A prototype on the same six seeds had
+# already compared most of these settings, and the grid was drawn up after it,
+# so the values here are not an unbiased estimate of anything.
+# All values are synthetic.
+
+seeds = [0, 1, 2, 3, 4, 5]
+classifier_seeds = [0, 1, 2]
+output_root = "research/results"
+slug = "contamination-tolerance-development"
+folds = 5
+quantile = 0.95
+
+[base]
+train_sessions = 150
+test_sessions = 60
+test_attacks = 8
+benign_noise_rate = 0.05
+camouflage = "full"
+
+[settings.clean]
+[settings.contaminated]
+contamination_rate = 0.05
+
+[detector.embedding]
+vector_size = 30
+window = 5
+epochs = 5
+
+[detector.classifier]
+hidden = 32
+dropout = 0.5
+epochs = 100
+normalize_output = false
+double_softmax = false
+
+[conditions.flash]
+raw = "flash"
+[conditions.rarity]
+raw = "rarity"
+
+# References that know the planted contamination, for the 2026-12-27 combination.
+[conditions.known_scale]
+root = ["rarity"]
+forked = ["rarity", "flash"]
+knowledge = "scale"
+[conditions.known_window]
+root = ["rarity"]
+forked = ["rarity", "flash"]
+knowledge = "window"
+
+# Route split, one scale per stratum.
+[conditions.split_stratum_all]
+root = ["rarity"]
+forked = ["rarity", "flash"]
+scope = "stratum"
+[conditions.split_stratum_trim10]
+root = ["rarity"]
+forked = ["rarity", "flash"]
+scope = "stratum"
+rule = { kind = "trim", amount = 0.1 }
+[conditions.split_stratum_outlier5]
+root = ["rarity"]
+forked = ["rarity", "flash"]
+scope = "stratum"
+rule = { kind = "outlier", amount = 5.0 }
+[conditions.split_stratum_outlier3]
+root = ["rarity"]
+forked = ["rarity", "flash"]
+scope = "stratum"
+rule = { kind = "outlier", amount = 3.0 }
+[conditions.split_stratum_outlier2]
+root = ["rarity"]
+forked = ["rarity", "flash"]
+scope = "stratum"
+rule = { kind = "outlier", amount = 2.0 }
+
+# Route split, one scale per window.
+[conditions.split_window_all]
+root = ["rarity"]
+forked = ["rarity", "flash"]
+scope = "window"
+[conditions.split_window_trim10]
+root = ["rarity"]
+forked = ["rarity", "flash"]
+scope = "window"
+rule = { kind = "trim", amount = 0.1 }
+[conditions.split_window_outlier5]
+root = ["rarity"]
+forked = ["rarity", "flash"]
+scope = "window"
+rule = { kind = "outlier", amount = 5.0 }
+[conditions.split_window_outlier3]
+root = ["rarity"]
+forked = ["rarity", "flash"]
+scope = "window"
+rule = { kind = "outlier", amount = 3.0 }
+[conditions.split_window_outlier2]
+root = ["rarity"]
+forked = ["rarity", "flash"]
+scope = "window"
+rule = { kind = "outlier", amount = 2.0 }
+
+# Route sum, one scale per stratum.
+[conditions.sum_stratum_all]
+root = ["rarity", "flash"]
+forked = ["rarity", "flash"]
+scope = "stratum"
+[conditions.sum_stratum_trim10]
+root = ["rarity", "flash"]
+forked = ["rarity", "flash"]
+scope = "stratum"
+rule = { kind = "trim", amount = 0.1 }
+[conditions.sum_stratum_outlier5]
+root = ["rarity", "flash"]
+forked = ["rarity", "flash"]
+scope = "stratum"
+rule = { kind = "outlier", amount = 5.0 }
+[conditions.sum_stratum_outlier3]
+root = ["rarity", "flash"]
+forked = ["rarity", "flash"]
+scope = "stratum"
+rule = { kind = "outlier", amount = 3.0 }
+[conditions.sum_stratum_outlier2]
+root = ["rarity", "flash"]
+forked = ["rarity", "flash"]
+scope = "stratum"
+rule = { kind = "outlier", amount = 2.0 }
+
+# Route sum, one scale per window.
+[conditions.sum_window_all]
+root = ["rarity", "flash"]
+forked = ["rarity", "flash"]
+scope = "window"
+[conditions.sum_window_trim10]
+root = ["rarity", "flash"]
+forked = ["rarity", "flash"]
+scope = "window"
+rule = { kind = "trim", amount = 0.1 }
+[conditions.sum_window_outlier5]
+root = ["rarity", "flash"]
+forked = ["rarity", "flash"]
+scope = "window"
+rule = { kind = "outlier", amount = 5.0 }
+[conditions.sum_window_outlier3]
+root = ["rarity", "flash"]
+forked = ["rarity", "flash"]
+scope = "window"
+rule = { kind = "outlier", amount = 3.0 }
+[conditions.sum_window_outlier2]
+root = ["rarity", "flash"]
+forked = ["rarity", "flash"]
+scope = "window"
+rule = { kind = "outlier", amount = 2.0 }
+
+[selection]
+settings = ["clean", "contaminated"]
+field = "quality.average_precision"
+candidates = [
+    "split_stratum_all",
+    "split_stratum_trim10",
+    "split_stratum_outlier5",
+    "split_stratum_outlier3",
+    "split_stratum_outlier2",
+    "split_window_all",
+    "split_window_trim10",
+    "split_window_outlier5",
+    "split_window_outlier3",
+    "split_window_outlier2",
+    "sum_stratum_all",
+    "sum_stratum_trim10",
+    "sum_stratum_outlier5",
+    "sum_stratum_outlier3",
+    "sum_stratum_outlier2",
+    "sum_window_all",
+    "sum_window_trim10",
+    "sum_window_outlier5",
+    "sum_window_outlier3",
+    "sum_window_outlier2",
+]

@@ -9,7 +9,7 @@
 
 \paragraph{The objective is not the whole explanation.} Within roots, distance in the classifier's own features reaches ROC AUC $0.562$ against $0.531$ for the classifier ($p = 0.424$), and token rarity $0.788$. Changing the question without changing the features does not help, at least with this distance. Averaging a node's token vectors may hide the few unusual tokens that token rarity counts.
 
-\paragraph{Contaminated training windows.} The advantage does not survive contamination. The combination falls below token rarity by $0.098$ in average precision (adjusted $p = 0.031$) and by $0.283$ in chain detection (adjusted $p = 0.047$). It still ranks processes well within each group, so the loss lies mostly in the common scale. A likely reason, not tested here, is that the upper tail of the forked group is estimated from a few dozen training processes, some of which now belong to attacks. Token rarity is also favoured by this benchmark, where attacks touch files and perform actions that are rare in benign training data.
+\paragraph{Contaminated training windows.} The advantage does not survive contamination. The combination falls below token rarity by $0.098$ in average precision (adjusted $p = 0.031$) and by $0.283$ in chain detection (adjusted $p = 0.047$). It still ranks processes well within each group, so the loss lies mostly in the common scale. A likely reason, tested in Section~\ref{sec:contamination-tolerance}, is that the upper tail of the forked group is estimated from a few dozen training processes, some of which now belong to attacks. Token rarity is also favoured by this benchmark, where attacks touch files and perform actions that are rare in benign training data.
 
 \begin{table}[t]
 \centering

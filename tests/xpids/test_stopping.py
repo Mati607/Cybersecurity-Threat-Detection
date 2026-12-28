@@ -9,8 +9,8 @@ import pytest
 pytest.importorskip("numpy")
 
 from xpids.attribution.units import TrainingUnit, UnitKind  # noqa: E402
+from xpids.robust import MAD_TO_STD  # noqa: E402
 from xpids.stopping import (  # noqa: E402
-    MAD_TO_STD,
     DevelopmentWindow,
     StoppingKind,
     StoppingRule,

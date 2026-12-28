@@ -1,0 +1,81 @@
+# configs/contamination_tolerance.toml at three further contamination rates, on
+# the same benchmark seeds. One family of three tests, secondary to the primary
+# tests there, Holm-adjusted together and fixed before the run: the selected
+# calibration against token rarity in process average precision at each rate.
+# The references that refit on a purged window are left out to save time.
+# All values are synthetic.
+
+seeds = [60, 61, 62, 63, 64, 65, 66, 67, 68, 69]
+classifier_seeds = [0, 1, 2]
+output_root = "research/results"
+slug = "contamination-tolerance-rates"
+folds = 5
+quantile = 0.95
+
+[base]
+train_sessions = 150
+test_sessions = 60
+test_attacks = 8
+benign_noise_rate = 0.05
+camouflage = "full"
+
+[settings.rate_025]
+contamination_rate = 0.025
+[settings.rate_100]
+contamination_rate = 0.1
+[settings.rate_200]
+contamination_rate = 0.2
+
+[detector.embedding]
+vector_size = 30
+window = 5
+epochs = 5
+
+[detector.classifier]
+hidden = 32
+dropout = 0.5
+epochs = 100
+normalize_output = false
+double_softmax = false
+
+[conditions.flash]
+raw = "flash"
+[conditions.rarity]
+raw = "rarity"
+
+# The combination of 2026-12-27: one scale per stratum.
+[conditions.previous]
+root = ["rarity"]
+forked = ["rarity", "flash"]
+
+# Selected on seeds 0-5: both scores summed for every process, one scale.
+[conditions.selected]
+root = ["rarity", "flash"]
+forked = ["rarity", "flash"]
+scope = "window"
+
+# Ablations: only the scale shared, and the best reference rule for the
+# previous combination on seeds 0-5.
+[conditions.previous_shared_scale]
+root = ["rarity"]
+forked = ["rarity", "flash"]
+scope = "window"
+[conditions.previous_outlier2]
+root = ["rarity"]
+forked = ["rarity", "flash"]
+rule = { kind = "outlier", amount = 2.0 }
+
+[secondary.rate_025_over_rarity]
+setting = "rate_025"
+first = "selected.quality.average_precision"
+second = "rarity.quality.average_precision"
+
+[secondary.rate_100_over_rarity]
+setting = "rate_100"
+first = "selected.quality.average_precision"
+second = "rarity.quality.average_precision"
+
+[secondary.rate_200_over_rarity]
+setting = "rate_200"
+first = "selected.quality.average_precision"
+second = "rarity.quality.average_precision"
