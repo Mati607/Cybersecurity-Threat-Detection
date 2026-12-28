@@ -25,14 +25,11 @@ from __future__ import annotations
 import math
 from dataclasses import asdict, dataclass
 from enum import Enum
-from statistics import median
 from typing import AbstractSet, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from xpids.attribution.units import TrainingUnit
 from xpids.cleaning import CleaningPlan, plan_from_scores
-
-MAD_TO_STD = 1.4826
-"""Scales the median absolute deviation to the standard deviation of normal data."""
+from xpids.robust import median_and_scale
 
 
 def robust_z_scores(scores: Mapping[str, float]) -> Dict[str, float]:
@@ -41,12 +38,7 @@ def robust_z_scores(scores: Mapping[str, float]) -> Dict[str, float]:
     When more than half of the scores are equal the deviation is zero; units
     at the median then get 0 and all others an infinite value of their sign.
     """
-    if not scores:
-        raise ValueError("no scores")
-    if not all(math.isfinite(s) for s in scores.values()):
-        raise ValueError("scores must be finite")
-    centre = median(scores.values())
-    scale = MAD_TO_STD * median(abs(s - centre) for s in scores.values())
+    centre, scale = median_and_scale(scores.values())
     if scale > 0:
         return {u: (s - centre) / scale for u, s in scores.items()}
     return {u: math.copysign(math.inf, s - centre) if s != centre else 0.0 for u, s in scores.items()}
