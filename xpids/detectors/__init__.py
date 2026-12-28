@@ -20,6 +20,7 @@ from xpids.detectors.flash import (
     ImputedParentFlash,
     MessageAblatedFlash,
 )
+from xpids.detectors.reference import KEEP_ALL, ReferenceKind, ReferenceRule
 from xpids.detectors.routed import (
     CrossFitted,
     RoutedDetector,
@@ -36,11 +37,14 @@ __all__ = [
     "FlashConfig",
     "FlashDetector",
     "FrozenEmbeddingFlash",
+    "KEEP_ALL",
     "ImputedParentFlash",
     "MessageAblatedFlash",
     "NaiveBayesTypeDetector",
     "NeighbourDistanceDetector",
     "NodeDetector",
+    "ReferenceKind",
+    "ReferenceRule",
     "RoutedDetector",
     "Stratum",
     "TailModel",

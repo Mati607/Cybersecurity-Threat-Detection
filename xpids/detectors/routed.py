@@ -13,6 +13,10 @@ The empirical ``p`` has the form of a conformal p-value. Its usual guarantee
 does not carry over exactly: the training processes are scored by detectors
 fitted without their fold, new processes by one fitted on the whole window.
 
+Attack activity in the training window ends up in the training scores too. A
+:class:`~xpids.detectors.reference.ReferenceRule` can drop suspicious scores
+before a scale is fitted; the detectors themselves are not refitted.
+
 Putting each group on its own scale discards what group membership alone
 says about a process. If attacks fork more often than benign programs do,
 that information is lost.
@@ -24,10 +28,12 @@ import bisect
 import math
 from dataclasses import dataclass
 from enum import Enum
+from itertools import compress
 from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
 from xpids.detectors.base import NodeDetector, check_labels
 from xpids.detectors.crossfit import DetectorFactory, cross_fitted_scores
+from xpids.detectors.reference import KEEP_ALL, ReferenceRule
 from xpids.graph import ProvenanceGraph
 
 
@@ -120,21 +126,39 @@ class CrossFitted:
 
 @dataclass(frozen=True)
 class RouteScale:
-    """Scales of one stratum: one per component, and one for the sum when there are several."""
+    """Scales of one stratum: one per component, and one for the sum when there are several.
+
+    ``kept`` says which of the aligned training scores the final scale (the
+    only one, or the one for the sum) was fitted on.
+    """
 
     parts: Dict[str, TailScale]
     total: Optional[TailScale]
+    kept: Tuple[bool, ...]
 
     @classmethod
-    def fit(cls, scores: Mapping[str, Sequence[float]], model: TailModel) -> "RouteScale":
-        """Scales from each component's aligned training scores."""
-        parts = {name: TailScale.fit(values, model) for name, values in scores.items()}
+    def fit(
+        cls, scores: Mapping[str, Sequence[float]], model: TailModel, rule: ReferenceRule = KEEP_ALL
+    ) -> "RouteScale":
+        """Scales from each component's aligned training scores.
+
+        ``rule`` is applied to every component's scores and again to all sums,
+        so a process dropped from one component still counts for the others.
+        """
+        keeps = {name: rule.keep(values) for name, values in scores.items()}
+        parts = {name: TailScale.fit(list(compress(values, keeps[name])), model) for name, values in scores.items()}
         if len(parts) == 1:
-            return cls(parts, None)
+            return cls(parts, None, tuple(*keeps.values()))
         sums = [
             math.fsum(parts[name].surprisal(s) for name, s in zip(scores, row)) for row in zip(*scores.values())
         ]
-        return cls(parts, TailScale.fit(sums, model))
+        kept = rule.keep(sums)
+        return cls(parts, TailScale.fit(list(compress(sums, kept)), model), tuple(kept))
+
+    @property
+    def final(self) -> TailScale:
+        """The scale that produces the reported surprisal."""
+        return self.total if self.total is not None else next(iter(self.parts.values()))
 
     def surprisal(self, scores: Mapping[str, float]) -> float:
         """Surprisal of one process from its component scores."""
@@ -147,8 +171,12 @@ class RoutedDetector(NodeDetector):
 
     ``routes`` names the components used for each stratum. With several, their
     surprisals are added and the sum is scaled again, so that every stratum
-    ends on the same scale. Files and flows score 0, so node-level metrics
-    over all types are not meaningful for this detector.
+    ends on the same scale. ``rule`` chooses the training scores that scales
+    are fitted on. Files and flows score 0, so node-level metrics over all
+    types are not meaningful for this detector.
+
+    After calibration, ``references`` holds the training processes behind each
+    stratum's final scale.
 
     Not responsible for: choosing the routes, or calibrating a stratum that
     has no training process (``fit`` raises).
@@ -162,6 +190,7 @@ class RoutedDetector(NodeDetector):
         folds: int = 5,
         seed: int = 0,
         name: str = "routed",
+        rule: ReferenceRule = KEEP_ALL,
     ) -> None:
         if set(routes) != set(Stratum) or not all(routes.values()):
             raise ValueError("every stratum needs at least one component")
@@ -171,8 +200,10 @@ class RoutedDetector(NodeDetector):
         self.folds = folds
         self.seed = seed
         self.name = name
+        self.rule = rule
         self.fitted: Dict[str, CrossFitted] = {}
         self.scales: Dict[Stratum, RouteScale] = {}
+        self.references: Dict[Stratum, Tuple[str, ...]] = {}
 
     def used_components(self) -> List[str]:
         """Names of the components that some route needs, without repeats."""
@@ -195,7 +226,8 @@ class RoutedDetector(NodeDetector):
             if not members:
                 raise ValueError(f"the training window has no {stratum.value} process")
             scores = {name: [self.fitted[name].training_scores[u] for u in members] for name in names}
-            self.scales[stratum] = RouteScale.fit(scores, self.tail)
+            self.scales[stratum] = RouteScale.fit(scores, self.tail, self.rule)
+            self.references[stratum] = tuple(compress(members, self.scales[stratum].kept))
         return self
 
     def score(self, graph: ProvenanceGraph) -> List[float]:
