@@ -10,6 +10,7 @@ processes with and without a recorded parent by different detectors on one scale
 
 from xpids.detectors.base import NodeDetector
 from xpids.detectors.baselines import NaiveBayesTypeDetector, TokenRarityDetector, VocabularyDetector
+from xpids.detectors.composition import ReferenceComposition, reference_composition
 from xpids.detectors.crossfit import DetectorFactory, cross_fitted_scores
 from xpids.detectors.distance import NeighbourDistanceDetector
 from xpids.detectors.flash import (
@@ -44,6 +45,7 @@ __all__ = [
     "NaiveBayesTypeDetector",
     "NeighbourDistanceDetector",
     "NodeDetector",
+    "ReferenceComposition",
     "ReferenceKind",
     "ReferenceRule",
     "RoutedDetector",
@@ -55,4 +57,5 @@ __all__ = [
     "VocabularyDetector",
     "cross_fitted_scores",
     "process_strata",
+    "reference_composition",
 ]

@@ -32,7 +32,7 @@ import math
 from dataclasses import dataclass
 from enum import Enum
 from itertools import compress
-from typing import Dict, List, Mapping, Optional, Sequence, Tuple
+from typing import AbstractSet, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from xpids.detectors.base import NodeDetector, check_labels
 from xpids.detectors.crossfit import DetectorFactory, cross_fitted_scores
@@ -118,6 +118,20 @@ class TailScale:
         if score > self.tail_start:
             return self._empirical(self.tail_start) + (score - self.tail_start) / self.mean_excess
         return self._empirical(score)
+
+    def flagging_score(self, surprisal: float) -> float:
+        """The score above which every score exceeds ``surprisal``; infinite if none does.
+
+        A stretched tail shows here: the more extreme the reference scores
+        above the tail start, the higher the score needed to be flagged.
+        """
+        if surprisal < 0:
+            raise ValueError("surprisal must not be negative")
+        if math.isfinite(self.tail_start) and surprisal >= self._empirical(self.tail_start):
+            return self.tail_start + self.mean_excess * (surprisal - self._empirical(self.tail_start))
+        if surprisal >= self._empirical(math.inf):
+            return math.inf
+        return max(s for s in self.reference if self._empirical(s) <= surprisal)
 
     def _empirical(self, score: float) -> float:
         count = len(self.reference)
@@ -236,12 +250,19 @@ class RoutedDetector(NodeDetector):
         }
         return self.calibrate(fitted, graph)
 
-    def calibrate(self, fitted: Mapping[str, CrossFitted], graph: ProvenanceGraph) -> "RoutedDetector":
-        """Use components already cross-fitted on ``graph`` and fit only the scales."""
+    def calibrate(
+        self, fitted: Mapping[str, CrossFitted], graph: ProvenanceGraph, excluded: AbstractSet[str] = frozenset()
+    ) -> "RoutedDetector":
+        """Use components already cross-fitted on ``graph`` and fit only the scales.
+
+        Processes in ``excluded`` do not enter any scale. Passing the planted
+        contamination gives the scale an analyst with perfect knowledge would
+        fit, while the components stay fitted on the contaminated window.
+        """
         self.fitted = {name: fitted[name] for name in self.used_components()}
         strata = process_strata(graph)
         for stratum, names in self.routes.items():
-            members = self.scope.members(strata, stratum)
+            members = [u for u in self.scope.members(strata, stratum) if u not in excluded]
             if not members:
                 raise ValueError(f"the training window has no {stratum.value} process")
             scores = {name: [self.fitted[name].training_scores[u] for u in members] for name in names}
