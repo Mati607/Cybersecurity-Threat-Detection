@@ -19,7 +19,10 @@ before a scale is fitted; the detectors themselves are not refitted.
 
 Putting each group on its own scale discards what group membership alone
 says about a process. If attacks fork more often than benign programs do,
-that information is lost.
+that information is lost. A small group also gives its scale few scores to
+rest on. :attr:`ScaleScope.WINDOW` avoids both by fitting every scale on all
+training processes; the false-alarm rate is then controlled over the window
+and no longer within each group.
 """
 
 from __future__ import annotations
@@ -52,6 +55,20 @@ def process_strata(graph: ProvenanceGraph) -> Dict[str, Stratum]:
         for u in graph.node_order()
         if graph.nodes[u].is_process()
     }
+
+
+class ScaleScope(Enum):
+    """Which training processes a stratum's scales are fitted on.
+
+    ``STRATUM`` uses the processes of the same stratum, ``WINDOW`` all of them.
+    """
+
+    STRATUM = "stratum"
+    WINDOW = "window"
+
+    def members(self, strata: Mapping[str, Stratum], stratum: Stratum) -> List[str]:
+        """The processes behind ``stratum``'s scales, in node order."""
+        return [u for u, s in strata.items() if self is ScaleScope.WINDOW or s is stratum]
 
 
 class TailModel(Enum):
@@ -171,8 +188,8 @@ class RoutedDetector(NodeDetector):
 
     ``routes`` names the components used for each stratum. With several, their
     surprisals are added and the sum is scaled again, so that every stratum
-    ends on the same scale. ``rule`` chooses the training scores that scales
-    are fitted on. Files and flows score 0, so node-level metrics over all
+    ends on the same scale. ``scope`` and ``rule`` choose the training
+    scores that scales are fitted on. Files and flows score 0, so node-level metrics over all
     types are not meaningful for this detector.
 
     After calibration, ``references`` holds the training processes behind each
@@ -191,6 +208,7 @@ class RoutedDetector(NodeDetector):
         seed: int = 0,
         name: str = "routed",
         rule: ReferenceRule = KEEP_ALL,
+        scope: ScaleScope = ScaleScope.STRATUM,
     ) -> None:
         if set(routes) != set(Stratum) or not all(routes.values()):
             raise ValueError("every stratum needs at least one component")
@@ -201,6 +219,7 @@ class RoutedDetector(NodeDetector):
         self.seed = seed
         self.name = name
         self.rule = rule
+        self.scope = scope
         self.fitted: Dict[str, CrossFitted] = {}
         self.scales: Dict[Stratum, RouteScale] = {}
         self.references: Dict[Stratum, Tuple[str, ...]] = {}
@@ -222,7 +241,7 @@ class RoutedDetector(NodeDetector):
         self.fitted = {name: fitted[name] for name in self.used_components()}
         strata = process_strata(graph)
         for stratum, names in self.routes.items():
-            members = [u for u, s in strata.items() if s is stratum]
+            members = self.scope.members(strata, stratum)
             if not members:
                 raise ValueError(f"the training window has no {stratum.value} process")
             scores = {name: [self.fitted[name].training_scores[u] for u in members] for name in names}

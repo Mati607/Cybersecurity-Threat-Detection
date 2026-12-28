@@ -24,6 +24,7 @@ from xpids.detectors.reference import KEEP_ALL, ReferenceKind, ReferenceRule
 from xpids.detectors.routed import (
     CrossFitted,
     RoutedDetector,
+    ScaleScope,
     Stratum,
     TailModel,
     TailScale,
@@ -46,6 +47,7 @@ __all__ = [
     "ReferenceKind",
     "ReferenceRule",
     "RoutedDetector",
+    "ScaleScope",
     "Stratum",
     "TailModel",
     "TailScale",

@@ -16,6 +16,7 @@ from xpids.detectors import (  # noqa: E402
     ReferenceKind,
     ReferenceRule,
     RoutedDetector,
+    ScaleScope,
     Stratum,
     TailModel,
 )
@@ -120,3 +121,36 @@ def test_the_rule_does_nothing_on_scores_without_outliers():
     children = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0]
     graph = forest(6, 6)
     assert calibrated(OUTLIER, children).score(graph) == calibrated(KEEP_ALL, children).score(graph)
+
+
+def scoped(scope: ScaleScope, roots: Sequence[float], children: Sequence[float]) -> RoutedDetector:
+    routes = {stratum: ["t"] for stratum in Stratum}
+    detector = RoutedDetector({}, routes, TailModel.EMPIRICAL, scope=scope)
+    return detector.calibrate({"t": table(roots, children)}, forest(len(roots), len(children)))
+
+
+def test_window_scope_puts_both_strata_on_one_reference():
+    roots, children = [1.0, 2.0, 3.0, 4.0], [5.0, 6.0]
+    own = scoped(ScaleScope.STRATUM, roots, children).score_by_node(forest(4, 2))
+    shared = scoped(ScaleScope.WINDOW, roots, children).score_by_node(forest(4, 2))
+    # Among roots alone 4 is the highest of four, p = 2/5; among children 5 is the lowest of two, p = 1.
+    assert (own["r3"], own["c0"]) == pytest.approx((-math.log(2 / 5), 0.0))
+    # Among all six, 4 is exceeded by both children, p = 4/7, and 5 has p = 3/7.
+    assert (shared["r3"], shared["c0"]) == pytest.approx((-math.log(4 / 7), -math.log(3 / 7)))
+
+
+def test_window_scope_needs_no_forked_training_process():
+    roots = [1.0, 2.0, 3.0]
+    detector = scoped(ScaleScope.WINDOW, roots, [])
+    assert detector.references[Stratum.FORKED] == detector.references[Stratum.ROOT] == ("r0", "r1", "r2")
+    with pytest.raises(ValueError, match="no forked process"):
+        scoped(ScaleScope.STRATUM, roots, [])
+
+
+def test_window_scope_with_one_component_keeps_its_ranking():
+    rng = np.random.default_rng(5)
+    roots, children = rng.normal(size=30).tolist(), rng.normal(loc=1.0, size=10).tolist()
+    by_node = scoped(ScaleScope.WINDOW, roots, children).score_by_node(forest(30, 10))
+    raw = table(roots, children).training_scores
+    ordered = sorted(raw, key=raw.__getitem__)
+    assert all(by_node[a] <= by_node[b] for a, b in zip(ordered, ordered[1:]))
