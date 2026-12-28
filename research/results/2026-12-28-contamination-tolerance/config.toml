@@ -1,0 +1,159 @@
+# Does the calibration selected by configs/contamination_tolerance_development.toml
+# on seeds 0-5 hold on seeds no earlier experiment used, with clean and with
+# contaminated training windows, and was the scale the cause of the failure
+# found on 2026-12-27?
+# Primary family, two-sided, Holm-adjusted together, fixed before this run, all
+# in process average precision:
+#   contaminated_over_rarity, clean_over_rarity: the selected calibration
+#     against token rarity alone, the detector it fell behind;
+#   contaminated_over_previous, clean_over_previous: against the combination of
+#     2026-12-27;
+#   scale_is_the_cause: the previous combination with the planted contamination
+#     left out of its scales only, against itself.
+# The secondary family is adjusted separately. Everything else is descriptive.
+# All values are synthetic.
+
+seeds = [60, 61, 62, 63, 64, 65, 66, 67, 68, 69]
+classifier_seeds = [0, 1, 2]
+output_root = "research/results"
+slug = "contamination-tolerance"
+folds = 5
+quantile = 0.95
+
+[base]
+train_sessions = 150
+test_sessions = 60
+test_attacks = 8
+benign_noise_rate = 0.05
+camouflage = "full"
+
+[settings.clean]
+[settings.contaminated]
+contamination_rate = 0.05
+
+[detector.embedding]
+vector_size = 30
+window = 5
+epochs = 5
+
+[detector.classifier]
+hidden = 32
+dropout = 0.5
+epochs = 100
+normalize_output = false
+double_softmax = false
+
+[conditions.flash]
+raw = "flash"
+[conditions.rarity]
+raw = "rarity"
+
+# The combination of 2026-12-27: one scale per stratum.
+[conditions.previous]
+root = ["rarity"]
+forked = ["rarity", "flash"]
+
+# Selected on seeds 0-5: both scores summed for every process, one scale.
+[conditions.selected]
+root = ["rarity", "flash"]
+forked = ["rarity", "flash"]
+scope = "window"
+
+# Ablations: only the scale shared, and the best reference rule for the
+# previous combination on seeds 0-5.
+[conditions.previous_shared_scale]
+root = ["rarity"]
+forked = ["rarity", "flash"]
+scope = "window"
+[conditions.previous_outlier2]
+root = ["rarity"]
+forked = ["rarity", "flash"]
+rule = { kind = "outlier", amount = 2.0 }
+
+# References that know the planted contamination.
+[conditions.previous_known_scale]
+root = ["rarity"]
+forked = ["rarity", "flash"]
+knowledge = "scale"
+[conditions.previous_known_window]
+root = ["rarity"]
+forked = ["rarity", "flash"]
+knowledge = "window"
+[conditions.selected_known_scale]
+root = ["rarity", "flash"]
+forked = ["rarity", "flash"]
+scope = "window"
+knowledge = "scale"
+[conditions.selected_known_window]
+root = ["rarity", "flash"]
+forked = ["rarity", "flash"]
+scope = "window"
+knowledge = "window"
+[conditions.rarity_known_window]
+raw = "rarity"
+knowledge = "window"
+
+[primary.contaminated_over_rarity]
+setting = "contaminated"
+first = "selected.quality.average_precision"
+second = "rarity.quality.average_precision"
+
+[primary.contaminated_over_previous]
+setting = "contaminated"
+first = "selected.quality.average_precision"
+second = "previous.quality.average_precision"
+
+[primary.clean_over_rarity]
+setting = "clean"
+first = "selected.quality.average_precision"
+second = "rarity.quality.average_precision"
+
+[primary.clean_over_previous]
+setting = "clean"
+first = "selected.quality.average_precision"
+second = "previous.quality.average_precision"
+
+[primary.scale_is_the_cause]
+setting = "contaminated"
+first = "previous_known_scale.quality.average_precision"
+second = "previous.quality.average_precision"
+
+[secondary.roc_auc_over_rarity]
+setting = "contaminated"
+first = "selected.quality.overall"
+second = "rarity.quality.overall"
+
+[secondary.chains_over_rarity]
+setting = "contaminated"
+first = "selected.detection.chain_detection_rate"
+second = "rarity.detection.chain_detection_rate"
+
+[secondary.false_alarms_over_rarity]
+setting = "contaminated"
+first = "selected.detection.false_alarm_rate"
+second = "rarity.detection.false_alarm_rate"
+
+[secondary.chains_over_previous]
+setting = "contaminated"
+first = "selected.detection.chain_detection_rate"
+second = "previous.detection.chain_detection_rate"
+
+[secondary.false_alarms_over_previous]
+setting = "contaminated"
+first = "selected.detection.false_alarm_rate"
+second = "previous.detection.false_alarm_rate"
+
+[secondary.fitting_on_contamination]
+setting = "contaminated"
+first = "previous_known_window.quality.average_precision"
+second = "previous_known_scale.quality.average_precision"
+
+[secondary.remaining_loss]
+setting = "contaminated"
+first = "selected_known_window.quality.average_precision"
+second = "selected.quality.average_precision"
+
+[secondary.outlier_rule_over_previous]
+setting = "contaminated"
+first = "previous_outlier2.quality.average_precision"
+second = "previous.quality.average_precision"
