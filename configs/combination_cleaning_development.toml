@@ -1,0 +1,71 @@
+# How should the combination of 2026-12-28 clean its own training window?
+# Chooses among budgets and one-shot or repeated removal on seeds 0-5, by
+# average precision on a held-out window, averaged over clean and contaminated
+# training windows, so that a budget pays for the benign trees it removes when
+# there is nothing to find. Removing nothing is a candidate and wins ties.
+# Chosen here, tested by configs/combination_cleaning.toml on other seeds.
+# All values are synthetic.
+
+seeds = [0, 1, 2, 3, 4, 5]
+classifier_seeds = [0, 1]
+output_root = "research/results"
+slug = "combination-cleaning-development"
+folds = 5
+quantile = 0.95
+gauss_newton_damping = 1e-2
+held_out = { seed_offset = 1000, overrides = { test_sessions = 80, test_attacks = 12 } }
+
+[base]
+train_sessions = 150
+test_sessions = 60
+test_attacks = 8
+benign_noise_rate = 0.05
+camouflage = "full"
+
+[settings.clean]
+[settings.contaminated]
+contamination_rate = 0.05
+
+[detector.embedding]
+vector_size = 30
+window = 5
+epochs = 5
+
+[detector.classifier]
+hidden = 32
+dropout = 0.5
+epochs = 100
+normalize_output = false
+double_softmax = false
+
+[removals.none]
+ranking = "own"
+[removals.own4]
+ranking = "own"
+budget = 4
+[removals.own8]
+ranking = "own"
+budget = 8
+[removals.own12]
+ranking = "own"
+budget = 12
+[removals.rounds8]
+ranking = "own"
+budget = 8
+per_round = 4
+[removals.rounds12]
+ranking = "own"
+budget = 12
+per_round = 4
+
+[selection]
+settings = ["clean", "contaminated"]
+field = "quality.average_precision"
+candidates = [
+    "none/combination",
+    "own4/combination",
+    "own8/combination",
+    "own12/combination",
+    "rounds8/combination",
+    "rounds12/combination",
+]
