@@ -1,0 +1,66 @@
+# What does the cleaning of configs/combination_cleaning.toml cost when the
+# training window holds no attack? Same procedure, budget and seeds. The single
+# primary test, two-sided, was fixed before this run: average precision on the
+# held-out window after removing the eight highest-scored trees, against no
+# removal. It is not adjusted together with the tests on contaminated windows,
+# because adjusting would make a harm harder to detect. All values are
+# synthetic.
+
+seeds = [70, 71, 72, 73, 74, 75, 76, 77, 78, 79]
+classifier_seeds = [0, 1]
+output_root = "research/results"
+slug = "combination-cleaning-clean"
+folds = 5
+quantile = 0.95
+gauss_newton_damping = 1e-2
+held_out = { seed_offset = 1000, overrides = { test_sessions = 80, test_attacks = 12 } }
+
+[base]
+train_sessions = 150
+test_sessions = 60
+test_attacks = 8
+benign_noise_rate = 0.05
+camouflage = "full"
+
+[settings.clean]
+
+[detector.embedding]
+vector_size = 30
+window = 5
+epochs = 5
+
+[detector.classifier]
+hidden = 32
+dropout = 0.5
+epochs = 100
+normalize_output = false
+double_softmax = false
+
+[removals.none]
+ranking = "own"
+[removals.own]
+ranking = "own"
+budget = 8
+[removals.random]
+ranking = "random"
+budget = 8
+
+[primary.cost_of_cleaning]
+setting = "clean"
+first = "own/combination.quality.average_precision"
+second = "none/combination.quality.average_precision"
+
+[secondary.chains]
+setting = "clean"
+first = "own/combination.detection.chain_detection_rate"
+second = "none/combination.detection.chain_detection_rate"
+
+[secondary.false_alarms]
+setting = "clean"
+first = "own/combination.detection.false_alarm_rate"
+second = "none/combination.detection.false_alarm_rate"
+
+[secondary.own_against_random]
+setting = "clean"
+first = "own/combination.quality.average_precision"
+second = "random/combination.quality.average_precision"
