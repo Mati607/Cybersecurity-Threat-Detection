@@ -237,6 +237,7 @@ class RoutedDetector(NodeDetector):
         self.fitted: Dict[str, CrossFitted] = {}
         self.scales: Dict[Stratum, RouteScale] = {}
         self.references: Dict[Stratum, Tuple[str, ...]] = {}
+        self.training_strata: Dict[str, Stratum] = {}
 
     def used_components(self) -> List[str]:
         """Names of the components that some route needs, without repeats."""
@@ -260,7 +261,7 @@ class RoutedDetector(NodeDetector):
         fit, while the components stay fitted on the contaminated window.
         """
         self.fitted = {name: fitted[name] for name in self.used_components()}
-        strata = process_strata(graph)
+        self.training_strata = strata = process_strata(graph)
         for stratum, names in self.routes.items():
             members = [u for u in self.scope.members(strata, stratum) if u not in excluded]
             if not members:
@@ -269,6 +270,19 @@ class RoutedDetector(NodeDetector):
             self.scales[stratum] = RouteScale.fit(scores, self.tail, self.rule)
             self.references[stratum] = tuple(compress(members, self.scales[stratum].kept))
         return self
+
+    def training_surprisals(self) -> Dict[str, float]:
+        """Surprisal of every training process, from its cross-fitted component scores.
+
+        Processes left out of the scales are included. The detectors behind a
+        process's scores did not see it, but its own score is part of the
+        scale it is measured on, so the values serve to rank training
+        processes and are not p-values.
+        """
+        return {
+            u: self.scales[s].surprisal({name: self.fitted[name].training_scores[u] for name in self.routes[s]})
+            for u, s in self.training_strata.items()
+        }
 
     def score(self, graph: ProvenanceGraph) -> List[float]:
         by_component = {name: part.detector.score_by_node(graph) for name, part in self.fitted.items()}

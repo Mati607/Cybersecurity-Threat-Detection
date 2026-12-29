@@ -433,10 +433,10 @@ def layer_scale(classifier: GraphSageClassifier, train: GraphInputs, names: Sequ
 
 @dataclass(frozen=True)
 class CurvatureSystem:
-    """Both curvature matrices of one fitted classifier on its training window, with their spectra.
+    """Curvature matrices of one fitted classifier on its training window, with their spectra.
 
-    ``matrices`` holds the regularised Hessian and the Gauss-Newton matrix
-    at the classifier's parameters, ``diagnostics`` their spectra and the
+    ``matrices`` holds the regularised Hessian, the Gauss-Newton matrix or
+    both, at the classifier's parameters, ``diagnostics`` their spectra and the
     distance from a stationary point, and ``seconds`` each matrix's time.
     """
 
@@ -445,16 +445,23 @@ class CurvatureSystem:
     seconds: Dict[Curvature, float]
 
 
-def curvature_system(classifier: GraphSageClassifier, train: GraphInputs) -> CurvatureSystem:
-    """The Hessian and Gauss-Newton matrix of the mean-loss objective at ``classifier``'s parameters."""
+def curvature_system(
+    classifier: GraphSageClassifier, train: GraphInputs, curvatures: Sequence[Curvature] = tuple(Curvature)
+) -> CurvatureSystem:
+    """The requested curvature matrices of the mean-loss objective at ``classifier``'s parameters.
+
+    The Hessian needs two gradients per parameter, which makes it by far the
+    slower of the two; leave it out when only Gauss-Newton influence is used.
+    """
     objective = ClassifierObjective.mean(classifier, train)
     theta = flatten(classifier.params)
     gradient = objective.value_and_gradient(theta)[1]
     matrices: Dict[Curvature, np.ndarray] = {}
     seconds: Dict[Curvature, float] = {}
-    for curvature, build in ((Curvature.HESSIAN, objective.hessian), (Curvature.GAUSS_NEWTON, objective.gauss_newton)):
+    builders = {Curvature.HESSIAN: objective.hessian, Curvature.GAUSS_NEWTON: objective.gauss_newton}
+    for curvature in curvatures:
         started = time.perf_counter()
-        matrices[curvature] = build(theta)
+        matrices[curvature] = builders[curvature](theta)
         seconds[curvature] = time.perf_counter() - started
     decay = classifier.config.weight_decay
     diagnostics = {c: diagnose(m, gradient, theta, decay) for c, m in matrices.items()}
@@ -499,7 +506,7 @@ def whole_classifier_influence(
     dampings: Sequence[float],
     renormalise: bool = True,
 ) -> Dict[Tuple[Curvature, float], AttributionMatrix]:
-    """Influence estimates for both curvature matrices and every damping, keyed ``(curvature, damping)``.
+    """Influence estimates for each of ``system``'s curvature matrices and every damping, keyed ``(curvature, damping)``.
 
     ``system`` must come from ``detector``'s classifier on ``train``. With
     ``renormalise`` the unit gradients include the re-weighting of the
@@ -527,7 +534,7 @@ def whole_classifier_influence(
     baseline = np.array([scores[uuid] for uuid in targets], dtype=float)
     ids = tuple(unit.unit_id for unit in units)
     out: Dict[Tuple[Curvature, float], AttributionMatrix] = {}
-    for curvature in Curvature:
+    for curvature in system.matrices:
         for damping in dampings:
             started = time.perf_counter()
             deltas = influence_matrix(unit_grads, target_grads, system, curvature, damping)
