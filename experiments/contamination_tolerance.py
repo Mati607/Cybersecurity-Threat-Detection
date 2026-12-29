@@ -54,6 +54,8 @@ from xpids.detectors import (
     process_strata,
     reference_composition,
 )
+from xpids.evaluation import upper_quantile
+from xpids.graph import ProvenanceGraph
 from xpids.results import RunRecorder
 from xpids.synth import Benchmark, BenchmarkConfig, generate_benchmark
 
@@ -94,6 +96,13 @@ class TolerantCondition(Condition):
         detector = RoutedDetector({}, routes, self.tail, rule=self.rule, scope=self.scope)
         excluded = window.contaminated if self.knowledge is Knowledge.SCALE else frozenset()
         return detector.calibrate(window.fitted, window.bench.train, excluded)
+
+    def score_graph(self, window: "FittedWindow", graph: ProvenanceGraph, quantile: float) -> Tuple[Dict, float]:
+        """Scores of ``graph``'s nodes after training on ``window``, and the decision threshold."""
+        if self.raw is not None:
+            part = window.fitted[self.raw]
+            return part.detector.score_by_node(graph), upper_quantile(list(part.training_scores.values()), quantile)
+        return self.calibrated(window).score_by_node(graph), -math.log(1.0 - quantile)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -143,12 +152,9 @@ def reference_row(detector: RoutedDetector, window: FittedWindow, threshold: flo
 def condition_rows(condition: TolerantCondition, window: FittedWindow, quantile: float) -> Rows:
     """Ranking, detection and, for calibrated conditions, reference measures of one condition."""
     bench, reference = window.bench, {}
-    if condition.raw is not None:
-        by_node, threshold = condition.score(window.fitted, bench, quantile)
-    else:
-        detector, threshold = condition.calibrated(window), -math.log(1.0 - quantile)
-        by_node = detector.score_by_node(bench.test)
-        reference = {"reference": reference_row(detector, window, threshold)}
+    by_node, threshold = condition.score_graph(window, bench.test, quantile)
+    if condition.raw is None:
+        reference = {"reference": reference_row(condition.calibrated(window), window, threshold)}
     forked = {u for u, s in process_strata(bench.test).items() if s is Stratum.FORKED}
     return {**ranking_rows(bench, by_node, forked), **detection_row(bench, by_node, threshold), **reference}
 

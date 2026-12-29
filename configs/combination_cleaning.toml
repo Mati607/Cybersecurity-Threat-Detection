@@ -1,0 +1,126 @@
+# Does the combination of 2026-12-28 detect more once it has cleaned a
+# contaminated training window with its own scores? Budget and procedure (the
+# eight highest-scored process trees, removed at once) were selected by
+# configs/combination_cleaning_development.toml on seeds 0-5; these seeds were
+# not used by any earlier experiment. The declared tests for clean windows are
+# in configs/combination_cleaning_clean.toml.
+# Primary family, two-sided, Holm-adjusted together, fixed before this run,
+# all on the held-out window:
+#   cleaning_ranks_better, cleaning_detects_more: own scores against no
+#     cleaning, in average precision and in attack chains detected;
+#   attribution_over_own: the ranking that needs known attacks against the one
+#     that does not;
+#   combination_over_rarity: the combination against token rarity alone, both
+#     refitted on the same cleaned window.
+# The secondary family is adjusted separately. Everything else is descriptive.
+# All values are synthetic.
+
+seeds = [70, 71, 72, 73, 74, 75, 76, 77, 78, 79]
+classifier_seeds = [0, 1]
+output_root = "research/results"
+slug = "combination-cleaning"
+compare_rankings = true
+folds = 5
+quantile = 0.95
+gauss_newton_damping = 1e-2
+held_out = { seed_offset = 1000, overrides = { test_sessions = 80, test_attacks = 12 } }
+
+[base]
+train_sessions = 150
+test_sessions = 60
+test_attacks = 8
+benign_noise_rate = 0.05
+camouflage = "full"
+
+[settings.contaminated]
+contamination_rate = 0.05
+
+[detector.embedding]
+vector_size = 30
+window = 5
+epochs = 5
+
+[detector.classifier]
+hidden = 32
+dropout = 0.5
+epochs = 100
+normalize_output = false
+double_softmax = false
+
+[removals.none]
+ranking = "own"
+[removals.own]
+ranking = "own"
+budget = 8
+[removals.attribution]
+ranking = "attribution"
+budget = 8
+[removals.attribution_classifier]
+ranking = "attribution_classifier"
+budget = 8
+[removals.random]
+ranking = "random"
+budget = 8
+# Knows the planted contamination.
+[removals.planted]
+ranking = "planted"
+
+[primary.cleaning_ranks_better]
+setting = "contaminated"
+first = "own/combination.quality.average_precision"
+second = "none/combination.quality.average_precision"
+
+[primary.cleaning_detects_more]
+setting = "contaminated"
+first = "own/combination.detection.chain_detection_rate"
+second = "none/combination.detection.chain_detection_rate"
+
+[primary.attribution_over_own]
+setting = "contaminated"
+first = "attribution/combination.quality.average_precision"
+second = "own/combination.quality.average_precision"
+
+[primary.combination_over_rarity]
+setting = "contaminated"
+first = "own/combination.quality.average_precision"
+second = "own/rarity.quality.average_precision"
+
+[secondary.false_alarms_after_cleaning]
+setting = "contaminated"
+first = "own/combination.detection.false_alarm_rate"
+second = "none/combination.detection.false_alarm_rate"
+
+[secondary.own_over_random]
+setting = "contaminated"
+first = "own/combination.quality.average_precision"
+second = "random/combination.quality.average_precision"
+
+[secondary.attribution_over_random]
+setting = "contaminated"
+first = "attribution/combination.quality.average_precision"
+second = "random/combination.quality.average_precision"
+
+[secondary.attribution_detects_more_than_own]
+setting = "contaminated"
+first = "attribution/combination.detection.chain_detection_rate"
+second = "own/combination.detection.chain_detection_rate"
+
+[secondary.both_components_over_classifier_only]
+setting = "contaminated"
+first = "attribution/combination.quality.average_precision"
+second = "attribution_classifier/combination.quality.average_precision"
+
+[secondary.remaining_loss]
+setting = "contaminated"
+first = "planted/combination.quality.average_precision"
+second = "own/combination.quality.average_precision"
+
+[secondary.combination_detects_more_than_rarity]
+setting = "contaminated"
+first = "own/combination.detection.chain_detection_rate"
+second = "own/rarity.detection.chain_detection_rate"
+
+[secondary.cleaning_helps_rarity]
+setting = "contaminated"
+first = "own/rarity.quality.average_precision"
+second = "none/rarity.quality.average_precision"

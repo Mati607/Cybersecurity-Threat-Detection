@@ -1,0 +1,36 @@
+\section{A Detector That Cleans Its Own Training Window}
+\label{sec:combination-cleaning}
+
+\paragraph{Question.} Section~\ref{sec:contamination-tolerance} ends with a detector that still loses about $0.10$ in average precision because its parts are fitted on attack activity. We ask whether the detector can locate that activity itself, whether training-data attribution locates it better, and what cleaning costs when there is nothing to find.
+
+\paragraph{Rankings.} The \emph{own} ranking scores a training process tree by the highest combined surprisal of its processes, computed by detectors that were not fitted on them. It needs no known attack. The \emph{attribution} ranking assumes an incident with known malicious processes. For component $c$ let $s_c$ be such a process's score and $d_c$ the change when a tree is removed, from an exact refit for token rarity and from Gauss-Newton influence for the classifier. With $S$ the calibrated map from component scores to surprisal, the tree is credited with $S(s + d) - S(s)$, averaged over the incident's processes. This expresses both components in one unit but holds the scales fixed.
+
+\paragraph{Protocol.} After a removal, the token embedding, both components and the scales are refitted. Detection is measured on a held-out window with other sessions and other attacks than the incident. The number of trees and one-shot or repeated removal were chosen on six development seeds by average precision, averaged over clean windows and windows with a contamination rate of $0.05$. Removing eight of about $154$ trees at once was selected, by a small margin. Four primary tests for contaminated windows and one for clean windows were declared before ten fresh seeds were run (\texttt{research/results/2026-12-29-combination-cleaning} and \texttt{research/results/2026-12-29-combination-cleaning-clean}).
+
+\paragraph{Contaminated windows.} Cleaning with the detector's own scores raises average precision by $0.044$ and chain detection by $0.175$ (adjusted $p = 0.016$ each), while random removal changes neither noticeably (Table~\ref{tab:combination-cleaning}). The attribution ranking adds another $0.024$ in average precision (adjusted $p = 0.037$); its advantage in chain detection is not significant ($0.067$, secondary family, adjusted $p = 0.094$). It places every contaminated tree above every benign one on all ten seeds, as token-rarity refits alone also do. After the same cleaning, the combination exceeds token rarity by $0.061$ in average precision (adjusted $p = 0.027$). Part of the gain in detected chains comes with a higher false-alarm rate, which rises from $1.2\%$ to $6.0\%$ and thus from below to slightly above the $5\%$ asked for.
+
+\paragraph{Clean windows.} The same procedure lowers average precision by $0.041$ ($p = 0.020$) and raises the false-alarm rate from $3.1\%$ to $8.7\%$. Removing eight random trees has no measurable effect, so the harm comes from which trees are discarded, probably unusual benign programs. The loss on a clean window is about as large as the gain on a contaminated one, and the procedure has no way to recognise which kind of window is at hand. Self-cleaning is therefore justified only when contamination is likely.
+
+\paragraph{Limits.} In every benchmark of this section the contamination, the incident and the held-out window contain the same four attack templates. Section~\ref{sec:budget} found that attribution recovers much less contamination when the known attacks are of other kinds, and this was not repeated here.
+
+\begin{table}[t]
+\centering
+\caption{Held-out detection by the calibrated combination after removing eight training process trees, synthetic benchmark, mean $\pm$ sample standard deviation over ten seeds. The row marked $\dagger$ removes exactly the planted contamination and is a reference, not a method.}
+\label{tab:combination-cleaning}
+\small
+\begin{tabular}{llrrr}
+\toprule
+Window & Trees removed by & Average precision & Chain detection & False-alarm rate \\
+\midrule
+Contaminated & none & $0.707 \pm 0.049$ & $0.683 \pm 0.134$ & $0.012 \pm 0.011$ \\
+ & random & $0.706 \pm 0.043$ & $0.654 \pm 0.118$ & $0.016 \pm 0.015$ \\
+ & own scores & $0.751 \pm 0.058$ & $0.858 \pm 0.113$ & $0.060 \pm 0.047$ \\
+ & attribution & $0.775 \pm 0.043$ & $0.925 \pm 0.076$ & $0.053 \pm 0.036$ \\
+ & planted$^\dagger$ & $0.792 \pm 0.035$ & $0.921 \pm 0.097$ & $0.031 \pm 0.019$ \\
+\midrule
+Clean & none & $0.791 \pm 0.023$ & $0.946 \pm 0.076$ & $0.031 \pm 0.019$ \\
+ & random & $0.791 \pm 0.047$ & $0.950 \pm 0.081$ & $0.028 \pm 0.020$ \\
+ & own scores & $0.750 \pm 0.061$ & $0.975 \pm 0.079$ & $0.087 \pm 0.060$ \\
+\bottomrule
+\end{tabular}
+\end{table}

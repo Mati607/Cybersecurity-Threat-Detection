@@ -966,3 +966,75 @@ Held-out window, 5% contamination (two contaminated trees), ten seeds:
 - Seeds 60 to 69 are now used.
 
 **Next step.** What remains is the fitting: 0.101 of average precision lies between the selected combination and the same one refitted without the contamination. Use its own cross-fitted scores to choose training process trees to remove, refit, and compare with the attribution rankings of M6, on seeds from 70. PGExplainer remains to be ported.
+
+## 2026-12-29 — The calibrated combination cleans its own training window
+
+**Question.** On 2026-12-28 about 0.10 of average precision was left between the calibrated combination of token rarity and the classifier and the same detector refitted without the planted contamination. Can the combination find that contamination with its own scores, without a known attack? Does attribution, which needs known attacks, find it better? And what does cleaning cost when the window holds no attack?
+
+**Built.**
+- `RoutedDetector.training_surprisals`: the combined surprisal of every training process, from detectors not fitted on it. A process tree is scored by its highest process.
+- `calibrated_attribution` (`xpids/attribution/calibrated.py`): carries attributions of the components' scores through the fitted scales, so that they add up in surprisal. Token rarity is attributed by exact refits without each tree, the classifier by Gauss-Newton influence. The scales are held fixed.
+- `clean_in_rounds` (`xpids/self_cleaning.py`): removal in rounds with a refit after each, because trees with the same kind of attack can mask each other.
+- `curvature_system` can now skip the Hessian, which Gauss-Newton influence does not use.
+- `experiments/combination_cleaning.py` with a development and two confirmatory configurations. After every removal the token embedding, both components and the scales are refitted. Detection is measured on a held-out window with other benign sessions and other attacks than the incident window that attribution sees.
+
+**Protocol.** Six candidates (no cleaning; 4, 8 or 12 trees at once; 8 or 12 trees in rounds of 4) were compared on seeds 0 to 5 by held-out average precision, averaged over clean windows and windows with a contamination rate of 0.05. Removing 8 at once was selected (0.735), narrowly: 4 at once and 8 in rounds both reached 0.731, 12 at once 0.730, no cleaning 0.712 and 12 in rounds 0.684. The confirmatory configurations were then committed before any of the seeds 70 to 79 was run: four primary tests on contaminated windows (Holm-adjusted together), one on clean windows (separate, since adjusting would make a harm harder to detect), and a secondary family for each. Fully camouflaged setting, convex output layer, two classifier seeds per benchmark (three on 2026-12-28) to stay within the compute budget.
+
+**Commands.**
+```
+/usr/bin/time -l light python -m experiments.combination_cleaning --config configs/combination_cleaning_development.toml
+/usr/bin/time -l light python -m experiments.combination_cleaning --config configs/combination_cleaning.toml
+/usr/bin/time -l light python -m experiments.combination_cleaning --config configs/combination_cleaning_clean.toml
+```
+207 s, 247 s and 91 s; peak memory 412 MB for the second and below 100 MB for the others. The last two ran at the same time with one thread each. A look at the rankings on seeds 0 to 5 beforehand took another 49 s. Load average 1.5 and 86% of memory free before the confirmatory runs.
+
+**Results: declared tests** ([contaminated](results/2026-12-29-combination-cleaning/metrics.json), [clean](results/2026-12-29-combination-cleaning-clean/metrics.json)). Synthetic benchmark, held-out window, ten seeds. Eight of about 154 process trees are removed.
+
+| Primary comparison | Difference | Seeds higher / lower | p | Holm p |
+|---|---|---|---|---|
+| contaminated, average precision: own scores − no cleaning | 0.044 | 9 / 1 | 0.004 | 0.016 |
+| contaminated, chain detection: own scores − no cleaning | 0.175 | 9 / 0 | 0.004 | 0.016 |
+| contaminated, average precision: attribution − own scores | 0.024 | 8 / 2 | 0.037 | 0.037 |
+| contaminated, average precision: combination − token rarity, both after the same cleaning | 0.061 | 9 / 1 | 0.014 | 0.027 |
+| clean, average precision: own scores − no cleaning | -0.041 | 2 / 8 | 0.020 | (single test) |
+
+**Results: conditions** ([contaminated](results/2026-12-29-combination-cleaning/summary.csv), [clean](results/2026-12-29-combination-cleaning-clean/summary.csv)). Mean ± sample standard deviation over seeds 70 to 79, for the combination unless noted. F1 is that of the removed trees against the contaminated ones (4 on nine seeds, 5 on one).
+
+| Training window, trees removed by | F1 | Average precision | Chain detection | False-alarm rate |
+|---|---|---|---|---|
+| contaminated, none | 0 | 0.707 ± 0.049 | 0.683 ± 0.134 | 0.012 ± 0.011 |
+| contaminated, random | 0.017 ± 0.053 | 0.706 ± 0.043 | 0.654 ± 0.118 | 0.016 ± 0.015 |
+| contaminated, own scores | 0.578 ± 0.084 | 0.751 ± 0.058 | 0.858 ± 0.113 | 0.060 ± 0.047 |
+| contaminated, attribution to the classifier only | 0.445 ± 0.102 | 0.754 ± 0.057 | 0.779 ± 0.048 | 0.047 ± 0.042 |
+| contaminated, attribution | 0.677 ± 0.032 | 0.775 ± 0.043 | 0.925 ± 0.076 | 0.053 ± 0.036 |
+| contaminated, planted contamination (reference) | 1 | 0.792 ± 0.035 | 0.921 ± 0.097 | 0.031 ± 0.019 |
+| contaminated, none; token rarity | 0 | 0.621 ± 0.047 | 0.700 ± 0.105 | 0.025 ± 0.013 |
+| contaminated, own scores of the combination; token rarity | 0.578 ± 0.084 | 0.690 ± 0.043 | 0.817 ± 0.117 | 0.051 ± 0.028 |
+| clean, none | 1 | 0.791 ± 0.023 | 0.946 ± 0.076 | 0.031 ± 0.019 |
+| clean, random | 0 | 0.791 ± 0.047 | 0.950 ± 0.081 | 0.028 ± 0.020 |
+| clean, own scores | 0 | 0.750 ± 0.061 | 0.975 ± 0.079 | 0.087 ± 0.060 |
+
+How well each ranking of the uncleaned window puts the contaminated trees first (average precision):
+
+| Combination's own scores | Token rarity's own | Classifier's own | Attribution, combination | Attribution, token rarity | Attribution, classifier |
+|---|---|---|---|---|---|
+| 0.737 ± 0.112 | 0.489 ± 0.143 | 0.496 ± 0.133 | 1.000 ± 0.000 | 1.000 ± 0.000 | 0.641 ± 0.122 |
+
+- **Self-cleaning helps when there is something to clean.** Average precision rises by 0.044 and chain detection by 0.175. Random removal of as many trees does neither. The eight removed trees include 3.5 contaminated and 4.5 benign ones on average.
+- **It costs about as much when there is not.** On clean windows average precision falls by 0.041 and the false-alarm rate rises from 0.031 to 0.087 on every seed (secondary, adjusted p = 0.006). Random removal costs nothing measurable, so the harm comes from which trees are removed, probably unusual benign programs that the detector then no longer knows. In average precision, a defender gains from this procedure only if the window is about as likely to be contaminated as not, or more.
+- **More chains are detected partly because more is flagged.** The false-alarm rate rises from 0.012 to 0.060 (secondary, all ten seeds, adjusted p = 0.016). The gain in average precision does not depend on the threshold.
+- **The combination ranks its contamination better than either part does**, on average: 0.737 against 0.489 and 0.496. This was not a declared test.
+- **Attribution is better than self-scoring, by a small margin.** It ranks every contaminated tree above every benign one on all ten seeds and gains another 0.024 in average precision. In chain detection the advantage (0.067) is not significant after adjustment (secondary, p = 0.094). With eight trees removed it still discards 3.9 benign trees, which leaves it 0.017 below the planted reference on average.
+- **Token rarity does the finding.** Exact refits of token rarity alone already rank the contamination perfectly; influence on the classifier alone does not (0.641).
+- **After the same cleaning the combination is ahead of token rarity** in average precision. In chain detection the difference (0.042) is not significant (secondary, adjusted p = 0.188). This does not settle the test that failed on 2026-12-28, which compared the two without cleaning.
+- **`credential_harvest` recovers in part.** Its chains are detected in 0.100 of cases without cleaning, 0.433 with own scores, 0.700 with attribution and 0.683 with the planted contamination removed.
+- **Rounds did not help.** On the development seeds, 8 trees in rounds of 4 did no better than 8 at once, and 12 in rounds did worse, which suggests that masking between trees is not what limits the ranking there.
+
+**Interpretation and caveats.**
+- The perfect attribution ranking depends on a favourable incident. In all ten benchmarks the contamination contains all four attack templates, and so do the incident's eight attacks. On 2026-12-23 the F1 of a Gauss-Newton ranking fell from 0.850 to 0.300 when the known attacks were of other templates; that case was not repeated here.
+- The held-out window has the same four templates too. Whether cleaning helps against attacks unlike those in the contamination is not measured.
+- The procedure always spends its budget and has no way to recognise a clean window. The surprisal scale is fitted on the window itself, so some training processes look unusual on it whether or not any belongs to an attack.
+- The budget was selected by a margin of 0.004 over its neighbours, so 8 is not a sharp optimum. It is about twice the number of contaminated trees at this rate, and other rates were not tried.
+- Seeds 70 to 79 are now used.
+
+**Next step.** The cost on clean windows is the obstacle. Either confirm removals before making them, for example by dropping a high-ranked tree only if its removal changes the scores of other suspicious processes, or down-weight instead of removing. Then repeat attribution with incidents that lack the contaminated templates, on seeds from 80. PGExplainer remains to be ported.
