@@ -1,0 +1,81 @@
+# How much should a detector fitted after self-cleaning count against the one
+# fitted before it? Chooses the weight on seeds 0-5 by average precision on a
+# held-out window, averaged over clean and contaminated training windows. The
+# removal is the one of configs/combination_cleaning.toml: the eight process
+# trees the detector itself finds most unusual. Weight 0 (no cleaning) and
+# weight 1 (ordinary cleaning) are candidates; the earlier candidate wins ties.
+# random_half shows what averaging two detectors gives when the removed trees
+# are arbitrary; it is not a candidate. Chosen here, tested by
+# configs/blended_cleaning.toml on other seeds. All values are synthetic.
+
+seeds = [0, 1, 2, 3, 4, 5]
+slug = "blended-cleaning-development"
+classifier_seeds = [0, 1]
+output_root = "research/results"
+folds = 5
+quantile = 0.95
+held_out = { seed_offset = 1000, overrides = { test_sessions = 80, test_attacks = 12 } }
+
+[base]
+train_sessions = 150
+test_sessions = 60
+test_attacks = 8
+benign_noise_rate = 0.05
+camouflage = "full"
+
+[settings.clean]
+[settings.contaminated]
+contamination_rate = 0.05
+
+[detector.embedding]
+vector_size = 30
+window = 5
+epochs = 5
+
+[detector.classifier]
+hidden = 32
+dropout = 0.5
+epochs = 100
+normalize_output = false
+double_softmax = false
+
+[conditions.none]
+ranking = "own"
+weight = 0.0
+[conditions.quarter]
+ranking = "own"
+budget = 8
+weight = 0.25
+[conditions.half]
+ranking = "own"
+budget = 8
+weight = 0.5
+[conditions.three_quarters]
+ranking = "own"
+budget = 8
+weight = 0.75
+[conditions.cleaned]
+ranking = "own"
+budget = 8
+weight = 1.0
+# The same detectors as half and cleaned with the threshold of 2026-12-29,
+# which rests on the kept processes only.
+[conditions.half_kept]
+ranking = "own"
+budget = 8
+weight = 0.5
+threshold = "kept"
+[conditions.cleaned_kept]
+ranking = "own"
+budget = 8
+weight = 1.0
+threshold = "kept"
+[conditions.random_half]
+ranking = "random"
+budget = 8
+weight = 0.5
+
+[selection]
+settings = ["clean", "contaminated"]
+field = "quality.average_precision"
+candidates = ["none", "quarter", "half", "three_quarters", "cleaned"]

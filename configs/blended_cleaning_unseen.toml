@@ -1,0 +1,77 @@
+# Does self-cleaning, blended or not, help against attacks unlike the ones in
+# the training window? In each setting the contamination comes from two attack
+# templates and the held-out window's attacks from the other two. Same
+# procedure, weight, budget and seeds as configs/blended_cleaning.toml.
+# Fixed before this run, two-sided, on the held-out window: the primary family
+# compares the blend with no cleaning in average precision, once per setting,
+# Holm-adjusted together; the secondary family does the same for ordinary
+# cleaning. All values are synthetic.
+
+seeds = [80, 81, 82, 83, 84, 85, 86, 87, 88, 89]
+slug = "blended-cleaning-unseen"
+classifier_seeds = [0, 1]
+output_root = "research/results"
+folds = 5
+quantile = 0.95
+held_out = { seed_offset = 1000, overrides = { test_sessions = 80, test_attacks = 12 } }
+
+
+[base]
+train_sessions = 150
+test_sessions = 60
+test_attacks = 8
+benign_noise_rate = 0.05
+camouflage = "full"
+
+[settings.unseen_last]
+contamination_rate = 0.05
+templates = ["webshell_exfil", "phishing_dropper"]
+held_out = { templates = ["privesc_tamper", "credential_harvest"] }
+[settings.unseen_first]
+contamination_rate = 0.05
+templates = ["privesc_tamper", "credential_harvest"]
+held_out = { templates = ["webshell_exfil", "phishing_dropper"] }
+
+[detector.embedding]
+vector_size = 30
+window = 5
+epochs = 5
+
+[detector.classifier]
+hidden = 32
+dropout = 0.5
+epochs = 100
+normalize_output = false
+double_softmax = false
+
+[conditions.none]
+ranking = "own"
+weight = 0.0
+[conditions.half]
+ranking = "own"
+budget = 8
+weight = 0.5
+[conditions.cleaned]
+ranking = "own"
+budget = 8
+weight = 1.0
+
+[primary.blend_last]
+setting = "unseen_last"
+first = "half.quality.average_precision"
+second = "none.quality.average_precision"
+
+[primary.blend_first]
+setting = "unseen_first"
+first = "half.quality.average_precision"
+second = "none.quality.average_precision"
+
+[secondary.cleaned_last]
+setting = "unseen_last"
+first = "cleaned.quality.average_precision"
+second = "none.quality.average_precision"
+
+[secondary.cleaned_first]
+setting = "unseen_first"
+first = "cleaned.quality.average_precision"
+second = "none.quality.average_precision"

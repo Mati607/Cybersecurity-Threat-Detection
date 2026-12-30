@@ -1,0 +1,37 @@
+\section{Hedging a Cleaning Decision}
+\label{sec:blended-cleaning}
+
+\paragraph{Question.} The cleaning procedure of Section~\ref{sec:combination-cleaning} cannot tell whether the unusual process trees it removes are attack activity or rare benign programs. We ask whether keeping the detector from before the removal limits the damage when they are benign, and whether cleaning helps against attacks unlike those in the training window.
+
+\paragraph{Method.} Let $S_0$ and $S_1$ be the calibrated surprisals of the detector fitted before and after the removal. The blended detector reports $(1 - w)\,S_0 + w\,S_1$, so that $w = 0$ ignores the removal and $w = 1$ is ordinary cleaning. Averaging classifiers trained on different subsets has been proposed as a defence against poisoning~\cite{biggio2011bagging}; here only two detectors are averaged and one subset is chosen by the detector itself. The decision threshold is the $95\%$ quantile of the blended training scores, in which each process is scored by detectors that were not fitted on it, removed processes included.
+
+\paragraph{Break-even prior.} If cleaning changes a metric by $g > 0$ on contaminated windows and by $-c$ on clean ones, its expected change is zero when windows are contaminated with probability $c / (c + g)$. We report this value with a percentile bootstrap interval over benchmark seeds.
+
+\paragraph{Protocol.} Ranking and budget (eight trees) are those of Section~\ref{sec:combination-cleaning}. The weight $w = 0.5$ was chosen on six development seeds. Three primary tests, one test for harm on clean windows and two tests for unseen attacks were declared before ten fresh seeds were run (\texttt{research/results/2026-12-30-blended-cleaning} and \texttt{research/results/2026-12-30-blended-cleaning-unseen}).
+
+\paragraph{Results.} On clean windows the blend ranks processes better than ordinary cleaning, by $0.039$ in average precision (adjusted $p = 0.012$), and still loses $0.016$ against no cleaning ($p = 0.061$). On contaminated windows it exceeds no cleaning by $0.032$ in average precision and $0.138$ in chain detection, but neither difference is significant after adjustment ($p = 0.0625$ each). Averaging with a detector fitted without eight random trees does not change average precision noticeably (Table~\ref{tab:blended-cleaning}). The break-even prior is $0.33$ for the blend (interval $0.06$ to $0.77$) and $0.59$ for ordinary cleaning ($0.24$ to $0.96$).
+
+\paragraph{Unseen attacks.} We then took the contamination from two attack templates and the held-out attacks from the other two. Cleaning lowers mean average precision in both directions: ordinary cleaning by $0.042$ (adjusted $p = 0.084$) and $0.051$ ($p = 0.004$), the blend by $0.025$ ($p = 0.229$) and $0.023$ ($p = 0.035$). We thus find no benefit of cleaning for attacks unlike those that contaminated the window, and the break-even priors above hold only for those.
+
+\begin{table}[t]
+\centering
+\caption{Held-out detection with and without hedging, synthetic benchmark, mean $\pm$ sample standard deviation over ten seeds. The row marked $\dagger$ removes exactly the planted contamination and is a reference, not a method.}
+\label{tab:blended-cleaning}
+\small
+\begin{tabular}{llrrr}
+\toprule
+Window & Condition & Average precision & Chain detection & False-alarm rate \\
+\midrule
+Contaminated & no cleaning & $0.695 \pm 0.078$ & $0.600 \pm 0.170$ & $0.018 \pm 0.021$ \\
+ & ordinary cleaning & $0.732 \pm 0.095$ & $0.713 \pm 0.115$ & $0.026 \pm 0.030$ \\
+ & blend & $0.727 \pm 0.092$ & $0.738 \pm 0.147$ & $0.028 \pm 0.030$ \\
+ & blend, random trees & $0.697 \pm 0.086$ & $0.675 \pm 0.178$ & $0.021 \pm 0.024$ \\
+ & planted$^\dagger$ & $0.781 \pm 0.043$ & $0.812 \pm 0.082$ & $0.013 \pm 0.019$ \\
+\midrule
+Clean & no cleaning & $0.792 \pm 0.046$ & $0.958 \pm 0.090$ & $0.043 \pm 0.038$ \\
+ & ordinary cleaning & $0.737 \pm 0.098$ & $0.896 \pm 0.113$ & $0.049 \pm 0.035$ \\
+ & blend & $0.776 \pm 0.062$ & $0.950 \pm 0.087$ & $0.049 \pm 0.035$ \\
+ & blend, random trees & $0.796 \pm 0.043$ & $0.954 \pm 0.089$ & $0.045 \pm 0.036$ \\
+\bottomrule
+\end{tabular}
+\end{table}
