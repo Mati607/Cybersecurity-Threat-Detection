@@ -1038,3 +1038,71 @@ How well each ranking of the uncleaned window puts the contaminated trees first 
 - Seeds 70 to 79 are now used.
 
 **Next step.** The cost on clean windows is the obstacle. Either confirm removals before making them, for example by dropping a high-ranked tree only if its removal changes the scores of other suspicious processes, or down-weight instead of removing. Then repeat attribution with incidents that lack the contaminated templates, on seeds from 80. PGExplainer remains to be ported.
+
+## 2026-12-30 — Hedging self-cleaning by keeping the detector from before it
+
+**Question.** On 2026-12-29, removing the eight training process trees that the calibrated combination finds most unusual helped on contaminated windows and cost about as much on clean ones, and nothing in the procedure tells the two apart. If it cannot be known whether a removal was right, does it help to keep both detectors, the one fitted before the removal and the one fitted after it, and average their surprisals? And does cleaning help against attacks unlike the ones that contaminated the window?
+
+**Built.**
+- `BlendedDetector` (`xpids/blending.py`): weighted mean of the surprisals of two calibrated detectors. Weight 0 is no cleaning, weight 1 is ordinary cleaning. Its threshold is a quantile of the blended training scores, either of all training processes (removed ones included, scored by a detector that never saw them) or of the kept ones only, as on 2026-12-29.
+- `break_even_prior` and a bootstrap over seeds (`xpids/tradeoff.py`): the probability of contamination at which the expected gain on contaminated windows equals the expected loss on clean ones.
+- `experiments/blended_cleaning.py`, where a setting can also give the held-out window other attack templates than the training window, with a development and two confirmatory configurations.
+
+**Protocol.** Budget and ranking are those of 2026-12-29 and were not chosen again. A prototype on seeds 0 to 5 compared weights, budgets of 4, 8 and 12, the minimum and maximum of the two scores instead of their mean, and averages over detectors fitted on random halves of the trees. By average precision averaged over clean and contaminated windows, the means for all budgets and the maximum were nearly equal, and the minimum and the random halves were lower. The prototype's outputs were not kept, so no numbers from it are given. The development configuration then compared only the weight, by the criterion of 2026-12-29, and selected 0.5 (0.738, against 0.735 for ordinary cleaning and 0.712 for none). The three primary tests, one test for harm on clean windows (not adjusted, since adjusting would make a harm harder to detect), the secondary family and the two tests for unseen attacks were committed before any of the seeds 80 to 89 was run. Contamination rate 0.05, fully camouflaged setting, convex output layer, two classifier seeds per benchmark.
+
+**Commands.**
+```
+/usr/bin/time -l light python -m experiments.blended_cleaning --config configs/blended_cleaning_development.toml
+/usr/bin/time -l light python -m experiments.blended_cleaning --config configs/blended_cleaning.toml
+/usr/bin/time -l light python -m experiments.blended_cleaning --config configs/blended_cleaning_unseen.toml
+```
+121 s, 229 s and 136 s, each below 100 MB; the last two ran at the same time with one thread each. The prototype took another 139 s. Load average 2.1 and 85% of memory free before the confirmatory runs.
+
+**Results: declared tests** ([metrics.json](results/2026-12-30-blended-cleaning/metrics.json)). Synthetic benchmark, held-out window, ten seeds. "Blend" is weight 0.5.
+
+| Comparison | Difference | Seeds higher / lower | p | Holm p |
+|---|---|---|---|---|
+| primary, contaminated, average precision: blend − no cleaning | 0.032 | 8 / 2 | 0.037 | 0.0625 |
+| primary, contaminated, chain detection: blend − no cleaning | 0.138 | 6 / 1 | 0.031 | 0.0625 |
+| primary, clean, average precision: blend − ordinary cleaning | 0.039 | 9 / 1 | 0.004 | 0.012 |
+| harm, clean, average precision: blend − no cleaning | -0.016 | 2 / 8 | 0.061 | (single test) |
+
+**Results: conditions** ([summary.csv](results/2026-12-30-blended-cleaning/summary.csv)). Mean ± sample standard deviation over seeds 80 to 89. The threshold rests on all training processes unless noted.
+
+| Training window, condition | Average precision | Chain detection | False-alarm rate |
+|---|---|---|---|
+| contaminated, no cleaning | 0.695 ± 0.078 | 0.600 ± 0.170 | 0.018 ± 0.021 |
+| contaminated, blend | 0.727 ± 0.092 | 0.738 ± 0.147 | 0.028 ± 0.030 |
+| contaminated, ordinary cleaning | 0.732 ± 0.095 | 0.713 ± 0.115 | 0.026 ± 0.030 |
+| contaminated, ordinary cleaning, threshold on kept processes (2026-12-29) | 0.732 ± 0.095 | 0.917 ± 0.106 | 0.065 ± 0.050 |
+| contaminated, blend with random removal | 0.697 ± 0.086 | 0.675 ± 0.178 | 0.021 ± 0.024 |
+| contaminated, planted contamination removed (reference) | 0.781 ± 0.043 | 0.812 ± 0.082 | 0.013 ± 0.019 |
+| clean, no cleaning | 0.792 ± 0.046 | 0.958 ± 0.090 | 0.043 ± 0.038 |
+| clean, blend | 0.776 ± 0.062 | 0.950 ± 0.087 | 0.049 ± 0.035 |
+| clean, ordinary cleaning | 0.737 ± 0.098 | 0.896 ± 0.113 | 0.049 ± 0.035 |
+| clean, ordinary cleaning, threshold on kept processes (2026-12-29) | 0.737 ± 0.098 | 0.954 ± 0.089 | 0.085 ± 0.061 |
+| clean, blend with random removal | 0.796 ± 0.043 | 0.954 ± 0.089 | 0.045 ± 0.036 |
+
+**Results: held-out attacks from templates that the contamination lacks** ([metrics.json](results/2026-12-30-blended-cleaning-unseen/metrics.json), same seeds). Average precision; differences are against no cleaning, with p-values adjusted over the two settings.
+
+| Contamination | Held-out attacks | None | Blend | Ordinary cleaning | Blend − none | Cleaning − none |
+|---|---|---|---|---|---|---|
+| `webshell_exfil`, `phishing_dropper` | `privesc_tamper`, `credential_harvest` | 0.661 ± 0.093 | 0.636 ± 0.108 | 0.619 ± 0.107 | -0.025 (p = 0.229) | -0.042 (p = 0.084) |
+| `privesc_tamper`, `credential_harvest` | `webshell_exfil`, `phishing_dropper` | 0.834 ± 0.040 | 0.812 ± 0.064 | 0.784 ± 0.087 | -0.023 (p = 0.035) | -0.051 (p = 0.004) |
+
+- **The hedge is safer than cleaning, which is the one primary result that holds.** On clean windows the blend loses 0.016 of average precision where ordinary cleaning loses 0.055. On contaminated ones the two do not differ measurably (-0.005, secondary, adjusted p = 0.438).
+- **Its gain over no cleaning is not confirmed.** Average precision and chain detection both rise on contaminated windows, but the adjusted p-values are 0.0625 each. Ordinary cleaning gained 0.037 here, close to the 0.044 of 2026-12-29, so the effect has about the same size and these seeds vary more.
+- **Some harm on clean windows probably remains.** The loss of 0.016 occurs on eight of ten seeds (p = 0.061).
+- **Break-even.** In average precision the blend pays off when contamination is more likely than 0.33, ordinary cleaning when it is more likely than 0.59. The 95% bootstrap intervals over seeds are wide and overlap (0.06 to 0.77, and 0.24 to 0.96).
+- **Averaging alone does not explain the gain.** A blend with a detector fitted without eight random trees stays at the level of no cleaning (0.697 against 0.695). The direct comparison with it is 0.030 in favour of the blend but not significant after adjustment (secondary, p = 0.078).
+- **Cleaning does not help against other attacks.** When the held-out attacks come from templates that the contamination lacks, removal lowers mean average precision in both settings (significantly in the second), although it finds contaminated trees there too (F1 0.536 and 0.369). Ordinary cleaning loses about as much as on clean windows, and the blend about half of that. This suggests that cleaning helps by letting the detector stop treating those particular attacks as normal, and not in general. In the first setting chain detection falls as well, from 0.767 to 0.625 with the blend and 0.512 with ordinary cleaning.
+- **The threshold is a separate choice, and an uncomfortable one.** Counting the removed processes keeps the false-alarm rate of ordinary cleaning on clean windows at 0.049 instead of 0.085, but on contaminated windows chain detection is then 0.713 instead of 0.917. `credential_harvest` pays most of that: 0.133 of its chains detected instead of 0.667.
+
+**Interpretation and caveats.**
+- The break-even prior assumes that future attacks resemble the contamination. For attacks of other kinds there is no gain to set against the loss, so the probabilities above are lower bounds in practice.
+- The 2026-12-29 result was measured with the same four templates in the contamination and in the held-out window. It should be read with that restriction, which its entry listed as untested.
+- Blending needs two fitted detectors in operation. Its training cost is the same as that of cleaning, which fits the first detector anyway to rank the trees.
+- The two confirmatory runs share their seeds and are not independent evidence.
+- One contamination rate and one budget were used. Seeds 80 to 89 are now used.
+
+**Next step.** Hedging reduces the cost of a wrong removal but does not make removals better: of the eight trees about half are benign, and removing only the planted ones reaches 0.781. The benign ones are the target. Attribution ranked the contamination perfectly when the incident contained its templates, so the open cases are incidents that lack them, and an analyst who confirms a few trees before removal. PGExplainer remains to be ported.
