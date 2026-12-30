@@ -1,0 +1,137 @@
+# Does averaging the detector from before a self-cleaning with the one from
+# after it keep the gain on contaminated training windows and lose less on
+# clean ones? The weight of 0.5 was selected by
+# configs/blended_cleaning_development.toml on seeds 0-5; these seeds were not
+# used by any earlier experiment. cleaned_kept is the procedure of 2026-12-29.
+# Fixed before this run, two-sided, all on the held-out window:
+#   primary, Holm-adjusted together:
+#     blend_ranks_better, blend_detects_more: against no cleaning on
+#       contaminated windows, in average precision and attack chains detected;
+#     blend_costs_less: against ordinary cleaning on clean windows, in average
+#       precision;
+#   harm, a single test that is not adjusted, because adjusting would make a
+#     harm harder to detect: against no cleaning on clean windows.
+# The secondary family is adjusted separately. averaging_alone asks whether
+# removing the trees the detector finds unusual matters, or whether averaging
+# with a detector fitted without eight arbitrary trees does as well. The
+# break-even priors are descriptive. All values are synthetic.
+
+seeds = [80, 81, 82, 83, 84, 85, 86, 87, 88, 89]
+slug = "blended-cleaning"
+classifier_seeds = [0, 1]
+output_root = "research/results"
+folds = 5
+quantile = 0.95
+held_out = { seed_offset = 1000, overrides = { test_sessions = 80, test_attacks = 12 } }
+
+
+[base]
+train_sessions = 150
+test_sessions = 60
+test_attacks = 8
+benign_noise_rate = 0.05
+camouflage = "full"
+
+[settings.clean]
+[settings.contaminated]
+contamination_rate = 0.05
+
+[detector.embedding]
+vector_size = 30
+window = 5
+epochs = 5
+
+[detector.classifier]
+hidden = 32
+dropout = 0.5
+epochs = 100
+normalize_output = false
+double_softmax = false
+
+[conditions.none]
+ranking = "own"
+weight = 0.0
+[conditions.half]
+ranking = "own"
+budget = 8
+weight = 0.5
+[conditions.cleaned]
+ranking = "own"
+budget = 8
+weight = 1.0
+[conditions.cleaned_kept]
+ranking = "own"
+budget = 8
+weight = 1.0
+threshold = "kept"
+[conditions.random_half]
+ranking = "random"
+budget = 8
+weight = 0.5
+# Knows the planted contamination.
+[conditions.planted]
+ranking = "planted"
+weight = 1.0
+settings = ["contaminated"]
+
+[primary.blend_ranks_better]
+setting = "contaminated"
+first = "half.quality.average_precision"
+second = "none.quality.average_precision"
+
+[primary.blend_detects_more]
+setting = "contaminated"
+first = "half.detection.chain_detection_rate"
+second = "none.detection.chain_detection_rate"
+
+[primary.blend_costs_less]
+setting = "clean"
+first = "half.quality.average_precision"
+second = "cleaned.quality.average_precision"
+
+[harm.blend_on_clean_windows]
+setting = "clean"
+first = "half.quality.average_precision"
+second = "none.quality.average_precision"
+
+[secondary.gain_given_up]
+setting = "contaminated"
+first = "half.quality.average_precision"
+second = "cleaned.quality.average_precision"
+
+[secondary.averaging_alone]
+setting = "contaminated"
+first = "half.quality.average_precision"
+second = "random_half.quality.average_precision"
+
+[secondary.cleaning_on_clean_windows]
+setting = "clean"
+first = "cleaned.quality.average_precision"
+second = "none.quality.average_precision"
+
+[secondary.false_alarms_on_clean_windows]
+setting = "clean"
+first = "half.detection.false_alarm_rate"
+second = "none.detection.false_alarm_rate"
+
+[secondary.false_alarms_against_2026_12_29]
+setting = "clean"
+first = "half.detection.false_alarm_rate"
+second = "cleaned_kept.detection.false_alarm_rate"
+
+[secondary.false_alarms_on_contaminated_windows]
+setting = "contaminated"
+first = "half.detection.false_alarm_rate"
+second = "none.detection.false_alarm_rate"
+
+[break_even.half]
+contaminated = "contaminated"
+clean = "clean"
+first = "half.quality.average_precision"
+second = "none.quality.average_precision"
+
+[break_even.cleaned]
+contaminated = "contaminated"
+clean = "clean"
+first = "cleaned.quality.average_precision"
+second = "none.quality.average_precision"
