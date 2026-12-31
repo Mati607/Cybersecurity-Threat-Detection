@@ -1106,3 +1106,68 @@ How well each ranking of the uncleaned window puts the contaminated trees first 
 - One contamination rate and one budget were used. Seeds 80 to 89 are now used.
 
 **Next step.** Hedging reduces the cost of a wrong removal but does not make removals better: of the eight trees about half are benign, and removing only the planted ones reaches 0.781. The benign ones are the target. Attribution ranked the contamination perfectly when the incident contained its templates, so the open cases are incidents that lack them, and an analyst who confirms a few trees before removal. PGExplainer remains to be ported.
+
+## 2026-12-31 — An analyst confirms training trees before they are removed
+
+**Question.** About half of the eight training process trees that the calibrated combination removes from its own window are benign, and on 2026-12-30 cleaning lowered mean average precision whenever the window was clean or the later attacks were of another kind. What changes if an analyst looks at the same number of trees and only the confirmed ones are removed? And does a confirmed tree help to find the next one?
+
+**Built.**
+- `review` (`xpids/review.py`): inspects a fixed number of units, one at a time, and asks for new scores after each confirmation. `SimulatedAnalyst` judges units from the planted ground truth, with optional errors in both directions.
+- `masking_scores` (`xpids/attribution/masking.py`): leave-group-out attribution in which confirmed *training* trees take the place of known test attacks. They are left out of the window, and every other tree is scored by how much its removal would make them look more unusual to token rarity. This needs no incident.
+- `interleaved`: alternates between two rankings.
+- `experiments/reviewed_cleaning.py` with a development and two confirmatory configurations.
+
+**Protocol.** Eight inspections, the budget of the two previous entries, not chosen again. Four orders of inspection were compared on seeds 0 to 5 by the share of contaminated trees found, over three kinds of contamination: the detector's own scores, the same after refitting without the confirmed trees, masking scores after the first confirmation, and masking interleaved with own scores. Interleaving was selected by a margin of 0.003 (0.756, against 0.753 for own scores, 0.744 refitted and 0.644 masking alone), which is no evidence that it is better than own scores. The tests were then committed before any of the seeds 90 to 99 was run. The fallible analyst makes either error with probability 0.2; that rate is an assumption. Contamination rate 0.05, fully camouflaged setting, convex output layer, two classifier seeds per benchmark.
+
+**Commands.**
+```
+/usr/bin/time -l light python -m experiments.reviewed_cleaning --config configs/reviewed_cleaning_development.toml
+/usr/bin/time -l light python -m experiments.reviewed_cleaning --config configs/reviewed_cleaning.toml
+/usr/bin/time -l light python -m experiments.reviewed_cleaning --config configs/reviewed_cleaning_unseen.toml
+```
+298 s, 323 s and 212 s, each below 100 MB; the last two ran at the same time with one thread each. A timing run on seed 0 took another 33 s. Together about 14 minutes, more than the 10 planned: the masking scores need a refit of token rarity per tree and confirmation, and the cost was underestimated. Load average 1.8 and 86% of memory free before the confirmatory runs.
+
+**Results: declared tests** ([metrics.json](results/2026-12-31-reviewed-cleaning/metrics.json)). Synthetic benchmark, held-out window, ten seeds. "Reviewed" is eight inspections in the interleaved order by an analyst without errors.
+
+| Comparison | Difference | Seeds higher / lower | p | Holm p |
+|---|---|---|---|---|
+| primary, contaminated, average precision: reviewed − no cleaning | 0.093 | 10 / 0 | 0.002 | 0.006 |
+| primary, contaminated, average precision: reviewed − removal without review | 0.022 | 6 / 4 | 0.170 | 0.340 |
+| primary, contaminated, share of contaminated trees found: interleaved − own order | 0.050 | 3 / 1 | 0.375 | 0.375 |
+| harm, clean, average precision: fallible analyst − no cleaning | 0.006 | 6 / 4 | 0.328 | (single test) |
+
+**Results: conditions** ([summary.csv](results/2026-12-31-reviewed-cleaning/summary.csv)). Mean ± sample standard deviation over seeds 90 to 99.
+
+| Training window, condition | Average precision | Chain detection | False-alarm rate |
+|---|---|---|---|
+| contaminated, no cleaning | 0.698 ± 0.090 | 0.717 ± 0.129 | 0.014 ± 0.015 |
+| contaminated, eight trees removed without review | 0.769 ± 0.055 | 0.942 ± 0.081 | 0.051 ± 0.031 |
+| contaminated, reviewed, interleaved order | 0.791 ± 0.051 | 0.946 ± 0.092 | 0.027 ± 0.030 |
+| contaminated, reviewed, own order | 0.780 ± 0.062 | 0.904 ± 0.100 | 0.026 ± 0.031 |
+| contaminated, reviewed by the fallible analyst | 0.782 ± 0.033 | 0.912 ± 0.101 | 0.024 ± 0.025 |
+| contaminated, planted contamination removed (reference) | 0.791 ± 0.052 | 0.971 ± 0.062 | 0.028 ± 0.029 |
+| clean, no cleaning (and reviewed without errors) | 0.802 ± 0.046 | 0.963 ± 0.063 | 0.028 ± 0.029 |
+| clean, eight trees removed without review | 0.775 ± 0.061 | 0.975 ± 0.056 | 0.075 ± 0.049 |
+| clean, reviewed by the fallible analyst | 0.808 ± 0.038 | 0.942 ± 0.060 | 0.033 ± 0.019 |
+
+**Results: held-out attacks from templates that the contamination lacks** ([metrics.json](results/2026-12-31-reviewed-cleaning-unseen/metrics.json), same seeds). Average precision, p-values adjusted over the two settings.
+
+| Contamination | Held-out attacks | No cleaning | Reviewed | Difference | Contaminated trees found |
+|---|---|---|---|---|---|
+| `webshell_exfil`, `phishing_dropper` | `privesc_tamper`, `credential_harvest` | 0.663 ± 0.095 | 0.710 ± 0.096 | 0.047 (p = 0.016) | 1.000 |
+| `privesc_tamper`, `credential_harvest` | `webshell_exfil`, `phishing_dropper` | 0.837 ± 0.036 | 0.848 ± 0.028 | 0.011 (p = 0.029) | 0.600 |
+
+- **Removing confirmed trees helps on every seed.** Average precision rises by 0.093 and chain detection by 0.229 (secondary, adjusted p = 0.016). Eight inspections find 0.935 of the contaminated trees, and average precision is level with removing the planted contamination exactly.
+- **An advantage over removal without review is not confirmed** on contaminated windows. The mean is 0.022 higher, but on six seeds of ten only. Chain detection is the same; the false-alarm rate is lower by 0.024 (secondary, adjusted p = 0.035). On contaminated windows, then, review mainly saves false alarms.
+- **The case for review is the clean window.** An analyst without errors changes nothing there, by construction. The fallible one removes 1.9 benign trees on average and no loss in average precision was found (+0.006). Removal without review is 0.033 below the fallible analyst, but that secondary comparison does not survive adjustment (p = 0.033, adjusted 0.166). Mean chain detection is slightly lower with the fallible analyst than without cleaning (0.942 against 0.963); this was not tested.
+- **A fallible analyst is still useful.** With errors in both directions at 0.2, average precision on contaminated windows rises by 0.084 over no cleaning (secondary, adjusted p = 0.027).
+- **Confirmed trees do not measurably help to find others.** Interleaving found more contaminated trees on three seeds and fewer on one. Following the masking scores alone was the worst order on the development seeds: a confirmed tree leads to others of its own kind and then to benign trees that share common tokens with it, not to attacks of other kinds.
+- **Correct cleaning also helps against other attacks.** In both settings of the second table the reviewed removal raises average precision on nine seeds of ten. The 2026-12-30 entry read its losses there as a sign that cleaning only helps against look-alike attacks. The new result points to another reading: the losses came from the benign trees that were removed with the contamination. The two were measured on different seeds, and removal without review was not repeated in these settings, so this is an inference and not a paired comparison.
+
+**Interpretation and caveats.**
+- The analyst is a random draw from the ground truth. Real errors would be correlated: an attack that looks benign to a detector may look benign to a person too, and similar trees would be misjudged together. Nothing here measures a human.
+- Inspection has a cost that average precision does not show. On these windows of about 154 trees, 8 inspections are 5% of the window; whether that share would suffice on larger windows is unknown.
+- `privesc_tamper` and `credential_harvest` contamination is hard to find (0.600 of the trees), so the review depends on the detector's first ranking.
+- The two confirmatory runs share their seeds and are not independent evidence. One contamination rate and one inspection budget were used. Seeds 90 to 99 are now used.
+
+**Next step.** What an analyst needs in order to judge a tree is an explanation of why it was proposed, which is the joint report of M6: the events behind the score together with the training trees that support or mask it. PGExplainer, and a threshold for contaminated windows, remain open.
