@@ -24,6 +24,8 @@ projections of the per-node margin gradients of
 :mod:`xpids.attribution.margins` over an ensemble of refits.
 :mod:`xpids.attribution.selection` chooses an estimate's hyper-parameters on
 fitting subsets and scores the choice on held-out ones.
+:mod:`xpids.attribution.masking` attributes to training units that an
+analyst has confirmed as attack activity, in place of known test attacks.
 """
 
 from xpids.attribution.agreement import Agreement, agreement
@@ -55,6 +57,7 @@ from xpids.attribution.loo import (
     retraining_noise,
     seed_averaged_leave_group_out,
 )
+from xpids.attribution.masking import masking_scores
 from xpids.attribution.quality import RankingQuality, random_scores, ranking_quality, units_from_process_scores
 from xpids.attribution.removal import RemovalCurve, removal_curve
 from xpids.attribution.reoptimise import (
@@ -135,6 +138,7 @@ __all__ = [
     "leave_group_out",
     "linear_datamodel",
     "linear_datamodeling_score",
+    "masking_scores",
     "matrix_lds",
     "pooled_choice",
     "random_scores",
