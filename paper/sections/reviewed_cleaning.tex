@@ -1,0 +1,37 @@
+\section{Review before Removal}
+\label{sec:reviewed-cleaning}
+
+\paragraph{Question.} Sections~\ref{sec:combination-cleaning} and~\ref{sec:blended-cleaning} removed training process trees without knowing whether they were attack activity. We ask what changes if an analyst inspects the same number of trees and only the confirmed ones are removed, and whether confirmed trees help to find others. Analyst feedback has been combined with anomaly detection before~\cite{veeramachaneni2016ai2}; here the feedback concerns the training window and decides what the detector is refitted on.
+
+\paragraph{Method.} A review inspects $k$ trees one at a time. Let $C$ be the set of trees confirmed so far. Besides the detector's own cross-fitted scores we use a \emph{masking score}: token rarity is fitted on the window without $C$, and each remaining tree $u$ is scored by the mean increase in the surprisal of the processes in $C$ when $u$ is left out as well. This is leave-group-out attribution with confirmed training trees in the place of known test attacks. The analyst is simulated from the ground truth. The fallible analyst takes an attack for benign, and a benign tree for an attack, with probability $0.2$ each, independently between trees; these rates are assumptions.
+
+\paragraph{Protocol.} We use $k = 8$, the number of trees removed in the previous sections. Among four orders of inspection, alternating between masking scores and own scores was selected on six development seeds, by a margin of only $0.003$ in the share of contaminated trees found. Three primary tests, one test for harm on clean windows and two tests for unseen attacks were declared before ten fresh seeds were run (\texttt{research/results/2026-12-31-reviewed-cleaning} and \texttt{research/results/2026-12-31-reviewed-cleaning-unseen}).
+
+\paragraph{Results.} On contaminated windows, reviewed removal raises average precision by $0.093$ over no cleaning, on all ten seeds (adjusted $p = 0.006$), to the level of removing the planted contamination exactly (Table~\ref{tab:reviewed-cleaning}). Its advantage over removing eight trees without review, $0.022$, is not significant (adjusted $p = 0.340$), and neither is the advantage of the alternating order over the detector's own order in the share of trees found ($0.050$, $p = 0.375$). On clean windows an analyst without errors leaves the detector unchanged by construction. With the fallible analyst we find no loss in average precision ($+0.006$, $p = 0.328$).
+
+\paragraph{Unseen attacks.} When the held-out attacks come from the two templates that the contamination lacks, reviewed removal raises average precision by $0.047$ (adjusted $p = 0.016$) and $0.011$ ($p = 0.029$). In Section~\ref{sec:blended-cleaning}, removal without review lowered it in the same settings on other seeds. Together this suggests that those losses came from the benign trees that were removed and not from removing the contamination; the two procedures were not compared on the same seeds.
+
+\paragraph{Limitations.} No human judgement is measured. Real errors would be correlated between similar trees, which independent draws do not represent, and only one inspection budget, contamination rate and window size were used.
+
+\begin{table}[t]
+\centering
+\caption{Held-out detection with and without review, synthetic benchmark, mean $\pm$ sample standard deviation over ten seeds. The row marked $\dagger$ removes exactly the planted contamination and is a reference, not a method.}
+\label{tab:reviewed-cleaning}
+\small
+\begin{tabular}{llrrr}
+\toprule
+Window & Condition & Average precision & Chain detection & False-alarm rate \\
+\midrule
+Contaminated & no cleaning & $0.698 \pm 0.090$ & $0.717 \pm 0.129$ & $0.014 \pm 0.015$ \\
+ & eight removed, no review & $0.769 \pm 0.055$ & $0.942 \pm 0.081$ & $0.051 \pm 0.031$ \\
+ & reviewed & $0.791 \pm 0.051$ & $0.946 \pm 0.092$ & $0.027 \pm 0.030$ \\
+ & reviewed, own order & $0.780 \pm 0.062$ & $0.904 \pm 0.100$ & $0.026 \pm 0.031$ \\
+ & reviewed, fallible analyst & $0.782 \pm 0.033$ & $0.912 \pm 0.101$ & $0.024 \pm 0.025$ \\
+ & planted$^\dagger$ & $0.791 \pm 0.052$ & $0.971 \pm 0.062$ & $0.028 \pm 0.029$ \\
+\midrule
+Clean & no cleaning & $0.802 \pm 0.046$ & $0.963 \pm 0.063$ & $0.028 \pm 0.029$ \\
+ & eight removed, no review & $0.775 \pm 0.061$ & $0.975 \pm 0.056$ & $0.075 \pm 0.049$ \\
+ & reviewed, fallible analyst & $0.808 \pm 0.038$ & $0.942 \pm 0.060$ & $0.033 \pm 0.019$ \\
+\bottomrule
+\end{tabular}
+\end{table}
