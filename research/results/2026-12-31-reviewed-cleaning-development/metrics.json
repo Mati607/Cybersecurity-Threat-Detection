@@ -1,0 +1,6106 @@
+{
+  "note": "synthetic benchmark; no real data",
+  "per_seed": {
+    "contaminated": [
+      {
+        "conditions": {
+          "interleaved": {
+            "removal": {
+              "f1": 0.6666666666666666,
+              "precision": 1.0,
+              "recall": 0.5,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.5,
+              "inspected": 8.0
+            }
+          },
+          "interleaved_12": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 12.0
+            }
+          },
+          "interleaved_4": {
+            "removal": {
+              "f1": 0.6666666666666666,
+              "precision": 1.0,
+              "recall": 0.5,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.5,
+              "inspected": 4.0
+            }
+          },
+          "masking": {
+            "removal": {
+              "f1": 0.6666666666666666,
+              "precision": 1.0,
+              "recall": 0.5,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.5,
+              "inspected": 8.0
+            }
+          },
+          "masking_12": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 12.0
+            }
+          },
+          "masking_4": {
+            "removal": {
+              "f1": 0.4,
+              "precision": 1.0,
+              "recall": 0.25,
+              "removed": 1.0
+            },
+            "review": {
+              "confirmed": 1.0,
+              "found": 1.0,
+              "found_share": 0.25,
+              "inspected": 4.0
+            }
+          },
+          "own": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 8.0
+            }
+          },
+          "own_12": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 12.0
+            }
+          },
+          "own_4": {
+            "removal": {
+              "f1": 0.6666666666666666,
+              "precision": 1.0,
+              "recall": 0.5,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.5,
+              "inspected": 4.0
+            }
+          },
+          "refitted": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 8.0
+            }
+          }
+        },
+        "contaminated_units": 4,
+        "found_after": {
+          "interleaved": [
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "interleaved_12": [
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3,
+            4,
+            4,
+            4
+          ],
+          "interleaved_4": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "masking": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2
+          ],
+          "masking_12": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            3,
+            4
+          ],
+          "masking_4": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "own": [
+            1,
+            2,
+            2,
+            2,
+            3,
+            4,
+            4,
+            4
+          ],
+          "own_12": [
+            1,
+            2,
+            2,
+            2,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "own_4": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "refitted": [
+            1,
+            2,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "seed": 0,
+        "templates": {
+          "held_out": [
+            "credential_harvest",
+            "phishing_dropper",
+            "privesc_tamper",
+            "webshell_exfil"
+          ],
+          "training": [
+            "credential_harvest",
+            "phishing_dropper",
+            "privesc_tamper",
+            "webshell_exfil"
+          ]
+        },
+        "units": 154
+      },
+      {
+        "conditions": {
+          "interleaved": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 8.0
+            }
+          },
+          "interleaved_12": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 12.0
+            }
+          },
+          "interleaved_4": {
+            "removal": {
+              "f1": 0.6666666666666666,
+              "precision": 1.0,
+              "recall": 0.5,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.5,
+              "inspected": 4.0
+            }
+          },
+          "masking": {
+            "removal": {
+              "f1": 0.8571428571428571,
+              "precision": 1.0,
+              "recall": 0.75,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.75,
+              "inspected": 8.0
+            }
+          },
+          "masking_12": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 12.0
+            }
+          },
+          "masking_4": {
+            "removal": {
+              "f1": 0.8571428571428571,
+              "precision": 1.0,
+              "recall": 0.75,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.75,
+              "inspected": 4.0
+            }
+          },
+          "own": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 8.0
+            }
+          },
+          "own_12": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 12.0
+            }
+          },
+          "own_4": {
+            "removal": {
+              "f1": 0.6666666666666666,
+              "precision": 1.0,
+              "recall": 0.5,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.5,
+              "inspected": 4.0
+            }
+          },
+          "refitted": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 8.0
+            }
+          }
+        },
+        "contaminated_units": 4,
+        "found_after": {
+          "interleaved": [
+            1,
+            1,
+            1,
+            2,
+            3,
+            3,
+            4,
+            4
+          ],
+          "interleaved_12": [
+            1,
+            1,
+            1,
+            2,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "interleaved_4": [
+            1,
+            1,
+            1,
+            2
+          ],
+          "masking": [
+            1,
+            1,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "masking_12": [
+            1,
+            1,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4,
+            4
+          ],
+          "masking_4": [
+            1,
+            1,
+            2,
+            3
+          ],
+          "own": [
+            1,
+            1,
+            2,
+            2,
+            3,
+            4,
+            4,
+            4
+          ],
+          "own_12": [
+            1,
+            1,
+            2,
+            2,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "own_4": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "refitted": [
+            1,
+            2,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "seed": 1,
+        "templates": {
+          "held_out": [
+            "credential_harvest",
+            "phishing_dropper",
+            "privesc_tamper",
+            "webshell_exfil"
+          ],
+          "training": [
+            "credential_harvest",
+            "phishing_dropper",
+            "privesc_tamper",
+            "webshell_exfil"
+          ]
+        },
+        "units": 154
+      },
+      {
+        "conditions": {
+          "interleaved": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 8.0
+            }
+          },
+          "interleaved_12": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 12.0
+            }
+          },
+          "interleaved_4": {
+            "removal": {
+              "f1": 0.8571428571428571,
+              "precision": 1.0,
+              "recall": 0.75,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.75,
+              "inspected": 4.0
+            }
+          },
+          "masking": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 8.0
+            }
+          },
+          "masking_12": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 12.0
+            }
+          },
+          "masking_4": {
+            "removal": {
+              "f1": 0.8571428571428571,
+              "precision": 1.0,
+              "recall": 0.75,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.75,
+              "inspected": 4.0
+            }
+          },
+          "own": {
+            "removal": {
+              "f1": 0.8571428571428571,
+              "precision": 1.0,
+              "recall": 0.75,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.75,
+              "inspected": 8.0
+            }
+          },
+          "own_12": {
+            "removal": {
+              "f1": 0.8571428571428571,
+              "precision": 1.0,
+              "recall": 0.75,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.75,
+              "inspected": 12.0
+            }
+          },
+          "own_4": {
+            "removal": {
+              "f1": 0.4,
+              "precision": 1.0,
+              "recall": 0.25,
+              "removed": 1.0
+            },
+            "review": {
+              "confirmed": 1.0,
+              "found": 1.0,
+              "found_share": 0.25,
+              "inspected": 4.0
+            }
+          },
+          "refitted": {
+            "removal": {
+              "f1": 0.8571428571428571,
+              "precision": 1.0,
+              "recall": 0.75,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.75,
+              "inspected": 8.0
+            }
+          }
+        },
+        "contaminated_units": 4,
+        "found_after": {
+          "interleaved": [
+            0,
+            1,
+            2,
+            3,
+            3,
+            4,
+            4,
+            4
+          ],
+          "interleaved_12": [
+            0,
+            1,
+            2,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "interleaved_4": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "masking": [
+            0,
+            1,
+            2,
+            3,
+            3,
+            4,
+            4,
+            4
+          ],
+          "masking_12": [
+            0,
+            1,
+            2,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "masking_4": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "own": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            2,
+            3,
+            3
+          ],
+          "own_12": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "own_4": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "refitted": [
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "seed": 2,
+        "templates": {
+          "held_out": [
+            "credential_harvest",
+            "phishing_dropper",
+            "privesc_tamper",
+            "webshell_exfil"
+          ],
+          "training": [
+            "credential_harvest",
+            "phishing_dropper",
+            "privesc_tamper",
+            "webshell_exfil"
+          ]
+        },
+        "units": 154
+      },
+      {
+        "conditions": {
+          "interleaved": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 8.0
+            }
+          },
+          "interleaved_12": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 12.0
+            }
+          },
+          "interleaved_4": {
+            "removal": {
+              "f1": 0.4,
+              "precision": 1.0,
+              "recall": 0.25,
+              "removed": 1.0
+            },
+            "review": {
+              "confirmed": 1.0,
+              "found": 1.0,
+              "found_share": 0.25,
+              "inspected": 4.0
+            }
+          },
+          "masking": {
+            "removal": {
+              "f1": 0.4,
+              "precision": 1.0,
+              "recall": 0.25,
+              "removed": 1.0
+            },
+            "review": {
+              "confirmed": 1.0,
+              "found": 1.0,
+              "found_share": 0.25,
+              "inspected": 8.0
+            }
+          },
+          "masking_12": {
+            "removal": {
+              "f1": 0.4,
+              "precision": 1.0,
+              "recall": 0.25,
+              "removed": 1.0
+            },
+            "review": {
+              "confirmed": 1.0,
+              "found": 1.0,
+              "found_share": 0.25,
+              "inspected": 12.0
+            }
+          },
+          "masking_4": {
+            "removal": {
+              "f1": 0.4,
+              "precision": 1.0,
+              "recall": 0.25,
+              "removed": 1.0
+            },
+            "review": {
+              "confirmed": 1.0,
+              "found": 1.0,
+              "found_share": 0.25,
+              "inspected": 4.0
+            }
+          },
+          "own": {
+            "removal": {
+              "f1": 0.8571428571428571,
+              "precision": 1.0,
+              "recall": 0.75,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.75,
+              "inspected": 8.0
+            }
+          },
+          "own_12": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 12.0
+            }
+          },
+          "own_4": {
+            "removal": {
+              "f1": 0.8571428571428571,
+              "precision": 1.0,
+              "recall": 0.75,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.75,
+              "inspected": 4.0
+            }
+          },
+          "refitted": {
+            "removal": {
+              "f1": 0.8571428571428571,
+              "precision": 1.0,
+              "recall": 0.75,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.75,
+              "inspected": 8.0
+            }
+          }
+        },
+        "contaminated_units": 4,
+        "found_after": {
+          "interleaved": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            3,
+            4,
+            4
+          ],
+          "interleaved_12": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "interleaved_4": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "masking": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "masking_12": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "masking_4": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "own": [
+            1,
+            1,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "own_12": [
+            1,
+            1,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4
+          ],
+          "own_4": [
+            1,
+            1,
+            2,
+            3
+          ],
+          "refitted": [
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "seed": 3,
+        "templates": {
+          "held_out": [
+            "credential_harvest",
+            "phishing_dropper",
+            "privesc_tamper",
+            "webshell_exfil"
+          ],
+          "training": [
+            "credential_harvest",
+            "phishing_dropper",
+            "privesc_tamper",
+            "webshell_exfil"
+          ]
+        },
+        "units": 154
+      },
+      {
+        "conditions": {
+          "interleaved": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 8.0
+            }
+          },
+          "interleaved_12": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 12.0
+            }
+          },
+          "interleaved_4": {
+            "removal": {
+              "f1": 0.8571428571428571,
+              "precision": 1.0,
+              "recall": 0.75,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.75,
+              "inspected": 4.0
+            }
+          },
+          "masking": {
+            "removal": {
+              "f1": 0.8571428571428571,
+              "precision": 1.0,
+              "recall": 0.75,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.75,
+              "inspected": 8.0
+            }
+          },
+          "masking_12": {
+            "removal": {
+              "f1": 0.8571428571428571,
+              "precision": 1.0,
+              "recall": 0.75,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.75,
+              "inspected": 12.0
+            }
+          },
+          "masking_4": {
+            "removal": {
+              "f1": 0.8571428571428571,
+              "precision": 1.0,
+              "recall": 0.75,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.75,
+              "inspected": 4.0
+            }
+          },
+          "own": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 8.0
+            }
+          },
+          "own_12": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 12.0
+            }
+          },
+          "own_4": {
+            "removal": {
+              "f1": 0.8571428571428571,
+              "precision": 1.0,
+              "recall": 0.75,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.75,
+              "inspected": 4.0
+            }
+          },
+          "refitted": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 8.0
+            }
+          }
+        },
+        "contaminated_units": 4,
+        "found_after": {
+          "interleaved": [
+            1,
+            2,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4
+          ],
+          "interleaved_12": [
+            1,
+            2,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "interleaved_4": [
+            1,
+            2,
+            3,
+            3
+          ],
+          "masking": [
+            1,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "masking_12": [
+            1,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "masking_4": [
+            1,
+            2,
+            3,
+            3
+          ],
+          "own": [
+            1,
+            2,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4
+          ],
+          "own_12": [
+            1,
+            2,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "own_4": [
+            1,
+            2,
+            3,
+            3
+          ],
+          "refitted": [
+            1,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        "seed": 4,
+        "templates": {
+          "held_out": [
+            "credential_harvest",
+            "phishing_dropper",
+            "privesc_tamper",
+            "webshell_exfil"
+          ],
+          "training": [
+            "credential_harvest",
+            "phishing_dropper",
+            "privesc_tamper",
+            "webshell_exfil"
+          ]
+        },
+        "units": 154
+      },
+      {
+        "conditions": {
+          "interleaved": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 8.0
+            }
+          },
+          "interleaved_12": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 12.0
+            }
+          },
+          "interleaved_4": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 4.0
+            }
+          },
+          "masking": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 8.0
+            }
+          },
+          "masking_12": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 12.0
+            }
+          },
+          "masking_4": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 4.0
+            }
+          },
+          "own": {
+            "removal": {
+              "f1": 0.8571428571428571,
+              "precision": 1.0,
+              "recall": 0.75,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.75,
+              "inspected": 8.0
+            }
+          },
+          "own_12": {
+            "removal": {
+              "f1": 0.8571428571428571,
+              "precision": 1.0,
+              "recall": 0.75,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.75,
+              "inspected": 12.0
+            }
+          },
+          "own_4": {
+            "removal": {
+              "f1": 0.6666666666666666,
+              "precision": 1.0,
+              "recall": 0.5,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.5,
+              "inspected": 4.0
+            }
+          },
+          "refitted": {
+            "removal": {
+              "f1": 0.8571428571428571,
+              "precision": 1.0,
+              "recall": 0.75,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.75,
+              "inspected": 8.0
+            }
+          }
+        },
+        "contaminated_units": 4,
+        "found_after": {
+          "interleaved": [
+            1,
+            2,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "interleaved_12": [
+            1,
+            2,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "interleaved_4": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "masking": [
+            1,
+            2,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "masking_12": [
+            1,
+            2,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "masking_4": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "own": [
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3
+          ],
+          "own_12": [
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "own_4": [
+            1,
+            1,
+            1,
+            2
+          ],
+          "refitted": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3
+          ]
+        },
+        "seed": 5,
+        "templates": {
+          "held_out": [
+            "credential_harvest",
+            "phishing_dropper",
+            "privesc_tamper",
+            "webshell_exfil"
+          ],
+          "training": [
+            "credential_harvest",
+            "phishing_dropper",
+            "privesc_tamper",
+            "webshell_exfil"
+          ]
+        },
+        "units": 154
+      }
+    ],
+    "first_templates": [
+      {
+        "conditions": {
+          "interleaved": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 8.0
+            }
+          },
+          "interleaved_12": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 12.0
+            }
+          },
+          "interleaved_4": {
+            "removal": {
+              "f1": 0.6666666666666666,
+              "precision": 1.0,
+              "recall": 0.5,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.5,
+              "inspected": 4.0
+            }
+          },
+          "masking": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 8.0
+            }
+          },
+          "masking_12": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 12.0
+            }
+          },
+          "masking_4": {
+            "removal": {
+              "f1": 0.6666666666666666,
+              "precision": 1.0,
+              "recall": 0.5,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.5,
+              "inspected": 4.0
+            }
+          },
+          "own": {
+            "removal": {
+              "f1": 0.6666666666666666,
+              "precision": 1.0,
+              "recall": 0.5,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.5,
+              "inspected": 8.0
+            }
+          },
+          "own_12": {
+            "removal": {
+              "f1": 0.8571428571428571,
+              "precision": 1.0,
+              "recall": 0.75,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.75,
+              "inspected": 12.0
+            }
+          },
+          "own_4": {
+            "removal": {
+              "f1": 0.4,
+              "precision": 1.0,
+              "recall": 0.25,
+              "removed": 1.0
+            },
+            "review": {
+              "confirmed": 1.0,
+              "found": 1.0,
+              "found_share": 0.25,
+              "inspected": 4.0
+            }
+          },
+          "refitted": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 8.0
+            }
+          }
+        },
+        "contaminated_units": 4,
+        "found_after": {
+          "interleaved": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            4
+          ],
+          "interleaved_12": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "interleaved_4": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "masking": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            4
+          ],
+          "masking_12": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "masking_4": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "own": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "own_12": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3
+          ],
+          "own_4": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "refitted": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            4
+          ]
+        },
+        "seed": 0,
+        "templates": {
+          "held_out": [
+            "phishing_dropper",
+            "webshell_exfil"
+          ],
+          "training": [
+            "phishing_dropper",
+            "webshell_exfil"
+          ]
+        },
+        "units": 154
+      },
+      {
+        "conditions": {
+          "interleaved": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 8.0
+            }
+          },
+          "interleaved_12": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 12.0
+            }
+          },
+          "interleaved_4": {
+            "removal": {
+              "f1": 0.8571428571428571,
+              "precision": 1.0,
+              "recall": 0.75,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.75,
+              "inspected": 4.0
+            }
+          },
+          "masking": {
+            "removal": {
+              "f1": 0.8571428571428571,
+              "precision": 1.0,
+              "recall": 0.75,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.75,
+              "inspected": 8.0
+            }
+          },
+          "masking_12": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 12.0
+            }
+          },
+          "masking_4": {
+            "removal": {
+              "f1": 0.6666666666666666,
+              "precision": 1.0,
+              "recall": 0.5,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.5,
+              "inspected": 4.0
+            }
+          },
+          "own": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 8.0
+            }
+          },
+          "own_12": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 12.0
+            }
+          },
+          "own_4": {
+            "removal": {
+              "f1": 0.8571428571428571,
+              "precision": 1.0,
+              "recall": 0.75,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.75,
+              "inspected": 4.0
+            }
+          },
+          "refitted": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 8.0
+            }
+          }
+        },
+        "contaminated_units": 4,
+        "found_after": {
+          "interleaved": [
+            1,
+            2,
+            2,
+            3,
+            4,
+            4,
+            4,
+            4
+          ],
+          "interleaved_12": [
+            1,
+            2,
+            2,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "interleaved_4": [
+            1,
+            2,
+            2,
+            3
+          ],
+          "masking": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3
+          ],
+          "masking_12": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3,
+            4,
+            4,
+            4,
+            4
+          ],
+          "masking_4": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "own": [
+            1,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4
+          ],
+          "own_12": [
+            1,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "own_4": [
+            1,
+            2,
+            3,
+            3
+          ],
+          "refitted": [
+            1,
+            2,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "seed": 1,
+        "templates": {
+          "held_out": [
+            "phishing_dropper",
+            "webshell_exfil"
+          ],
+          "training": [
+            "phishing_dropper",
+            "webshell_exfil"
+          ]
+        },
+        "units": 154
+      },
+      {
+        "conditions": {
+          "interleaved": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 8.0
+            }
+          },
+          "interleaved_12": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 12.0
+            }
+          },
+          "interleaved_4": {
+            "removal": {
+              "f1": 0.4,
+              "precision": 1.0,
+              "recall": 0.25,
+              "removed": 1.0
+            },
+            "review": {
+              "confirmed": 1.0,
+              "found": 1.0,
+              "found_share": 0.25,
+              "inspected": 4.0
+            }
+          },
+          "masking": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 8.0
+            }
+          },
+          "masking_12": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 12.0
+            }
+          },
+          "masking_4": {
+            "removal": {
+              "f1": 0.4,
+              "precision": 1.0,
+              "recall": 0.25,
+              "removed": 1.0
+            },
+            "review": {
+              "confirmed": 1.0,
+              "found": 1.0,
+              "found_share": 0.25,
+              "inspected": 4.0
+            }
+          },
+          "own": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 8.0
+            }
+          },
+          "own_12": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 12.0
+            }
+          },
+          "own_4": {
+            "removal": {
+              "f1": 0.4,
+              "precision": 1.0,
+              "recall": 0.25,
+              "removed": 1.0
+            },
+            "review": {
+              "confirmed": 1.0,
+              "found": 1.0,
+              "found_share": 0.25,
+              "inspected": 4.0
+            }
+          },
+          "refitted": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 8.0
+            }
+          }
+        },
+        "contaminated_units": 4,
+        "found_after": {
+          "interleaved": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            2,
+            3,
+            4
+          ],
+          "interleaved_12": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "interleaved_4": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "masking": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            2,
+            3,
+            4
+          ],
+          "masking_12": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "masking_4": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "own": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            3,
+            3,
+            4
+          ],
+          "own_12": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "own_4": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "refitted": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            3,
+            4,
+            4
+          ]
+        },
+        "seed": 2,
+        "templates": {
+          "held_out": [
+            "phishing_dropper",
+            "webshell_exfil"
+          ],
+          "training": [
+            "phishing_dropper",
+            "webshell_exfil"
+          ]
+        },
+        "units": 154
+      },
+      {
+        "conditions": {
+          "interleaved": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 8.0
+            }
+          },
+          "interleaved_12": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 12.0
+            }
+          },
+          "interleaved_4": {
+            "removal": {
+              "f1": 0.6666666666666666,
+              "precision": 1.0,
+              "recall": 0.5,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.5,
+              "inspected": 4.0
+            }
+          },
+          "masking": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 8.0
+            }
+          },
+          "masking_12": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 12.0
+            }
+          },
+          "masking_4": {
+            "removal": {
+              "f1": 0.6666666666666666,
+              "precision": 1.0,
+              "recall": 0.5,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.5,
+              "inspected": 4.0
+            }
+          },
+          "own": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 8.0
+            }
+          },
+          "own_12": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 12.0
+            }
+          },
+          "own_4": {
+            "removal": {
+              "f1": 0.8571428571428571,
+              "precision": 1.0,
+              "recall": 0.75,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.75,
+              "inspected": 4.0
+            }
+          },
+          "refitted": {
+            "removal": {
+              "f1": 0.8571428571428571,
+              "precision": 1.0,
+              "recall": 0.75,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.75,
+              "inspected": 8.0
+            }
+          }
+        },
+        "contaminated_units": 4,
+        "found_after": {
+          "interleaved": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            3,
+            4,
+            4
+          ],
+          "interleaved_12": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "interleaved_4": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "masking": [
+            1,
+            2,
+            2,
+            2,
+            3,
+            4,
+            4,
+            4
+          ],
+          "masking_12": [
+            1,
+            2,
+            2,
+            2,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "masking_4": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "own": [
+            1,
+            1,
+            2,
+            3,
+            4,
+            4,
+            4,
+            4
+          ],
+          "own_12": [
+            1,
+            1,
+            2,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "own_4": [
+            1,
+            1,
+            2,
+            3
+          ],
+          "refitted": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3
+          ]
+        },
+        "seed": 3,
+        "templates": {
+          "held_out": [
+            "phishing_dropper",
+            "webshell_exfil"
+          ],
+          "training": [
+            "phishing_dropper",
+            "webshell_exfil"
+          ]
+        },
+        "units": 154
+      },
+      {
+        "conditions": {
+          "interleaved": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 8.0
+            }
+          },
+          "interleaved_12": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 12.0
+            }
+          },
+          "interleaved_4": {
+            "removal": {
+              "f1": 0.6666666666666666,
+              "precision": 1.0,
+              "recall": 0.5,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.5,
+              "inspected": 4.0
+            }
+          },
+          "masking": {
+            "removal": {
+              "f1": 0.6666666666666666,
+              "precision": 1.0,
+              "recall": 0.5,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.5,
+              "inspected": 8.0
+            }
+          },
+          "masking_12": {
+            "removal": {
+              "f1": 0.6666666666666666,
+              "precision": 1.0,
+              "recall": 0.5,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.5,
+              "inspected": 12.0
+            }
+          },
+          "masking_4": {
+            "removal": {
+              "f1": 0.6666666666666666,
+              "precision": 1.0,
+              "recall": 0.5,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.5,
+              "inspected": 4.0
+            }
+          },
+          "own": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 8.0
+            }
+          },
+          "own_12": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 12.0
+            }
+          },
+          "own_4": {
+            "removal": {
+              "f1": 0.8571428571428571,
+              "precision": 1.0,
+              "recall": 0.75,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.75,
+              "inspected": 4.0
+            }
+          },
+          "refitted": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 8.0
+            }
+          }
+        },
+        "contaminated_units": 4,
+        "found_after": {
+          "interleaved": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            3,
+            4,
+            4
+          ],
+          "interleaved_12": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "interleaved_4": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "masking": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "masking_12": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "masking_4": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "own": [
+            1,
+            2,
+            2,
+            3,
+            4,
+            4,
+            4,
+            4
+          ],
+          "own_12": [
+            1,
+            2,
+            2,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "own_4": [
+            1,
+            2,
+            2,
+            3
+          ],
+          "refitted": [
+            1,
+            2,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "seed": 4,
+        "templates": {
+          "held_out": [
+            "phishing_dropper",
+            "webshell_exfil"
+          ],
+          "training": [
+            "phishing_dropper",
+            "webshell_exfil"
+          ]
+        },
+        "units": 154
+      },
+      {
+        "conditions": {
+          "interleaved": {
+            "removal": {
+              "f1": 0.6666666666666666,
+              "precision": 1.0,
+              "recall": 0.5,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.5,
+              "inspected": 8.0
+            }
+          },
+          "interleaved_12": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 12.0
+            }
+          },
+          "interleaved_4": {
+            "removal": {
+              "f1": 0.6666666666666666,
+              "precision": 1.0,
+              "recall": 0.5,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.5,
+              "inspected": 4.0
+            }
+          },
+          "masking": {
+            "removal": {
+              "f1": 0.6666666666666666,
+              "precision": 1.0,
+              "recall": 0.5,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.5,
+              "inspected": 8.0
+            }
+          },
+          "masking_12": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 12.0
+            }
+          },
+          "masking_4": {
+            "removal": {
+              "f1": 0.6666666666666666,
+              "precision": 1.0,
+              "recall": 0.5,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.5,
+              "inspected": 4.0
+            }
+          },
+          "own": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 8.0
+            }
+          },
+          "own_12": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 12.0
+            }
+          },
+          "own_4": {
+            "removal": {
+              "f1": 0.6666666666666666,
+              "precision": 1.0,
+              "recall": 0.5,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.5,
+              "inspected": 4.0
+            }
+          },
+          "refitted": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 1.0,
+              "inspected": 8.0
+            }
+          }
+        },
+        "contaminated_units": 4,
+        "found_after": {
+          "interleaved": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "interleaved_12": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3,
+            4,
+            4
+          ],
+          "interleaved_4": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "masking": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "masking_12": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3,
+            4,
+            4
+          ],
+          "masking_4": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "own": [
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            4,
+            4
+          ],
+          "own_12": [
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "own_4": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "refitted": [
+            1,
+            2,
+            2,
+            3,
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "seed": 5,
+        "templates": {
+          "held_out": [
+            "phishing_dropper",
+            "webshell_exfil"
+          ],
+          "training": [
+            "phishing_dropper",
+            "webshell_exfil"
+          ]
+        },
+        "units": 154
+      }
+    ],
+    "last_templates": [
+      {
+        "conditions": {
+          "interleaved": {
+            "removal": {
+              "f1": 0.75,
+              "precision": 1.0,
+              "recall": 0.6,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.6,
+              "inspected": 8.0
+            }
+          },
+          "interleaved_12": {
+            "removal": {
+              "f1": 0.75,
+              "precision": 1.0,
+              "recall": 0.6,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.6,
+              "inspected": 12.0
+            }
+          },
+          "interleaved_4": {
+            "removal": {
+              "f1": 0.5714285714285714,
+              "precision": 1.0,
+              "recall": 0.4,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.4,
+              "inspected": 4.0
+            }
+          },
+          "masking": {
+            "removal": {
+              "f1": 0.75,
+              "precision": 1.0,
+              "recall": 0.6,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.6,
+              "inspected": 8.0
+            }
+          },
+          "masking_12": {
+            "removal": {
+              "f1": 0.75,
+              "precision": 1.0,
+              "recall": 0.6,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.6,
+              "inspected": 12.0
+            }
+          },
+          "masking_4": {
+            "removal": {
+              "f1": 0.5714285714285714,
+              "precision": 1.0,
+              "recall": 0.4,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.4,
+              "inspected": 4.0
+            }
+          },
+          "own": {
+            "removal": {
+              "f1": 0.75,
+              "precision": 1.0,
+              "recall": 0.6,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.6,
+              "inspected": 8.0
+            }
+          },
+          "own_12": {
+            "removal": {
+              "f1": 0.8888888888888888,
+              "precision": 1.0,
+              "recall": 0.8,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 0.8,
+              "inspected": 12.0
+            }
+          },
+          "own_4": {
+            "removal": {
+              "f1": 0.5714285714285714,
+              "precision": 1.0,
+              "recall": 0.4,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.4,
+              "inspected": 4.0
+            }
+          },
+          "refitted": {
+            "removal": {
+              "f1": 0.75,
+              "precision": 1.0,
+              "recall": 0.6,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.6,
+              "inspected": 8.0
+            }
+          }
+        },
+        "contaminated_units": 5,
+        "found_after": {
+          "interleaved": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            3
+          ],
+          "interleaved_12": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "interleaved_4": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "masking": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            3
+          ],
+          "masking_12": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "masking_4": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "own": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            3
+          ],
+          "own_12": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4
+          ],
+          "own_4": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "refitted": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            2,
+            3,
+            3
+          ]
+        },
+        "seed": 0,
+        "templates": {
+          "held_out": [
+            "credential_harvest",
+            "privesc_tamper"
+          ],
+          "training": [
+            "credential_harvest",
+            "privesc_tamper"
+          ]
+        },
+        "units": 155
+      },
+      {
+        "conditions": {
+          "interleaved": {
+            "removal": {
+              "f1": 0.5714285714285714,
+              "precision": 1.0,
+              "recall": 0.4,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.4,
+              "inspected": 8.0
+            }
+          },
+          "interleaved_12": {
+            "removal": {
+              "f1": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "removed": 5.0
+            },
+            "review": {
+              "confirmed": 5.0,
+              "found": 5.0,
+              "found_share": 1.0,
+              "inspected": 12.0
+            }
+          },
+          "interleaved_4": {
+            "removal": {
+              "f1": 0.3333333333333333,
+              "precision": 1.0,
+              "recall": 0.2,
+              "removed": 1.0
+            },
+            "review": {
+              "confirmed": 1.0,
+              "found": 1.0,
+              "found_share": 0.2,
+              "inspected": 4.0
+            }
+          },
+          "masking": {
+            "removal": {
+              "f1": 0.5714285714285714,
+              "precision": 1.0,
+              "recall": 0.4,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.4,
+              "inspected": 8.0
+            }
+          },
+          "masking_12": {
+            "removal": {
+              "f1": 0.5714285714285714,
+              "precision": 1.0,
+              "recall": 0.4,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.4,
+              "inspected": 12.0
+            }
+          },
+          "masking_4": {
+            "removal": {
+              "f1": 0.3333333333333333,
+              "precision": 1.0,
+              "recall": 0.2,
+              "removed": 1.0
+            },
+            "review": {
+              "confirmed": 1.0,
+              "found": 1.0,
+              "found_share": 0.2,
+              "inspected": 4.0
+            }
+          },
+          "own": {
+            "removal": {
+              "f1": 0.8888888888888888,
+              "precision": 1.0,
+              "recall": 0.8,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 0.8,
+              "inspected": 8.0
+            }
+          },
+          "own_12": {
+            "removal": {
+              "f1": 0.8888888888888888,
+              "precision": 1.0,
+              "recall": 0.8,
+              "removed": 4.0
+            },
+            "review": {
+              "confirmed": 4.0,
+              "found": 4.0,
+              "found_share": 0.8,
+              "inspected": 12.0
+            }
+          },
+          "own_4": {
+            "removal": {
+              "f1": 0.3333333333333333,
+              "precision": 1.0,
+              "recall": 0.2,
+              "removed": 1.0
+            },
+            "review": {
+              "confirmed": 1.0,
+              "found": 1.0,
+              "found_share": 0.2,
+              "inspected": 4.0
+            }
+          },
+          "refitted": {
+            "removal": {
+              "f1": 0.5714285714285714,
+              "precision": 1.0,
+              "recall": 0.4,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.4,
+              "inspected": 8.0
+            }
+          }
+        },
+        "contaminated_units": 5,
+        "found_after": {
+          "interleaved": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "interleaved_12": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3,
+            4,
+            5
+          ],
+          "interleaved_4": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "masking": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "masking_12": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "masking_4": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "own": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            3,
+            4,
+            4
+          ],
+          "own_12": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "own_4": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "refitted": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2
+          ]
+        },
+        "seed": 1,
+        "templates": {
+          "held_out": [
+            "credential_harvest",
+            "privesc_tamper"
+          ],
+          "training": [
+            "credential_harvest",
+            "privesc_tamper"
+          ]
+        },
+        "units": 155
+      },
+      {
+        "conditions": {
+          "interleaved": {
+            "removal": {
+              "f1": 0.3333333333333333,
+              "precision": 1.0,
+              "recall": 0.2,
+              "removed": 1.0
+            },
+            "review": {
+              "confirmed": 1.0,
+              "found": 1.0,
+              "found_share": 0.2,
+              "inspected": 8.0
+            }
+          },
+          "interleaved_12": {
+            "removal": {
+              "f1": 0.75,
+              "precision": 1.0,
+              "recall": 0.6,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.6,
+              "inspected": 12.0
+            }
+          },
+          "interleaved_4": {
+            "removal": {
+              "f1": 0.0,
+              "precision": 1.0,
+              "recall": 0.0,
+              "removed": 0.0
+            },
+            "review": {
+              "confirmed": 0.0,
+              "found": 0.0,
+              "found_share": 0.0,
+              "inspected": 4.0
+            }
+          },
+          "masking": {
+            "removal": {
+              "f1": 0.3333333333333333,
+              "precision": 1.0,
+              "recall": 0.2,
+              "removed": 1.0
+            },
+            "review": {
+              "confirmed": 1.0,
+              "found": 1.0,
+              "found_share": 0.2,
+              "inspected": 8.0
+            }
+          },
+          "masking_12": {
+            "removal": {
+              "f1": 0.75,
+              "precision": 1.0,
+              "recall": 0.6,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.6,
+              "inspected": 12.0
+            }
+          },
+          "masking_4": {
+            "removal": {
+              "f1": 0.0,
+              "precision": 1.0,
+              "recall": 0.0,
+              "removed": 0.0
+            },
+            "review": {
+              "confirmed": 0.0,
+              "found": 0.0,
+              "found_share": 0.0,
+              "inspected": 4.0
+            }
+          },
+          "own": {
+            "removal": {
+              "f1": 0.3333333333333333,
+              "precision": 1.0,
+              "recall": 0.2,
+              "removed": 1.0
+            },
+            "review": {
+              "confirmed": 1.0,
+              "found": 1.0,
+              "found_share": 0.2,
+              "inspected": 8.0
+            }
+          },
+          "own_12": {
+            "removal": {
+              "f1": 0.75,
+              "precision": 1.0,
+              "recall": 0.6,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.6,
+              "inspected": 12.0
+            }
+          },
+          "own_4": {
+            "removal": {
+              "f1": 0.0,
+              "precision": 1.0,
+              "recall": 0.0,
+              "removed": 0.0
+            },
+            "review": {
+              "confirmed": 0.0,
+              "found": 0.0,
+              "found_share": 0.0,
+              "inspected": 4.0
+            }
+          },
+          "refitted": {
+            "removal": {
+              "f1": 0.3333333333333333,
+              "precision": 1.0,
+              "recall": 0.2,
+              "removed": 1.0
+            },
+            "review": {
+              "confirmed": 1.0,
+              "found": 1.0,
+              "found_share": 0.2,
+              "inspected": 8.0
+            }
+          }
+        },
+        "contaminated_units": 5,
+        "found_after": {
+          "interleaved": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "interleaved_12": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            3,
+            3,
+            3
+          ],
+          "interleaved_4": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "masking": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "masking_12": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            3,
+            3,
+            3
+          ],
+          "masking_4": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "own": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "own_12": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            2,
+            3
+          ],
+          "own_4": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "refitted": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "seed": 2,
+        "templates": {
+          "held_out": [
+            "credential_harvest",
+            "privesc_tamper"
+          ],
+          "training": [
+            "credential_harvest",
+            "privesc_tamper"
+          ]
+        },
+        "units": 155
+      },
+      {
+        "conditions": {
+          "interleaved": {
+            "removal": {
+              "f1": 0.75,
+              "precision": 1.0,
+              "recall": 0.6,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.6,
+              "inspected": 8.0
+            }
+          },
+          "interleaved_12": {
+            "removal": {
+              "f1": 0.75,
+              "precision": 1.0,
+              "recall": 0.6,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.6,
+              "inspected": 12.0
+            }
+          },
+          "interleaved_4": {
+            "removal": {
+              "f1": 0.5714285714285714,
+              "precision": 1.0,
+              "recall": 0.4,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.4,
+              "inspected": 4.0
+            }
+          },
+          "masking": {
+            "removal": {
+              "f1": 0.75,
+              "precision": 1.0,
+              "recall": 0.6,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.6,
+              "inspected": 8.0
+            }
+          },
+          "masking_12": {
+            "removal": {
+              "f1": 0.75,
+              "precision": 1.0,
+              "recall": 0.6,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.6,
+              "inspected": 12.0
+            }
+          },
+          "masking_4": {
+            "removal": {
+              "f1": 0.5714285714285714,
+              "precision": 1.0,
+              "recall": 0.4,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.4,
+              "inspected": 4.0
+            }
+          },
+          "own": {
+            "removal": {
+              "f1": 0.5714285714285714,
+              "precision": 1.0,
+              "recall": 0.4,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.4,
+              "inspected": 8.0
+            }
+          },
+          "own_12": {
+            "removal": {
+              "f1": 0.75,
+              "precision": 1.0,
+              "recall": 0.6,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.6,
+              "inspected": 12.0
+            }
+          },
+          "own_4": {
+            "removal": {
+              "f1": 0.5714285714285714,
+              "precision": 1.0,
+              "recall": 0.4,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.4,
+              "inspected": 4.0
+            }
+          },
+          "refitted": {
+            "removal": {
+              "f1": 0.75,
+              "precision": 1.0,
+              "recall": 0.6,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.6,
+              "inspected": 8.0
+            }
+          }
+        },
+        "contaminated_units": 5,
+        "found_after": {
+          "interleaved": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            3
+          ],
+          "interleaved_12": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "interleaved_4": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "masking": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            3
+          ],
+          "masking_12": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "masking_4": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "own": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "own_12": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3
+          ],
+          "own_4": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "refitted": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "seed": 3,
+        "templates": {
+          "held_out": [
+            "credential_harvest",
+            "privesc_tamper"
+          ],
+          "training": [
+            "credential_harvest",
+            "privesc_tamper"
+          ]
+        },
+        "units": 155
+      },
+      {
+        "conditions": {
+          "interleaved": {
+            "removal": {
+              "f1": 0.75,
+              "precision": 1.0,
+              "recall": 0.6,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.6,
+              "inspected": 8.0
+            }
+          },
+          "interleaved_12": {
+            "removal": {
+              "f1": 0.75,
+              "precision": 1.0,
+              "recall": 0.6,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.6,
+              "inspected": 12.0
+            }
+          },
+          "interleaved_4": {
+            "removal": {
+              "f1": 0.5714285714285714,
+              "precision": 1.0,
+              "recall": 0.4,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.4,
+              "inspected": 4.0
+            }
+          },
+          "masking": {
+            "removal": {
+              "f1": 0.75,
+              "precision": 1.0,
+              "recall": 0.6,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.6,
+              "inspected": 8.0
+            }
+          },
+          "masking_12": {
+            "removal": {
+              "f1": 0.75,
+              "precision": 1.0,
+              "recall": 0.6,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.6,
+              "inspected": 12.0
+            }
+          },
+          "masking_4": {
+            "removal": {
+              "f1": 0.5714285714285714,
+              "precision": 1.0,
+              "recall": 0.4,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.4,
+              "inspected": 4.0
+            }
+          },
+          "own": {
+            "removal": {
+              "f1": 0.75,
+              "precision": 1.0,
+              "recall": 0.6,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.6,
+              "inspected": 8.0
+            }
+          },
+          "own_12": {
+            "removal": {
+              "f1": 0.75,
+              "precision": 1.0,
+              "recall": 0.6,
+              "removed": 3.0
+            },
+            "review": {
+              "confirmed": 3.0,
+              "found": 3.0,
+              "found_share": 0.6,
+              "inspected": 12.0
+            }
+          },
+          "own_4": {
+            "removal": {
+              "f1": 0.5714285714285714,
+              "precision": 1.0,
+              "recall": 0.4,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.4,
+              "inspected": 4.0
+            }
+          },
+          "refitted": {
+            "removal": {
+              "f1": 0.5714285714285714,
+              "precision": 1.0,
+              "recall": 0.4,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.4,
+              "inspected": 8.0
+            }
+          }
+        },
+        "contaminated_units": 5,
+        "found_after": {
+          "interleaved": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            3
+          ],
+          "interleaved_12": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "interleaved_4": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "masking": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            3
+          ],
+          "masking_12": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "masking_4": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "own": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            3
+          ],
+          "own_12": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "own_4": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "refitted": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "seed": 4,
+        "templates": {
+          "held_out": [
+            "credential_harvest",
+            "privesc_tamper"
+          ],
+          "training": [
+            "credential_harvest",
+            "privesc_tamper"
+          ]
+        },
+        "units": 155
+      },
+      {
+        "conditions": {
+          "interleaved": {
+            "removal": {
+              "f1": 0.3333333333333333,
+              "precision": 1.0,
+              "recall": 0.2,
+              "removed": 1.0
+            },
+            "review": {
+              "confirmed": 1.0,
+              "found": 1.0,
+              "found_share": 0.2,
+              "inspected": 8.0
+            }
+          },
+          "interleaved_12": {
+            "removal": {
+              "f1": 0.5714285714285714,
+              "precision": 1.0,
+              "recall": 0.4,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.4,
+              "inspected": 12.0
+            }
+          },
+          "interleaved_4": {
+            "removal": {
+              "f1": 0.0,
+              "precision": 1.0,
+              "recall": 0.0,
+              "removed": 0.0
+            },
+            "review": {
+              "confirmed": 0.0,
+              "found": 0.0,
+              "found_share": 0.0,
+              "inspected": 4.0
+            }
+          },
+          "masking": {
+            "removal": {
+              "f1": 0.3333333333333333,
+              "precision": 1.0,
+              "recall": 0.2,
+              "removed": 1.0
+            },
+            "review": {
+              "confirmed": 1.0,
+              "found": 1.0,
+              "found_share": 0.2,
+              "inspected": 8.0
+            }
+          },
+          "masking_12": {
+            "removal": {
+              "f1": 0.5714285714285714,
+              "precision": 1.0,
+              "recall": 0.4,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.4,
+              "inspected": 12.0
+            }
+          },
+          "masking_4": {
+            "removal": {
+              "f1": 0.0,
+              "precision": 1.0,
+              "recall": 0.0,
+              "removed": 0.0
+            },
+            "review": {
+              "confirmed": 0.0,
+              "found": 0.0,
+              "found_share": 0.0,
+              "inspected": 4.0
+            }
+          },
+          "own": {
+            "removal": {
+              "f1": 0.3333333333333333,
+              "precision": 1.0,
+              "recall": 0.2,
+              "removed": 1.0
+            },
+            "review": {
+              "confirmed": 1.0,
+              "found": 1.0,
+              "found_share": 0.2,
+              "inspected": 8.0
+            }
+          },
+          "own_12": {
+            "removal": {
+              "f1": 0.5714285714285714,
+              "precision": 1.0,
+              "recall": 0.4,
+              "removed": 2.0
+            },
+            "review": {
+              "confirmed": 2.0,
+              "found": 2.0,
+              "found_share": 0.4,
+              "inspected": 12.0
+            }
+          },
+          "own_4": {
+            "removal": {
+              "f1": 0.0,
+              "precision": 1.0,
+              "recall": 0.0,
+              "removed": 0.0
+            },
+            "review": {
+              "confirmed": 0.0,
+              "found": 0.0,
+              "found_share": 0.0,
+              "inspected": 4.0
+            }
+          },
+          "refitted": {
+            "removal": {
+              "f1": 0.3333333333333333,
+              "precision": 1.0,
+              "recall": 0.2,
+              "removed": 1.0
+            },
+            "review": {
+              "confirmed": 1.0,
+              "found": 1.0,
+              "found_share": 0.2,
+              "inspected": 8.0
+            }
+          }
+        },
+        "contaminated_units": 5,
+        "found_after": {
+          "interleaved": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "interleaved_12": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "interleaved_4": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "masking": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "masking_12": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "masking_4": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "own": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "own_12": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "own_4": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "refitted": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "seed": 5,
+        "templates": {
+          "held_out": [
+            "credential_harvest",
+            "privesc_tamper"
+          ],
+          "training": [
+            "credential_harvest",
+            "privesc_tamper"
+          ]
+        },
+        "units": 155
+      }
+    ]
+  },
+  "selection": {
+    "candidates": [
+      "own",
+      "refitted",
+      "masking",
+      "interleaved"
+    ],
+    "field": "review.found_share",
+    "means": {
+      "interleaved": 0.7555555555555555,
+      "masking": 0.6444444444444445,
+      "own": 0.7527777777777778,
+      "refitted": 0.7444444444444445
+    },
+    "selected": "interleaved",
+    "settings": [
+      "contaminated",
+      "first_templates",
+      "last_templates"
+    ]
+  },
+  "summary": {
+    "contaminated": {
+      "interleaved": {
+        "removal": {
+          "f1": {
+            "mean": 0.9444444444444443,
+            "n": 6,
+            "std": 0.13608276348795434
+          },
+          "precision": {
+            "mean": 1.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "recall": {
+            "mean": 0.9166666666666666,
+            "n": 6,
+            "std": 0.2041241452319315
+          },
+          "removed": {
+            "mean": 3.6666666666666665,
+            "n": 6,
+            "std": 0.816496580927726
+          }
+        },
+        "review": {
+          "confirmed": {
+            "mean": 3.6666666666666665,
+            "n": 6,
+            "std": 0.816496580927726
+          },
+          "found": {
+            "mean": 3.6666666666666665,
+            "n": 6,
+            "std": 0.816496580927726
+          },
+          "found_share": {
+            "mean": 0.9166666666666666,
+            "n": 6,
+            "std": 0.2041241452319315
+          },
+          "inspected": {
+            "mean": 8.0,
+            "n": 6,
+            "std": 0.0
+          }
+        }
+      },
+      "interleaved_12": {
+        "removal": {
+          "f1": {
+            "mean": 1.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "precision": {
+            "mean": 1.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "recall": {
+            "mean": 1.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "removed": {
+            "mean": 4.0,
+            "n": 6,
+            "std": 0.0
+          }
+        },
+        "review": {
+          "confirmed": {
+            "mean": 4.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "found": {
+            "mean": 4.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "found_share": {
+            "mean": 1.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "inspected": {
+            "mean": 12.0,
+            "n": 6,
+            "std": 0.0
+          }
+        }
+      },
+      "interleaved_4": {
+        "removal": {
+          "f1": {
+            "mean": 0.7412698412698413,
+            "n": 6,
+            "std": 0.2104237527151513
+          },
+          "precision": {
+            "mean": 1.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "recall": {
+            "mean": 0.625,
+            "n": 6,
+            "std": 0.2622022120425379
+          },
+          "removed": {
+            "mean": 2.5,
+            "n": 6,
+            "std": 1.0488088481701516
+          }
+        },
+        "review": {
+          "confirmed": {
+            "mean": 2.5,
+            "n": 6,
+            "std": 1.0488088481701516
+          },
+          "found": {
+            "mean": 2.5,
+            "n": 6,
+            "std": 1.0488088481701516
+          },
+          "found_share": {
+            "mean": 0.625,
+            "n": 6,
+            "std": 0.2622022120425379
+          },
+          "inspected": {
+            "mean": 4.0,
+            "n": 6,
+            "std": 0.0
+          }
+        }
+      },
+      "masking": {
+        "removal": {
+          "f1": {
+            "mean": 0.7968253968253968,
+            "n": 6,
+            "std": 0.22989037447913235
+          },
+          "precision": {
+            "mean": 1.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "recall": {
+            "mean": 0.7083333333333334,
+            "n": 6,
+            "std": 0.29226129861250305
+          },
+          "removed": {
+            "mean": 2.8333333333333335,
+            "n": 6,
+            "std": 1.1690451944500122
+          }
+        },
+        "review": {
+          "confirmed": {
+            "mean": 2.8333333333333335,
+            "n": 6,
+            "std": 1.1690451944500122
+          },
+          "found": {
+            "mean": 2.8333333333333335,
+            "n": 6,
+            "std": 1.1690451944500122
+          },
+          "found_share": {
+            "mean": 0.7083333333333334,
+            "n": 6,
+            "std": 0.29226129861250305
+          },
+          "inspected": {
+            "mean": 8.0,
+            "n": 6,
+            "std": 0.0
+          }
+        }
+      },
+      "masking_12": {
+        "removal": {
+          "f1": {
+            "mean": 0.8761904761904762,
+            "n": 6,
+            "std": 0.24018133738892364
+          },
+          "precision": {
+            "mean": 1.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "recall": {
+            "mean": 0.8333333333333334,
+            "n": 6,
+            "std": 0.3027650354097492
+          },
+          "removed": {
+            "mean": 3.3333333333333335,
+            "n": 6,
+            "std": 1.2110601416389968
+          }
+        },
+        "review": {
+          "confirmed": {
+            "mean": 3.3333333333333335,
+            "n": 6,
+            "std": 1.2110601416389968
+          },
+          "found": {
+            "mean": 3.3333333333333335,
+            "n": 6,
+            "std": 1.2110601416389968
+          },
+          "found_share": {
+            "mean": 0.8333333333333334,
+            "n": 6,
+            "std": 0.3027650354097492
+          },
+          "inspected": {
+            "mean": 12.0,
+            "n": 6,
+            "std": 0.0
+          }
+        }
+      },
+      "masking_4": {
+        "removal": {
+          "f1": {
+            "mean": 0.7285714285714286,
+            "n": 6,
+            "std": 0.26045486114464733
+          },
+          "precision": {
+            "mean": 1.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "recall": {
+            "mean": 0.625,
+            "n": 6,
+            "std": 0.30618621784789724
+          },
+          "removed": {
+            "mean": 2.5,
+            "n": 6,
+            "std": 1.224744871391589
+          }
+        },
+        "review": {
+          "confirmed": {
+            "mean": 2.5,
+            "n": 6,
+            "std": 1.224744871391589
+          },
+          "found": {
+            "mean": 2.5,
+            "n": 6,
+            "std": 1.224744871391589
+          },
+          "found_share": {
+            "mean": 0.625,
+            "n": 6,
+            "std": 0.30618621784789724
+          },
+          "inspected": {
+            "mean": 4.0,
+            "n": 6,
+            "std": 0.0
+          }
+        }
+      },
+      "own": {
+        "removal": {
+          "f1": {
+            "mean": 0.9285714285714285,
+            "n": 6,
+            "std": 0.07824607964359519
+          },
+          "precision": {
+            "mean": 1.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "recall": {
+            "mean": 0.875,
+            "n": 6,
+            "std": 0.13693063937629152
+          },
+          "removed": {
+            "mean": 3.5,
+            "n": 6,
+            "std": 0.5477225575051661
+          }
+        },
+        "review": {
+          "confirmed": {
+            "mean": 3.5,
+            "n": 6,
+            "std": 0.5477225575051661
+          },
+          "found": {
+            "mean": 3.5,
+            "n": 6,
+            "std": 0.5477225575051661
+          },
+          "found_share": {
+            "mean": 0.875,
+            "n": 6,
+            "std": 0.13693063937629152
+          },
+          "inspected": {
+            "mean": 8.0,
+            "n": 6,
+            "std": 0.0
+          }
+        }
+      },
+      "own_12": {
+        "removal": {
+          "f1": {
+            "mean": 0.9523809523809524,
+            "n": 6,
+            "std": 0.07377111135633177
+          },
+          "precision": {
+            "mean": 1.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "recall": {
+            "mean": 0.9166666666666666,
+            "n": 6,
+            "std": 0.12909944487358055
+          },
+          "removed": {
+            "mean": 3.6666666666666665,
+            "n": 6,
+            "std": 0.5163977794943222
+          }
+        },
+        "review": {
+          "confirmed": {
+            "mean": 3.6666666666666665,
+            "n": 6,
+            "std": 0.5163977794943222
+          },
+          "found": {
+            "mean": 3.6666666666666665,
+            "n": 6,
+            "std": 0.5163977794943222
+          },
+          "found_share": {
+            "mean": 0.9166666666666666,
+            "n": 6,
+            "std": 0.12909944487358055
+          },
+          "inspected": {
+            "mean": 12.0,
+            "n": 6,
+            "std": 0.0
+          }
+        }
+      },
+      "own_4": {
+        "removal": {
+          "f1": {
+            "mean": 0.6857142857142858,
+            "n": 6,
+            "std": 0.16822401650148278
+          },
+          "precision": {
+            "mean": 1.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "recall": {
+            "mean": 0.5416666666666666,
+            "n": 6,
+            "std": 0.18819316317727025
+          },
+          "removed": {
+            "mean": 2.1666666666666665,
+            "n": 6,
+            "std": 0.752772652709081
+          }
+        },
+        "review": {
+          "confirmed": {
+            "mean": 2.1666666666666665,
+            "n": 6,
+            "std": 0.752772652709081
+          },
+          "found": {
+            "mean": 2.1666666666666665,
+            "n": 6,
+            "std": 0.752772652709081
+          },
+          "found_share": {
+            "mean": 0.5416666666666666,
+            "n": 6,
+            "std": 0.18819316317727025
+          },
+          "inspected": {
+            "mean": 4.0,
+            "n": 6,
+            "std": 0.0
+          }
+        }
+      },
+      "refitted": {
+        "removal": {
+          "f1": {
+            "mean": 0.9285714285714285,
+            "n": 6,
+            "std": 0.07824607964359519
+          },
+          "precision": {
+            "mean": 1.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "recall": {
+            "mean": 0.875,
+            "n": 6,
+            "std": 0.13693063937629152
+          },
+          "removed": {
+            "mean": 3.5,
+            "n": 6,
+            "std": 0.5477225575051661
+          }
+        },
+        "review": {
+          "confirmed": {
+            "mean": 3.5,
+            "n": 6,
+            "std": 0.5477225575051661
+          },
+          "found": {
+            "mean": 3.5,
+            "n": 6,
+            "std": 0.5477225575051661
+          },
+          "found_share": {
+            "mean": 0.875,
+            "n": 6,
+            "std": 0.13693063937629152
+          },
+          "inspected": {
+            "mean": 8.0,
+            "n": 6,
+            "std": 0.0
+          }
+        }
+      }
+    },
+    "first_templates": {
+      "interleaved": {
+        "removal": {
+          "f1": {
+            "mean": 0.9444444444444445,
+            "n": 6,
+            "std": 0.13608276348795437
+          },
+          "precision": {
+            "mean": 1.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "recall": {
+            "mean": 0.9166666666666666,
+            "n": 6,
+            "std": 0.2041241452319315
+          },
+          "removed": {
+            "mean": 3.6666666666666665,
+            "n": 6,
+            "std": 0.816496580927726
+          }
+        },
+        "review": {
+          "confirmed": {
+            "mean": 3.6666666666666665,
+            "n": 6,
+            "std": 0.816496580927726
+          },
+          "found": {
+            "mean": 3.6666666666666665,
+            "n": 6,
+            "std": 0.816496580927726
+          },
+          "found_share": {
+            "mean": 0.9166666666666666,
+            "n": 6,
+            "std": 0.2041241452319315
+          },
+          "inspected": {
+            "mean": 8.0,
+            "n": 6,
+            "std": 0.0
+          }
+        }
+      },
+      "interleaved_12": {
+        "removal": {
+          "f1": {
+            "mean": 1.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "precision": {
+            "mean": 1.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "recall": {
+            "mean": 1.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "removed": {
+            "mean": 4.0,
+            "n": 6,
+            "std": 0.0
+          }
+        },
+        "review": {
+          "confirmed": {
+            "mean": 4.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "found": {
+            "mean": 4.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "found_share": {
+            "mean": 1.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "inspected": {
+            "mean": 12.0,
+            "n": 6,
+            "std": 0.0
+          }
+        }
+      },
+      "interleaved_4": {
+        "removal": {
+          "f1": {
+            "mean": 0.6539682539682539,
+            "n": 6,
+            "std": 0.1458936545152515
+          },
+          "precision": {
+            "mean": 1.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "recall": {
+            "mean": 0.5,
+            "n": 6,
+            "std": 0.15811388300841897
+          },
+          "removed": {
+            "mean": 2.0,
+            "n": 6,
+            "std": 0.6324555320336759
+          }
+        },
+        "review": {
+          "confirmed": {
+            "mean": 2.0,
+            "n": 6,
+            "std": 0.6324555320336759
+          },
+          "found": {
+            "mean": 2.0,
+            "n": 6,
+            "std": 0.6324555320336759
+          },
+          "found_share": {
+            "mean": 0.5,
+            "n": 6,
+            "std": 0.15811388300841897
+          },
+          "inspected": {
+            "mean": 4.0,
+            "n": 6,
+            "std": 0.0
+          }
+        }
+      },
+      "masking": {
+        "removal": {
+          "f1": {
+            "mean": 0.8650793650793651,
+            "n": 6,
+            "std": 0.16334559628175158
+          },
+          "precision": {
+            "mean": 1.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "recall": {
+            "mean": 0.7916666666666666,
+            "n": 6,
+            "std": 0.24579802006254375
+          },
+          "removed": {
+            "mean": 3.1666666666666665,
+            "n": 6,
+            "std": 0.983192080250175
+          }
+        },
+        "review": {
+          "confirmed": {
+            "mean": 3.1666666666666665,
+            "n": 6,
+            "std": 0.983192080250175
+          },
+          "found": {
+            "mean": 3.1666666666666665,
+            "n": 6,
+            "std": 0.983192080250175
+          },
+          "found_share": {
+            "mean": 0.7916666666666666,
+            "n": 6,
+            "std": 0.24579802006254375
+          },
+          "inspected": {
+            "mean": 8.0,
+            "n": 6,
+            "std": 0.0
+          }
+        }
+      },
+      "masking_12": {
+        "removal": {
+          "f1": {
+            "mean": 0.9444444444444445,
+            "n": 6,
+            "std": 0.13608276348795434
+          },
+          "precision": {
+            "mean": 1.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "recall": {
+            "mean": 0.9166666666666666,
+            "n": 6,
+            "std": 0.2041241452319315
+          },
+          "removed": {
+            "mean": 3.6666666666666665,
+            "n": 6,
+            "std": 0.816496580927726
+          }
+        },
+        "review": {
+          "confirmed": {
+            "mean": 3.6666666666666665,
+            "n": 6,
+            "std": 0.816496580927726
+          },
+          "found": {
+            "mean": 3.6666666666666665,
+            "n": 6,
+            "std": 0.816496580927726
+          },
+          "found_share": {
+            "mean": 0.9166666666666666,
+            "n": 6,
+            "std": 0.2041241452319315
+          },
+          "inspected": {
+            "mean": 12.0,
+            "n": 6,
+            "std": 0.0
+          }
+        }
+      },
+      "masking_4": {
+        "removal": {
+          "f1": {
+            "mean": 0.6222222222222221,
+            "n": 6,
+            "std": 0.10886621079036345
+          },
+          "precision": {
+            "mean": 1.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "recall": {
+            "mean": 0.4583333333333333,
+            "n": 6,
+            "std": 0.10206207261596575
+          },
+          "removed": {
+            "mean": 1.8333333333333333,
+            "n": 6,
+            "std": 0.408248290463863
+          }
+        },
+        "review": {
+          "confirmed": {
+            "mean": 1.8333333333333333,
+            "n": 6,
+            "std": 0.408248290463863
+          },
+          "found": {
+            "mean": 1.8333333333333333,
+            "n": 6,
+            "std": 0.408248290463863
+          },
+          "found_share": {
+            "mean": 0.4583333333333333,
+            "n": 6,
+            "std": 0.10206207261596575
+          },
+          "inspected": {
+            "mean": 4.0,
+            "n": 6,
+            "std": 0.0
+          }
+        }
+      },
+      "own": {
+        "removal": {
+          "f1": {
+            "mean": 0.9444444444444443,
+            "n": 6,
+            "std": 0.13608276348795434
+          },
+          "precision": {
+            "mean": 1.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "recall": {
+            "mean": 0.9166666666666666,
+            "n": 6,
+            "std": 0.2041241452319315
+          },
+          "removed": {
+            "mean": 3.6666666666666665,
+            "n": 6,
+            "std": 0.816496580927726
+          }
+        },
+        "review": {
+          "confirmed": {
+            "mean": 3.6666666666666665,
+            "n": 6,
+            "std": 0.816496580927726
+          },
+          "found": {
+            "mean": 3.6666666666666665,
+            "n": 6,
+            "std": 0.816496580927726
+          },
+          "found_share": {
+            "mean": 0.9166666666666666,
+            "n": 6,
+            "std": 0.2041241452319315
+          },
+          "inspected": {
+            "mean": 8.0,
+            "n": 6,
+            "std": 0.0
+          }
+        }
+      },
+      "own_12": {
+        "removal": {
+          "f1": {
+            "mean": 0.9761904761904763,
+            "n": 6,
+            "std": 0.05832118435198045
+          },
+          "precision": {
+            "mean": 1.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "recall": {
+            "mean": 0.9583333333333334,
+            "n": 6,
+            "std": 0.10206207261596574
+          },
+          "removed": {
+            "mean": 3.8333333333333335,
+            "n": 6,
+            "std": 0.40824829046386296
+          }
+        },
+        "review": {
+          "confirmed": {
+            "mean": 3.8333333333333335,
+            "n": 6,
+            "std": 0.40824829046386296
+          },
+          "found": {
+            "mean": 3.8333333333333335,
+            "n": 6,
+            "std": 0.40824829046386296
+          },
+          "found_share": {
+            "mean": 0.9583333333333334,
+            "n": 6,
+            "std": 0.10206207261596574
+          },
+          "inspected": {
+            "mean": 12.0,
+            "n": 6,
+            "std": 0.0
+          }
+        }
+      },
+      "own_4": {
+        "removal": {
+          "f1": {
+            "mean": 0.673015873015873,
+            "n": 6,
+            "std": 0.22397494730866635
+          },
+          "precision": {
+            "mean": 1.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "recall": {
+            "mean": 0.5416666666666666,
+            "n": 6,
+            "std": 0.24579802006254375
+          },
+          "removed": {
+            "mean": 2.1666666666666665,
+            "n": 6,
+            "std": 0.983192080250175
+          }
+        },
+        "review": {
+          "confirmed": {
+            "mean": 2.1666666666666665,
+            "n": 6,
+            "std": 0.983192080250175
+          },
+          "found": {
+            "mean": 2.1666666666666665,
+            "n": 6,
+            "std": 0.983192080250175
+          },
+          "found_share": {
+            "mean": 0.5416666666666666,
+            "n": 6,
+            "std": 0.24579802006254375
+          },
+          "inspected": {
+            "mean": 4.0,
+            "n": 6,
+            "std": 0.0
+          }
+        }
+      },
+      "refitted": {
+        "removal": {
+          "f1": {
+            "mean": 0.9761904761904763,
+            "n": 6,
+            "std": 0.05832118435198045
+          },
+          "precision": {
+            "mean": 1.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "recall": {
+            "mean": 0.9583333333333334,
+            "n": 6,
+            "std": 0.10206207261596574
+          },
+          "removed": {
+            "mean": 3.8333333333333335,
+            "n": 6,
+            "std": 0.40824829046386296
+          }
+        },
+        "review": {
+          "confirmed": {
+            "mean": 3.8333333333333335,
+            "n": 6,
+            "std": 0.40824829046386296
+          },
+          "found": {
+            "mean": 3.8333333333333335,
+            "n": 6,
+            "std": 0.40824829046386296
+          },
+          "found_share": {
+            "mean": 0.9583333333333334,
+            "n": 6,
+            "std": 0.10206207261596574
+          },
+          "inspected": {
+            "mean": 8.0,
+            "n": 6,
+            "std": 0.0
+          }
+        }
+      }
+    },
+    "last_templates": {
+      "interleaved": {
+        "removal": {
+          "f1": {
+            "mean": 0.5813492063492064,
+            "n": 6,
+            "std": 0.20418199535218945
+          },
+          "precision": {
+            "mean": 1.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "recall": {
+            "mean": 0.43333333333333335,
+            "n": 6,
+            "std": 0.196638416050035
+          },
+          "removed": {
+            "mean": 2.1666666666666665,
+            "n": 6,
+            "std": 0.983192080250175
+          }
+        },
+        "review": {
+          "confirmed": {
+            "mean": 2.1666666666666665,
+            "n": 6,
+            "std": 0.983192080250175
+          },
+          "found": {
+            "mean": 2.1666666666666665,
+            "n": 6,
+            "std": 0.983192080250175
+          },
+          "found_share": {
+            "mean": 0.43333333333333335,
+            "n": 6,
+            "std": 0.196638416050035
+          },
+          "inspected": {
+            "mean": 8.0,
+            "n": 6,
+            "std": 0.0
+          }
+        }
+      },
+      "interleaved_12": {
+        "removal": {
+          "f1": {
+            "mean": 0.7619047619047619,
+            "n": 6,
+            "std": 0.1367753011080483
+          },
+          "precision": {
+            "mean": 1.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "recall": {
+            "mean": 0.6333333333333334,
+            "n": 6,
+            "std": 0.19663841605003501
+          },
+          "removed": {
+            "mean": 3.1666666666666665,
+            "n": 6,
+            "std": 0.983192080250175
+          }
+        },
+        "review": {
+          "confirmed": {
+            "mean": 3.1666666666666665,
+            "n": 6,
+            "std": 0.983192080250175
+          },
+          "found": {
+            "mean": 3.1666666666666665,
+            "n": 6,
+            "std": 0.983192080250175
+          },
+          "found_share": {
+            "mean": 0.6333333333333334,
+            "n": 6,
+            "std": 0.19663841605003501
+          },
+          "inspected": {
+            "mean": 12.0,
+            "n": 6,
+            "std": 0.0
+          }
+        }
+      },
+      "interleaved_4": {
+        "removal": {
+          "f1": {
+            "mean": 0.3412698412698412,
+            "n": 6,
+            "std": 0.279968684135833
+          },
+          "precision": {
+            "mean": 1.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "recall": {
+            "mean": 0.2333333333333333,
+            "n": 6,
+            "std": 0.19663841605003501
+          },
+          "removed": {
+            "mean": 1.1666666666666667,
+            "n": 6,
+            "std": 0.983192080250175
+          }
+        },
+        "review": {
+          "confirmed": {
+            "mean": 1.1666666666666667,
+            "n": 6,
+            "std": 0.983192080250175
+          },
+          "found": {
+            "mean": 1.1666666666666667,
+            "n": 6,
+            "std": 0.983192080250175
+          },
+          "found_share": {
+            "mean": 0.2333333333333333,
+            "n": 6,
+            "std": 0.19663841605003501
+          },
+          "inspected": {
+            "mean": 4.0,
+            "n": 6,
+            "std": 0.0
+          }
+        }
+      },
+      "masking": {
+        "removal": {
+          "f1": {
+            "mean": 0.5813492063492064,
+            "n": 6,
+            "std": 0.20418199535218945
+          },
+          "precision": {
+            "mean": 1.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "recall": {
+            "mean": 0.43333333333333335,
+            "n": 6,
+            "std": 0.196638416050035
+          },
+          "removed": {
+            "mean": 2.1666666666666665,
+            "n": 6,
+            "std": 0.983192080250175
+          }
+        },
+        "review": {
+          "confirmed": {
+            "mean": 2.1666666666666665,
+            "n": 6,
+            "std": 0.983192080250175
+          },
+          "found": {
+            "mean": 2.1666666666666665,
+            "n": 6,
+            "std": 0.983192080250175
+          },
+          "found_share": {
+            "mean": 0.43333333333333335,
+            "n": 6,
+            "std": 0.196638416050035
+          },
+          "inspected": {
+            "mean": 8.0,
+            "n": 6,
+            "std": 0.0
+          }
+        }
+      },
+      "masking_12": {
+        "removal": {
+          "f1": {
+            "mean": 0.6904761904761904,
+            "n": 6,
+            "std": 0.0922138891954147
+          },
+          "precision": {
+            "mean": 1.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "recall": {
+            "mean": 0.5333333333333333,
+            "n": 6,
+            "std": 0.10327955589886444
+          },
+          "removed": {
+            "mean": 2.6666666666666665,
+            "n": 6,
+            "std": 0.5163977794943222
+          }
+        },
+        "review": {
+          "confirmed": {
+            "mean": 2.6666666666666665,
+            "n": 6,
+            "std": 0.5163977794943222
+          },
+          "found": {
+            "mean": 2.6666666666666665,
+            "n": 6,
+            "std": 0.5163977794943222
+          },
+          "found_share": {
+            "mean": 0.5333333333333333,
+            "n": 6,
+            "std": 0.10327955589886444
+          },
+          "inspected": {
+            "mean": 12.0,
+            "n": 6,
+            "std": 0.0
+          }
+        }
+      },
+      "masking_4": {
+        "removal": {
+          "f1": {
+            "mean": 0.3412698412698412,
+            "n": 6,
+            "std": 0.279968684135833
+          },
+          "precision": {
+            "mean": 1.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "recall": {
+            "mean": 0.2333333333333333,
+            "n": 6,
+            "std": 0.19663841605003501
+          },
+          "removed": {
+            "mean": 1.1666666666666667,
+            "n": 6,
+            "std": 0.983192080250175
+          }
+        },
+        "review": {
+          "confirmed": {
+            "mean": 1.1666666666666667,
+            "n": 6,
+            "std": 0.983192080250175
+          },
+          "found": {
+            "mean": 1.1666666666666667,
+            "n": 6,
+            "std": 0.983192080250175
+          },
+          "found_share": {
+            "mean": 0.2333333333333333,
+            "n": 6,
+            "std": 0.19663841605003501
+          },
+          "inspected": {
+            "mean": 4.0,
+            "n": 6,
+            "std": 0.0
+          }
+        }
+      },
+      "own": {
+        "removal": {
+          "f1": {
+            "mean": 0.6044973544973545,
+            "n": 6,
+            "std": 0.2329695180453623
+          },
+          "precision": {
+            "mean": 1.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "recall": {
+            "mean": 0.46666666666666673,
+            "n": 6,
+            "std": 0.24221202832779934
+          },
+          "removed": {
+            "mean": 2.3333333333333335,
+            "n": 6,
+            "std": 1.2110601416389968
+          }
+        },
+        "review": {
+          "confirmed": {
+            "mean": 2.3333333333333335,
+            "n": 6,
+            "std": 1.2110601416389968
+          },
+          "found": {
+            "mean": 2.3333333333333335,
+            "n": 6,
+            "std": 1.2110601416389968
+          },
+          "found_share": {
+            "mean": 0.46666666666666673,
+            "n": 6,
+            "std": 0.24221202832779934
+          },
+          "inspected": {
+            "mean": 8.0,
+            "n": 6,
+            "std": 0.0
+          }
+        }
+      },
+      "own_12": {
+        "removal": {
+          "f1": {
+            "mean": 0.7665343915343915,
+            "n": 6,
+            "std": 0.11732662561852335
+          },
+          "precision": {
+            "mean": 1.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "recall": {
+            "mean": 0.6333333333333334,
+            "n": 6,
+            "std": 0.15055453054181622
+          },
+          "removed": {
+            "mean": 3.1666666666666665,
+            "n": 6,
+            "std": 0.752772652709081
+          }
+        },
+        "review": {
+          "confirmed": {
+            "mean": 3.1666666666666665,
+            "n": 6,
+            "std": 0.752772652709081
+          },
+          "found": {
+            "mean": 3.1666666666666665,
+            "n": 6,
+            "std": 0.752772652709081
+          },
+          "found_share": {
+            "mean": 0.6333333333333334,
+            "n": 6,
+            "std": 0.15055453054181622
+          },
+          "inspected": {
+            "mean": 12.0,
+            "n": 6,
+            "std": 0.0
+          }
+        }
+      },
+      "own_4": {
+        "removal": {
+          "f1": {
+            "mean": 0.3412698412698412,
+            "n": 6,
+            "std": 0.279968684135833
+          },
+          "precision": {
+            "mean": 1.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "recall": {
+            "mean": 0.2333333333333333,
+            "n": 6,
+            "std": 0.19663841605003501
+          },
+          "removed": {
+            "mean": 1.1666666666666667,
+            "n": 6,
+            "std": 0.983192080250175
+          }
+        },
+        "review": {
+          "confirmed": {
+            "mean": 1.1666666666666667,
+            "n": 6,
+            "std": 0.983192080250175
+          },
+          "found": {
+            "mean": 1.1666666666666667,
+            "n": 6,
+            "std": 0.983192080250175
+          },
+          "found_share": {
+            "mean": 0.2333333333333333,
+            "n": 6,
+            "std": 0.19663841605003501
+          },
+          "inspected": {
+            "mean": 4.0,
+            "n": 6,
+            "std": 0.0
+          }
+        }
+      },
+      "refitted": {
+        "removal": {
+          "f1": {
+            "mean": 0.5515873015873016,
+            "n": 6,
+            "std": 0.18697172999031345
+          },
+          "precision": {
+            "mean": 1.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "recall": {
+            "mean": 0.39999999999999997,
+            "n": 6,
+            "std": 0.17888543819998315
+          },
+          "removed": {
+            "mean": 2.0,
+            "n": 6,
+            "std": 0.8944271909999159
+          }
+        },
+        "review": {
+          "confirmed": {
+            "mean": 2.0,
+            "n": 6,
+            "std": 0.8944271909999159
+          },
+          "found": {
+            "mean": 2.0,
+            "n": 6,
+            "std": 0.8944271909999159
+          },
+          "found_share": {
+            "mean": 0.39999999999999997,
+            "n": 6,
+            "std": 0.17888543819998315
+          },
+          "inspected": {
+            "mean": 8.0,
+            "n": 6,
+            "std": 0.0
+          }
+        }
+      }
+    }
+  }
+}

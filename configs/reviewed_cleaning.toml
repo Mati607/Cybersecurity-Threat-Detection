@@ -1,0 +1,137 @@
+# Is a removal better if an analyst confirms each tree first? The analyst
+# inspects eight training process trees, as many as cleaning without review
+# removes, in the order "interleaved" that configs/reviewed_cleaning_development.toml
+# selected on seeds 0-5; these seeds were not used by any earlier experiment.
+# The fallible analyst takes an attack for benign, and a benign tree for an
+# attack, with probability 0.2 each. Those rates are assumptions, not
+# measurements. Fixed before this run, two-sided:
+#   primary, Holm-adjusted together, on contaminated windows:
+#     review_helps, review_beats_no_review: held-out average precision against
+#       no cleaning and against removing eight trees without review;
+#     order_finds_more: share of the contaminated trees found, against
+#       inspecting in the order of the detector's own scores;
+#   harm, a single test that is not adjusted, because adjusting would make a
+#     harm harder to detect: average precision with the fallible analyst
+#     against no cleaning on clean windows. With an analyst who makes no
+#     errors a clean window stays as it is, so there is nothing to test.
+# The secondary family is adjusted separately. The break-even prior is
+# descriptive. All values are synthetic.
+
+seeds = [90, 91, 92, 93, 94, 95, 96, 97, 98, 99]
+slug = "reviewed-cleaning"
+classifier_seeds = [0, 1]
+output_root = "research/results"
+folds = 5
+quantile = 0.95
+held_out = { seed_offset = 1000, overrides = { test_sessions = 80, test_attacks = 12 } }
+
+[base]
+train_sessions = 150
+test_sessions = 60
+test_attacks = 8
+benign_noise_rate = 0.05
+camouflage = "full"
+
+[settings.clean]
+[settings.contaminated]
+contamination_rate = 0.05
+
+[detector.embedding]
+vector_size = 30
+window = 5
+epochs = 5
+
+[detector.classifier]
+hidden = 32
+dropout = 0.5
+epochs = 100
+normalize_output = false
+double_softmax = false
+
+[conditions.none]
+ranking = "own"
+[conditions.cleaned]
+ranking = "own"
+budget = 8
+[conditions.reviewed]
+order = "interleaved"
+inspections = 8
+[conditions.fallible]
+order = "interleaved"
+inspections = 8
+miss_rate = 0.2
+false_confirm_rate = 0.2
+[conditions.reviewed_own]
+order = "own"
+inspections = 8
+settings = ["contaminated"]
+# Knows the planted contamination.
+[conditions.planted]
+ranking = "planted"
+settings = ["contaminated"]
+
+[primary.review_helps]
+setting = "contaminated"
+first = "reviewed.quality.average_precision"
+second = "none.quality.average_precision"
+
+[primary.review_beats_no_review]
+setting = "contaminated"
+first = "reviewed.quality.average_precision"
+second = "cleaned.quality.average_precision"
+
+[primary.order_finds_more]
+setting = "contaminated"
+first = "reviewed.review.found_share"
+second = "reviewed_own.review.found_share"
+
+[harm.fallible_on_clean_windows]
+setting = "clean"
+first = "fallible.quality.average_precision"
+second = "none.quality.average_precision"
+
+[secondary.chains_against_no_cleaning]
+setting = "contaminated"
+first = "reviewed.detection.chain_detection_rate"
+second = "none.detection.chain_detection_rate"
+
+[secondary.chains_against_no_review]
+setting = "contaminated"
+first = "reviewed.detection.chain_detection_rate"
+second = "cleaned.detection.chain_detection_rate"
+
+[secondary.false_alarms_against_no_review]
+setting = "contaminated"
+first = "reviewed.detection.false_alarm_rate"
+second = "cleaned.detection.false_alarm_rate"
+
+[secondary.order_ranks_better]
+setting = "contaminated"
+first = "reviewed.quality.average_precision"
+second = "reviewed_own.quality.average_precision"
+
+[secondary.short_of_planted]
+setting = "contaminated"
+first = "reviewed.quality.average_precision"
+second = "planted.quality.average_precision"
+
+[secondary.fallible_helps]
+setting = "contaminated"
+first = "fallible.quality.average_precision"
+second = "none.quality.average_precision"
+
+[secondary.fallible_against_no_review]
+setting = "contaminated"
+first = "fallible.quality.average_precision"
+second = "cleaned.quality.average_precision"
+
+[secondary.fallible_against_no_review_clean]
+setting = "clean"
+first = "fallible.quality.average_precision"
+second = "cleaned.quality.average_precision"
+
+[break_even.fallible]
+contaminated = "contaminated"
+clean = "clean"
+first = "fallible.quality.average_precision"
+second = "none.quality.average_precision"

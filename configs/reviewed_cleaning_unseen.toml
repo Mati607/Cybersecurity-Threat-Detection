@@ -1,0 +1,61 @@
+# Does removing only confirmed attack trees change detection of attacks unlike
+# them? In each setting the contamination comes from two attack templates and
+# the held-out window's attacks from the other two, as in
+# configs/blended_cleaning_unseen.toml, where removal without review lowered
+# mean average precision. Same review, budget and seeds as
+# configs/reviewed_cleaning.toml, with an analyst who makes no errors.
+# Fixed before this run, two-sided, on the held-out window: the primary family
+# compares the reviewed removal with no cleaning in average precision, once
+# per setting, Holm-adjusted together. All values are synthetic.
+
+seeds = [90, 91, 92, 93, 94, 95, 96, 97, 98, 99]
+slug = "reviewed-cleaning-unseen"
+classifier_seeds = [0, 1]
+output_root = "research/results"
+folds = 5
+quantile = 0.95
+held_out = { seed_offset = 1000, overrides = { test_sessions = 80, test_attacks = 12 } }
+
+[base]
+train_sessions = 150
+test_sessions = 60
+test_attacks = 8
+benign_noise_rate = 0.05
+camouflage = "full"
+
+[settings.unseen_last]
+contamination_rate = 0.05
+templates = ["webshell_exfil", "phishing_dropper"]
+held_out = { templates = ["privesc_tamper", "credential_harvest"] }
+[settings.unseen_first]
+contamination_rate = 0.05
+templates = ["privesc_tamper", "credential_harvest"]
+held_out = { templates = ["webshell_exfil", "phishing_dropper"] }
+
+[detector.embedding]
+vector_size = 30
+window = 5
+epochs = 5
+
+[detector.classifier]
+hidden = 32
+dropout = 0.5
+epochs = 100
+normalize_output = false
+double_softmax = false
+
+[conditions.none]
+ranking = "own"
+[conditions.reviewed]
+order = "interleaved"
+inspections = 8
+
+[primary.reviewed_last]
+setting = "unseen_last"
+first = "reviewed.quality.average_precision"
+second = "none.quality.average_precision"
+
+[primary.reviewed_first]
+setting = "unseen_first"
+first = "reviewed.quality.average_precision"
+second = "none.quality.average_precision"
