@@ -26,6 +26,8 @@ projections of the per-node margin gradients of
 fitting subsets and scores the choice on held-out ones.
 :mod:`xpids.attribution.masking` attributes to training units that an
 analyst has confirmed as attack activity, in place of known test attacks.
+:mod:`xpids.attribution.token_ledger` computes the exact attributions of the
+token-rarity detector from counts, without refitting it.
 """
 
 from xpids.attribution.agreement import Agreement, agreement
@@ -80,6 +82,7 @@ from xpids.attribution.selection import (
     selection_outcome,
 )
 from xpids.attribution.solvers import Solver, SolverConfig
+from xpids.attribution.token_ledger import TokenLedger
 from xpids.attribution.tracin import TracInVariant, tracin
 from xpids.attribution.trak import GramWeighting, TrakConfig, TrakEnsemble, trak
 from xpids.attribution.units import TrainingUnit, UnitKind, remove_unit, training_units, units_containing
@@ -121,6 +124,7 @@ __all__ = [
     "SolverConfig",
     "SubsetDesign",
     "SubsetOutputs",
+    "TokenLedger",
     "TracInVariant",
     "TrainingUnit",
     "TrakConfig",
