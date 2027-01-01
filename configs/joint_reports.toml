@@ -1,0 +1,89 @@
+# Joint explanation reports on ten seeds that no earlier experiment used. The
+# evidence half holds five events, the size that
+# configs/joint_reports_development.toml selected on seeds 0-5. Fixed before
+# this run, two-sided, over all malicious processes of the test window:
+#   primary, Holm-adjusted together:
+#     evidence_against_whole_process: does attributing only the evidence events
+#       rank the training trees with the same attack better than attributing
+#       the whole token-rarity score? (On the development seeds it was worse.)
+#     evidence_against_similarity: and better than plain token overlap?
+#     evidence_points_to_steps: are attack steps ranked above the other events
+#       of a process better than by random scores? Only hijacked processes
+#       have events of both kinds. (On the development seeds: worse.)
+# The secondary family is adjusted separately. All values are synthetic.
+
+seeds = [100, 101, 102, 103, 104, 105, 106, 107, 108, 109]
+slug = "joint-reports"
+classifier_seeds = [0, 1]
+output_root = "research/results"
+folds = 5
+quantile = 0.95
+gauss_newton_damping = 1e-2
+
+[base]
+train_sessions = 150
+test_sessions = 60
+test_attacks = 8
+benign_noise_rate = 0.05
+camouflage = "full"
+
+[settings.contaminated]
+contamination_rate = 0.05
+
+[detector.embedding]
+vector_size = 30
+window = 5
+epochs = 5
+
+[detector.classifier]
+hidden = 32
+dropout = 0.5
+epochs = 100
+normalize_output = false
+double_softmax = false
+
+[reports]
+evidence_sizes = [5]
+report_size = 5
+listed = 3
+necessity_size = 3
+
+[primary.evidence_against_whole_process]
+setting = "contaminated"
+first = "trees:evidence_5.all.average_precision"
+second = "trees:whole_rarity.all.average_precision"
+
+[primary.evidence_against_similarity]
+setting = "contaminated"
+first = "trees:evidence_5.all.average_precision"
+second = "trees:similarity.all.average_precision"
+
+[primary.evidence_points_to_steps]
+setting = "contaminated"
+first = "events:combination.all.average_precision"
+second = "events:random.all.average_precision"
+
+[secondary.classifier_part_adds_to_attribution]
+setting = "contaminated"
+first = "trees:whole.all.average_precision"
+second = "trees:whole_rarity.all.average_precision"
+
+[secondary.whole_process_against_similarity]
+setting = "contaminated"
+first = "trees:whole_rarity.all.average_precision"
+second = "trees:similarity.all.average_precision"
+
+[secondary.evidence_is_faithful]
+setting = "contaminated"
+first = "events:combination.all.necessity"
+second = "events:token_rarity.all.necessity"
+
+[secondary.evidence_against_token_rarity_steps]
+setting = "contaminated"
+first = "events:combination.all.average_precision"
+second = "events:token_rarity.all.average_precision"
+
+[secondary.names_contamination_for_attacks_only]
+setting = "contaminated"
+first = "report.all.lists_contaminated"
+second = "report.benign.lists_contaminated"

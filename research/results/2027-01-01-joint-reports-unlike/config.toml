@@ -1,0 +1,50 @@
+# What do joint reports show when the attacks in the test window come from
+# templates that the contamination of the training window lacks? No tree holds
+# the same attack then, so only the shares of reports that list any
+# contaminated tree are of interest. Descriptive, without declared tests and
+# with one classifier seed; same benchmark seeds as configs/joint_reports.toml.
+# All values are synthetic.
+
+seeds = [100, 101, 102, 103, 104, 105, 106, 107, 108, 109]
+slug = "joint-reports-unlike"
+classifier_seeds = [0]
+output_root = "research/results"
+folds = 5
+quantile = 0.95
+gauss_newton_damping = 1e-2
+test_seed_offset = 1000
+
+[base]
+train_sessions = 150
+test_sessions = 60
+test_attacks = 8
+benign_noise_rate = 0.05
+camouflage = "full"
+
+[settings.unlike_last]
+contamination_rate = 0.05
+templates = ["webshell_exfil", "phishing_dropper"]
+test = { templates = ["privesc_tamper", "credential_harvest"] }
+
+[settings.unlike_first]
+contamination_rate = 0.05
+templates = ["privesc_tamper", "credential_harvest"]
+test = { templates = ["webshell_exfil", "phishing_dropper"] }
+
+[detector.embedding]
+vector_size = 30
+window = 5
+epochs = 5
+
+[detector.classifier]
+hidden = 32
+dropout = 0.5
+epochs = 100
+normalize_output = false
+double_softmax = false
+
+[reports]
+evidence_sizes = [5]
+report_size = 5
+listed = 3
+necessity_size = 3

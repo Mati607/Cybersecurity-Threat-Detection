@@ -1171,3 +1171,69 @@ How well each ranking of the uncleaned window puts the contaminated trees first 
 - The two confirmatory runs share their seeds and are not independent evidence. One contamination rate and one inspection budget were used. Seeds 90 to 99 are now used.
 
 **Next step.** What an analyst needs in order to judge a tree is an explanation of why it was proposed, which is the joint report of M6: the events behind the score together with the training trees that support or mask it. PGExplainer, and a threshold for contaminated windows, remain open.
+
+## 2027-01-01 — Joint reports: the events behind a detection and the training data behind the events
+
+**Question.** An analyst who has to judge a detection needs to know what the detector reacted to and which training data shaped the score. Both halves exist separately. Does joining them help, that is, does attributing only the *evidence events* to training process trees find the responsible trees better than attributing the whole process? And does the evidence point to the attack?
+
+**Built.**
+- `TokenLedger` (`xpids/attribution/token_ledger.py`): exact leave-group-out attribution for token rarity from counts, without refits. It can attribute any set of tokens, so also a part of a process. On the confirmatory windows its largest disagreement with refitting is below 1e-15, and it takes 0.030 s where about 154 refits take 0.95 s.
+- `CombinationExplainer` (`xpids/explain/combined.py`): the effect of removing each event on the surprisal of the calibrated combination (token rarity plus classifier), with each component's part.
+- `JointReport` and `ReportBuilder` (`xpids/report.py`): evidence events with the training trees that hold their rarest token, and the trees that make the evidence look normal, rendered as Markdown or a dictionary. An [example](results/2027-01-01-joint-reports/example_report.md) is stored with the results.
+- `experiments/joint_reports.py` with a development and two confirmatory configurations.
+
+**Protocol.** Contamination rate 0.05, fully camouflaged setting, convex output layer. All malicious processes of the test window are explained (20 per seed). A tree counts as responsible if it holds a planted attack of the same template as the explained process. On seeds 0 to 5, five evidence events gave the highest average precision among 1, 2, 3, 5 and 8 (0.8861, against 0.8861 for eight and 0.737 for one). The three primary and five secondary tests were then committed before any of the seeds 100 to 109 was run. The development seeds had already shown the joint attribution below attribution of the whole process, and the evidence below random scores, and the configuration says so.
+
+**Commands.**
+```
+/usr/bin/time -l light python -m experiments.joint_reports --config configs/joint_reports_development.toml
+/usr/bin/time -l light python -m experiments.joint_reports --config configs/joint_reports.toml
+/usr/bin/time -l light python -m experiments.joint_reports --config configs/joint_reports_unlike.toml
+```
+62 s, 114 s and 138 s, each below 420 MB; the last two ran at the same time with one thread each. The development run was made twice, because the background rate for benign processes was added after the first one; the rankings came out the same. Load average 2.3 and 86% of memory free before the confirmatory runs.
+
+**Results: declared tests** ([metrics.json](results/2027-01-01-joint-reports/metrics.json)). Synthetic benchmark, ten seeds, all malicious test processes.
+
+| Comparison (average precision unless stated) | Difference | Seeds higher / lower | p | Holm p |
+|---|---|---|---|---|
+| primary, trees: five evidence events − whole process, both token rarity | -0.082 | 0 / 10 | 0.002 | 0.006 |
+| primary, trees: five evidence events − token overlap | 0.247 | 10 / 0 | 0.002 | 0.006 |
+| primary, attack steps: evidence − random scores | -0.081 | 1 / 9 | 0.010 | 0.010 |
+| secondary, trees: with the classifier's influence − token rarity alone | -0.050 | 0 / 10 | 0.002 | 0.010 |
+| secondary, trees: whole process − token overlap | 0.329 | 10 / 0 | 0.002 | 0.010 |
+| secondary, attack steps: evidence − token rarity of the event | -0.003 | 3 / 7 | 0.820 | 0.820 |
+| secondary, fall in surprisal without the top three events: evidence − token rarity | 1.154 | 10 / 0 | 0.002 | 0.010 |
+| secondary, share of reports listing a contaminated tree: malicious − benign processes | 0.676 | 10 / 0 | 0.002 | 0.010 |
+
+**Results: rankings** ([summary.csv](results/2027-01-01-joint-reports/summary.csv)). Mean ± sample standard deviation over seeds 100 to 109. "Listed" is the share of processes for which a responsible tree is among the first three.
+
+| Ranking of training trees | Average precision | Listed | Average precision, flagged processes |
+|---|---|---|---|
+| whole process, token rarity | 0.914 ± 0.047 | 0.930 ± 0.059 | 0.996 ± 0.013 |
+| whole process, token rarity and classifier | 0.864 ± 0.058 | 0.915 ± 0.047 | 1.000 ± 0.000 |
+| five evidence events, token rarity | 0.833 ± 0.083 | 0.843 ± 0.087 | 0.963 ± 0.105 |
+| token overlap, no detector | 0.585 ± 0.022 | 0.555 ± 0.076 | 0.850 ± 0.096 |
+
+**Results: share of reports that list any contaminated tree** among the first three ([main run](results/2027-01-01-joint-reports/summary.csv), [contamination of other templates](results/2027-01-01-joint-reports-unlike/summary.csv)). The last two rows are descriptive and use one classifier seed. False alarms are rare (about one per window), and several seeds have none, so that column averages over the seeds given in brackets.
+
+| Contamination | Malicious, flagged | Malicious, all | Benign, all | False alarms |
+|---|---|---|---|---|
+| same templates as the attacks | 1.000 ± 0.000 | 0.853 ± 0.097 | 0.177 ± 0.060 | 0.375 ± 0.494 (6) |
+| `webshell_exfil`, `phishing_dropper`; attacks from the other two | 0.607 ± 0.337 | 0.506 ± 0.152 | 0.193 ± 0.059 | 0.350 ± 0.487 (5) |
+| `privesc_tamper`, `credential_harvest`; attacks from the other two | 0.289 ± 0.193 | 0.213 ± 0.119 | 0.065 ± 0.047 | 0.083 ± 0.129 (6) |
+
+- **Joining the two halves this way makes the attribution worse.** Attributing five evidence events finds the responsible trees less well than attributing the whole process, on every seed. A possible reason, not tested: evidence is what still looks unusual, and the tokens that the contamination has made look normal are exactly the ones an evidence ranking leaves out.
+- **Training data is found reliably from the whole process.** Token rarity alone ranks trees with the same attack at 0.914, far above token overlap. For flagged processes every ranking that uses a detector lists a responsible tree among the first three in every case.
+- **The classifier's influence lowers the ranking** for single processes, on every seed (−0.050).
+- **The evidence is faithful and does not point to the attack.** Removing its top three events lowers the surprisal by 0.972, while removing the three events with the rarest tokens raises it by 0.182 on average. Among the events of a process, attack steps are ranked below chance. This is a statement about hijacked processes only: a process that the attack itself started has no other events, so nothing can be ranked there. It extends the finding of 2026-12-24 from the classifier to the combination.
+- **Listing a contaminated tree depends on the kind of contamination.** With the same templates, every report on a flagged attack names one. With other templates the share falls to 0.607 and 0.289, still above benign processes on average.
+
+**Interpretation and caveats.**
+- The usable report has the events of the evidence half and the trees of whole-process attribution side by side. `ReportBuilder` still ranks trees by the evidence, as tested here; changing that default is the next step.
+- "Responsible" means that the tree holds the same attack template. Templates are fixed step lists, so two instances share many tokens; real attacks of one kind would share fewer.
+- Each window holds four or five contaminated trees and every template is among them, which favours the first row of the last table.
+- Nothing here measures whether an analyst decides better with such a report.
+- The trees are found through token rarity. The classifier's half of the score has no precedents in the report.
+- Seeds 100 to 109 are now used.
+
+**Next step.** Rank trees by the whole process in the report, and test the untested explanation above by scoring evidence as what the contamination hides. Reports on *training* trees proposed for review, which is where the analyst of 2026-12-31 would need them. PGExplainer and a threshold for contaminated windows remain open.

@@ -1,5 +1,6 @@
 """Post-hoc explanations of FLASH-style detections at the level of provenance events."""
 
+from xpids.explain.combined import CombinationExplainer, EventEvidence
 from xpids.explain.creation import (
     CreationEffect,
     StratifiedAuc,
@@ -32,7 +33,9 @@ from xpids.explain.scope import EventScope
 from xpids.explain.shortcut import MessageShortcut
 
 __all__ = [
+    "CombinationExplainer",
     "CreationEffect",
+    "EventEvidence",
     "EventScope",
     "Fidelity",
     "GnnExplanation",
