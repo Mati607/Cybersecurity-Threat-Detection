@@ -1,0 +1,45 @@
+# Joint explanation reports on development seeds 0-5: how many evidence events
+# should be attributed to the training window? The size with the highest mean
+# average precision of same-attack training trees over all malicious processes
+# is used in configs/joint_reports.toml. All values are synthetic.
+
+seeds = [0, 1, 2, 3, 4, 5]
+slug = "joint-reports-development"
+classifier_seeds = [0, 1]
+output_root = "research/results"
+folds = 5
+quantile = 0.95
+gauss_newton_damping = 1e-2
+
+[base]
+train_sessions = 150
+test_sessions = 60
+test_attacks = 8
+benign_noise_rate = 0.05
+camouflage = "full"
+
+[settings.contaminated]
+contamination_rate = 0.05
+
+[detector.embedding]
+vector_size = 30
+window = 5
+epochs = 5
+
+[detector.classifier]
+hidden = 32
+dropout = 0.5
+epochs = 100
+normalize_output = false
+double_softmax = false
+
+[reports]
+evidence_sizes = [1, 2, 3, 5, 8]
+report_size = 3
+listed = 3
+necessity_size = 3
+
+[selection]
+settings = ["contaminated"]
+field = "all.average_precision"
+candidates = ["trees:evidence_1", "trees:evidence_2", "trees:evidence_3", "trees:evidence_5", "trees:evidence_8"]
