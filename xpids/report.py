@@ -174,7 +174,12 @@ class ReportBuilder:
 
 
 def evidence_attribution(ledger: TokenLedger, events: Sequence[ProvenanceEvent]) -> Dict[str, float]:
-    """Each unit's effect on the rarity score of a process that had performed only ``events``."""
+    """Each unit's effect on the rarity score of a process that had performed only ``events``.
+
+    On the synthetic benchmark this finds the training units with the same
+    attack less well than :meth:`TokenLedger.attribution` of the whole
+    process (``research/results/2027-01-01-joint-reports``).
+    """
     tokens = {t for event in events for t in event.tokens()}
     deltas = ledger.document_deltas(tokens, NodeType.PROCESS.class_index)
     return {u.unit_id: float(d) for u, d in zip(ledger.units, deltas)}

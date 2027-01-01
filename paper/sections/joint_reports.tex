@@ -1,0 +1,33 @@
+\section{Joint Explanation Reports}
+\label{sec:joint-reports}
+
+\paragraph{Question.} Section~\ref{sec:explanations} asks which events carry a detection, and the sections on attribution ask which training data shaped it. An analyst needs both, and earlier work on provenance-based alert triage likewise relates the events around an alert to what has been seen before~\cite{hassan2019nodoze}. We ask whether the two can be joined: does attributing only the \emph{evidence events} of a process to training process trees identify the responsible trees better than attributing the whole process?
+
+\paragraph{Method.} For the calibrated combination of token rarity and the classifier, the effect of an event is the fall in the combined surprisal when that event is removed, with both components rescored and the scales held fixed. The evidence of a process is its $k$ own events with the largest positive effect. Token rarity scores a process by the mean surprisal of its distinct tokens, and a token's surprisal depends on the training window only through the number of processes that hold it. Removing a training tree lowers these counts by amounts that can be recorded once, so leave-group-out attribution is exact without refitting, for a whole process and for any subset of its events. On our windows this takes $0.030$\,s instead of $0.95$\,s.
+
+\paragraph{Protocol.} Training windows are contaminated at a rate of $0.05$ under full camouflage. A tree counts as responsible for a malicious test process if it holds a planted attack of the same template. We chose $k = 5$ on six development seeds, declared three primary tests, and ran ten fresh seeds (\texttt{research/results/2027-01-01-joint-reports}). On the development seeds the joint attribution had already been worse than attribution of the whole process.
+
+\paragraph{Results.} Attribution of the evidence is worse than attribution of the whole process on all ten seeds (difference in average precision $-0.082$, adjusted $p = 0.006$), and better than the overlap of token sets, which uses no detector ($+0.247$, adjusted $p = 0.006$; Table~\ref{tab:joint-reports}). One possible reason, which we did not test, is that evidence consists of what still looks unusual, whereas contamination acts on the tokens it has made look normal. Adding Gauss--Newton influence on the classifier lowers the ranking ($-0.050$, secondary, adjusted $p = 0.010$).
+
+\paragraph{The evidence is faithful but does not show the attack.} Removing the top three evidence events lowers the surprisal by $0.972 \pm 0.231$. Among the events of hijacked processes, the only ones that have both attack steps and other events, attack steps are ranked below random scores ($-0.081$ in average precision, adjusted $p = 0.010$). This agrees with Section~\ref{sec:explanations}, where only the classifier was explained.
+
+\paragraph{When the contamination is of another kind.} A report lists the three trees that most make its evidence look normal. For every flagged malicious process at least one of them is contaminated, against $0.177 \pm 0.060$ of the reports on benign processes. When the contamination comes from two attack templates and the test attacks from the other two, the share for flagged malicious processes falls to $0.607 \pm 0.337$ and $0.289 \pm 0.193$ (\texttt{research/results/2027-01-01-joint-reports-unlike}, descriptive).
+
+\paragraph{Limitations.} Instances of one template share many tokens, which makes the responsible trees easier to find than they would be for varied attacks. The training half of a report covers token rarity only. Whether analysts decide better with such reports was not measured.
+
+\begin{table}[t]
+\centering
+\caption{Rankings of training process trees for each malicious test process, synthetic benchmark, mean $\pm$ sample standard deviation over ten seeds. ``Listed'' is the share of processes with a responsible tree among the first three.}
+\label{tab:joint-reports}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Ranking & Average precision & Listed & Average precision, flagged \\
+\midrule
+Whole process, token rarity & $0.914 \pm 0.047$ & $0.930 \pm 0.059$ & $0.996 \pm 0.013$ \\
+Whole process, with classifier influence & $0.864 \pm 0.058$ & $0.915 \pm 0.047$ & $1.000 \pm 0.000$ \\
+Five evidence events, token rarity & $0.833 \pm 0.083$ & $0.843 \pm 0.087$ & $0.963 \pm 0.105$ \\
+Token overlap, no detector & $0.585 \pm 0.022$ & $0.555 \pm 0.076$ & $0.850 \pm 0.096$ \\
+\bottomrule
+\end{tabular}
+\end{table}
