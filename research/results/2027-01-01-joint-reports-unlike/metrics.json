@@ -1,0 +1,3861 @@
+{
+  "note": "synthetic benchmark; no real data",
+  "per_seed": {
+    "unlike_first": [
+      {
+        "conditions": {
+          "events:classifier_part": {
+            "all": {
+              "average_precision": 0.31086587024087026,
+              "necessity": 2.702271769822151,
+              "prevalence": 0.7450660450660451
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 3.8290426346834887,
+              "prevalence": 1.0
+            }
+          },
+          "events:combination": {
+            "all": {
+              "average_precision": 0.48164659414659416,
+              "necessity": 3.0798340610753567,
+              "prevalence": 0.7450660450660451
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 4.237761582060773,
+              "prevalence": 1.0
+            }
+          },
+          "events:random": {
+            "all": {
+              "average_precision": 0.3390617484367484,
+              "necessity": 0.6456287125856668,
+              "prevalence": 0.7450660450660451
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 0.8753637135433772,
+              "prevalence": 1.0
+            }
+          },
+          "events:rarity_part": {
+            "all": {
+              "average_precision": 0.48164659414659416,
+              "necessity": 1.9623286066484875,
+              "prevalence": 0.7450660450660451
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 2.702878174455234,
+              "prevalence": 1.0
+            }
+          },
+          "events:token_rarity": {
+            "all": {
+              "average_precision": 0.4932400932400932,
+              "necessity": 0.7551492127720935,
+              "prevalence": 0.7450660450660451
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 0.6655421502406798,
+              "prevalence": 1.0
+            }
+          },
+          "ledger": {
+            "cost": {
+              "largest_difference": 6.918294062630004e-16,
+              "ledger_seconds": 0.0320682079764083,
+              "refit_seconds": 1.2581673340173438
+            }
+          },
+          "report": {
+            "all": {
+              "flagged": 0.6666666666666666,
+              "largest_effect": 0.03691986968258136,
+              "lists_contaminated": 0.0,
+              "own_events": 7.5,
+              "surprisal": 4.651348890371861
+            },
+            "benign": {
+              "count": 76.0,
+              "flagged": 0.02631578947368421,
+              "largest_effect": 0.05360647227885253,
+              "lists_contaminated": 0.05263157894736842,
+              "own_events": 6.697368421052632,
+              "surprisal": 0.9028345539671236
+            },
+            "false_alarms": {
+              "count": 2.0,
+              "flagged": 1.0,
+              "largest_effect": 0.1359659041057917,
+              "lists_contaminated": 0.0,
+              "own_events": 5.5,
+              "surprisal": 3.747537742902379
+            },
+            "flagged": {
+              "flagged": 1.0,
+              "largest_effect": 0.026010184272994678,
+              "lists_contaminated": 0.0,
+              "own_events": 5.75,
+              "surprisal": 6.06440072396225
+            }
+          },
+          "trees:evidence_5": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:similarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole_rarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          }
+        },
+        "contaminated_trees_by_template": {
+          "phishing_dropper": 0,
+          "webshell_exfil": 0
+        },
+        "seed": 100,
+        "targets": 24,
+        "units": 155
+      },
+      {
+        "conditions": {
+          "events:classifier_part": {
+            "all": {
+              "average_precision": 0.3499503968253968,
+              "necessity": 3.9887481576261865,
+              "prevalence": 0.7774470899470899
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 5.99020056794841,
+              "prevalence": 1.0
+            }
+          },
+          "events:combination": {
+            "all": {
+              "average_precision": 0.5436056998556998,
+              "necessity": 4.3387907527185225,
+              "prevalence": 0.7774470899470899
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 6.3602722114121,
+              "prevalence": 1.0
+            }
+          },
+          "events:random": {
+            "all": {
+              "average_precision": 0.519498556998557,
+              "necessity": 2.1071277850095953,
+              "prevalence": 0.7774470899470899
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 3.4056824468644797,
+              "prevalence": 1.0
+            }
+          },
+          "events:rarity_part": {
+            "all": {
+              "average_precision": 0.5759920634920634,
+              "necessity": 2.441334196970146,
+              "prevalence": 0.7774470899470899
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 3.569226132347072,
+              "prevalence": 1.0
+            }
+          },
+          "events:token_rarity": {
+            "all": {
+              "average_precision": 0.5639880952380952,
+              "necessity": 2.834906390949008,
+              "prevalence": 0.7774470899470899
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 4.0782962678872074,
+              "prevalence": 1.0
+            }
+          },
+          "ledger": {
+            "cost": {
+              "largest_difference": 6.054184931159057e-16,
+              "ledger_seconds": 0.023960917023941875,
+              "refit_seconds": 0.9103847079677507
+            }
+          },
+          "report": {
+            "all": {
+              "flagged": 0.6666666666666666,
+              "largest_effect": 0.05622298157744179,
+              "lists_contaminated": 0.16666666666666666,
+              "own_events": 6.541666666666667,
+              "surprisal": 6.163226981901517
+            },
+            "benign": {
+              "count": 74.0,
+              "flagged": 0.05405405405405406,
+              "largest_effect": 0.06676191127689077,
+              "lists_contaminated": 0.14864864864864866,
+              "own_events": 6.297297297297297,
+              "surprisal": 0.9411768273192443
+            },
+            "false_alarms": {
+              "count": 4.0,
+              "flagged": 1.0,
+              "largest_effect": 0.1582101185793631,
+              "lists_contaminated": 0.25,
+              "own_events": 9.5,
+              "surprisal": 3.4167504340145296
+            },
+            "flagged": {
+              "flagged": 1.0,
+              "largest_effect": 0.02968354193110769,
+              "lists_contaminated": 0.25,
+              "own_events": 5.75,
+              "surprisal": 8.530617404048705
+            }
+          },
+          "trees:evidence_5": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:similarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole_rarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          }
+        },
+        "contaminated_trees_by_template": {
+          "phishing_dropper": 0,
+          "webshell_exfil": 0
+        },
+        "seed": 101,
+        "targets": 24,
+        "units": 155
+      },
+      {
+        "conditions": {
+          "events:classifier_part": {
+            "all": {
+              "average_precision": 0.3038555194805195,
+              "necessity": 3.361969698451045,
+              "prevalence": 0.7655257936507937
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 4.958636961712975,
+              "prevalence": 1.0
+            }
+          },
+          "events:combination": {
+            "all": {
+              "average_precision": 0.5509650072150072,
+              "necessity": 3.753896397079012,
+              "prevalence": 0.7655257936507937
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 5.412907803232196,
+              "prevalence": 1.0
+            }
+          },
+          "events:random": {
+            "all": {
+              "average_precision": 0.4110975829725829,
+              "necessity": 1.5418935985718678,
+              "prevalence": 0.7655257936507937
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 2.42096115458847,
+              "prevalence": 1.0
+            }
+          },
+          "events:rarity_part": {
+            "all": {
+              "average_precision": 0.5509650072150072,
+              "necessity": 0.7761679242609535,
+              "prevalence": 0.7655257936507937
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 0.9624453733786298,
+              "prevalence": 1.0
+            }
+          },
+          "events:token_rarity": {
+            "all": {
+              "average_precision": 0.5643353174603174,
+              "necessity": 1.4507513936427403,
+              "prevalence": 0.7655257936507937
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 1.7792665578375866,
+              "prevalence": 1.0
+            }
+          },
+          "ledger": {
+            "cost": {
+              "largest_difference": 6.435824095873954e-16,
+              "ledger_seconds": 0.028613541973754764,
+              "refit_seconds": 0.9313333330210298
+            }
+          },
+          "report": {
+            "all": {
+              "flagged": 0.6666666666666666,
+              "largest_effect": 0.04628925641379015,
+              "lists_contaminated": 0.16666666666666666,
+              "own_events": 6.75,
+              "surprisal": 5.956459091784629
+            },
+            "benign": {
+              "count": 80.0,
+              "flagged": 0.0,
+              "largest_effect": 0.05755392036757125,
+              "lists_contaminated": 0.0625,
+              "own_events": 6.5125,
+              "surprisal": 0.6751235896929089
+            },
+            "false_alarms": {
+              "count": 0.0,
+              "flagged": null,
+              "largest_effect": null,
+              "lists_contaminated": null,
+              "own_events": null,
+              "surprisal": null
+            },
+            "flagged": {
+              "flagged": 1.0,
+              "largest_effect": 0.048015804685407705,
+              "lists_contaminated": 0.25,
+              "own_events": 5.75,
+              "surprisal": 8.297706149541385
+            }
+          },
+          "trees:evidence_5": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:similarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole_rarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          }
+        },
+        "contaminated_trees_by_template": {
+          "phishing_dropper": 0,
+          "webshell_exfil": 0
+        },
+        "seed": 102,
+        "targets": 24,
+        "units": 155
+      },
+      {
+        "conditions": {
+          "events:classifier_part": {
+            "all": {
+              "average_precision": 0.3216585497835498,
+              "necessity": 4.418928869071365,
+              "prevalence": 0.7652477152477153
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 6.408007180333044,
+              "prevalence": 1.0
+            }
+          },
+          "events:combination": {
+            "all": {
+              "average_precision": 0.54251443001443,
+              "necessity": 4.509555109203005,
+              "prevalence": 0.7652477152477153
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 6.518088363672273,
+              "prevalence": 1.0
+            }
+          },
+          "events:random": {
+            "all": {
+              "average_precision": 0.3878021284271284,
+              "necessity": 2.4942743207576665,
+              "prevalence": 0.7652477152477153
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 3.8010916871691793,
+              "prevalence": 1.0
+            }
+          },
+          "events:rarity_part": {
+            "all": {
+              "average_precision": 0.5410263347763348,
+              "necessity": 2.7096340790615057,
+              "prevalence": 0.7652477152477153
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 3.9202659029997733,
+              "prevalence": 1.0
+            }
+          },
+          "events:token_rarity": {
+            "all": {
+              "average_precision": 0.5561056998556999,
+              "necessity": 2.532909766255752,
+              "prevalence": 0.7652477152477153
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 3.4794964427353987,
+              "prevalence": 1.0
+            }
+          },
+          "ledger": {
+            "cost": {
+              "largest_difference": 6.730727086790012e-16,
+              "ledger_seconds": 0.035307041951455176,
+              "refit_seconds": 0.9496646249899641
+            }
+          },
+          "report": {
+            "all": {
+              "flagged": 0.6666666666666666,
+              "largest_effect": 0.04052781034818243,
+              "lists_contaminated": 0.375,
+              "own_events": 6.875,
+              "surprisal": 6.413184504508042
+            },
+            "benign": {
+              "count": 71.0,
+              "flagged": 0.0,
+              "largest_effect": 0.04970323857381015,
+              "lists_contaminated": 0.04225352112676056,
+              "own_events": 5.985915492957746,
+              "surprisal": 0.6999244095896348
+            },
+            "false_alarms": {
+              "count": 0.0,
+              "flagged": null,
+              "largest_effect": null,
+              "lists_contaminated": null,
+              "own_events": null,
+              "surprisal": null
+            },
+            "flagged": {
+              "flagged": 1.0,
+              "largest_effect": 0.03347773311009329,
+              "lists_contaminated": 0.5625,
+              "own_events": 5.75,
+              "surprisal": 8.977388109488716
+            }
+          },
+          "trees:evidence_5": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:similarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole_rarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          }
+        },
+        "contaminated_trees_by_template": {
+          "phishing_dropper": 0,
+          "webshell_exfil": 0
+        },
+        "seed": 103,
+        "targets": 24,
+        "units": 155
+      },
+      {
+        "conditions": {
+          "events:classifier_part": {
+            "all": {
+              "average_precision": 0.2886724386724387,
+              "necessity": 3.3411004262380217,
+              "prevalence": 0.7635822510822511
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 4.793095900488064,
+              "prevalence": 1.0
+            }
+          },
+          "events:combination": {
+            "all": {
+              "average_precision": 0.538534151034151,
+              "necessity": 3.4648637448008466,
+              "prevalence": 0.7635822510822511
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 4.797670489271651,
+              "prevalence": 1.0
+            }
+          },
+          "events:random": {
+            "all": {
+              "average_precision": 0.4771253052503052,
+              "necessity": 1.6010177569605706,
+              "prevalence": 0.7635822510822511
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 2.488532920166469,
+              "prevalence": 1.0
+            }
+          },
+          "events:rarity_part": {
+            "all": {
+              "average_precision": 0.538534151034151,
+              "necessity": 0.9503209311233731,
+              "prevalence": 0.7635822510822511
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 1.0908259171140429,
+              "prevalence": 1.0
+            }
+          },
+          "events:token_rarity": {
+            "all": {
+              "average_precision": 0.5114718614718614,
+              "necessity": 1.371470892268257,
+              "prevalence": 0.7635822510822511
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 1.5734964089364947,
+              "prevalence": 1.0
+            }
+          },
+          "ledger": {
+            "cost": {
+              "largest_difference": 7.619772868228125e-16,
+              "ledger_seconds": 0.029828749946318567,
+              "refit_seconds": 0.9212962919846177
+            }
+          },
+          "report": {
+            "all": {
+              "flagged": 0.6666666666666666,
+              "largest_effect": 0.04142393517208961,
+              "lists_contaminated": 0.3333333333333333,
+              "own_events": 7.125,
+              "surprisal": 5.49364390683845
+            },
+            "benign": {
+              "count": 72.0,
+              "flagged": 0.05555555555555555,
+              "largest_effect": 0.05422450393306688,
+              "lists_contaminated": 0.125,
+              "own_events": 6.805555555555555,
+              "surprisal": 0.8710807311446862
+            },
+            "false_alarms": {
+              "count": 4.0,
+              "flagged": 1.0,
+              "largest_effect": 0.04671847581673771,
+              "lists_contaminated": 0.25,
+              "own_events": 7.25,
+              "surprisal": 3.449573180550104
+            },
+            "flagged": {
+              "flagged": 1.0,
+              "largest_effect": 0.0414327539314746,
+              "lists_contaminated": 0.5,
+              "own_events": 5.75,
+              "surprisal": 7.615204676841516
+            }
+          },
+          "trees:evidence_5": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:similarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole_rarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          }
+        },
+        "contaminated_trees_by_template": {
+          "phishing_dropper": 0,
+          "webshell_exfil": 0
+        },
+        "seed": 104,
+        "targets": 24,
+        "units": 155
+      },
+      {
+        "conditions": {
+          "events:classifier_part": {
+            "all": {
+              "average_precision": 0.3325487012987013,
+              "necessity": 5.001489570047055,
+              "prevalence": 0.7673160173160173
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 7.802950495516758,
+              "prevalence": 1.0
+            }
+          },
+          "events:combination": {
+            "all": {
+              "average_precision": 0.522921176046176,
+              "necessity": 5.3322368569608924,
+              "prevalence": 0.7673160173160173
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 8.044371184977335,
+              "prevalence": 1.0
+            }
+          },
+          "events:random": {
+            "all": {
+              "average_precision": 0.5437003968253968,
+              "necessity": 2.785451938849866,
+              "prevalence": 0.7673160173160173
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 4.486419920820857,
+              "prevalence": 1.0
+            }
+          },
+          "events:rarity_part": {
+            "all": {
+              "average_precision": 0.522921176046176,
+              "necessity": 1.6033753290095696,
+              "prevalence": 0.7673160173160173
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 2.51870385611618,
+              "prevalence": 1.0
+            }
+          },
+          "events:token_rarity": {
+            "all": {
+              "average_precision": 0.5353760822510822,
+              "necessity": 2.901465610351939,
+              "prevalence": 0.7673160173160173
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 4.4587829850295195,
+              "prevalence": 1.0
+            }
+          },
+          "ledger": {
+            "cost": {
+              "largest_difference": 7.979727989493313e-16,
+              "ledger_seconds": 0.03136891592293978,
+              "refit_seconds": 0.9394239590037614
+            }
+          },
+          "report": {
+            "all": {
+              "flagged": 0.625,
+              "largest_effect": 0.03661244956387823,
+              "lists_contaminated": 0.20833333333333334,
+              "own_events": 6.75,
+              "surprisal": 7.354894451294129
+            },
+            "benign": {
+              "count": 67.0,
+              "flagged": 0.014925373134328358,
+              "largest_effect": 0.04689296708557735,
+              "lists_contaminated": 0.05970149253731343,
+              "own_events": 7.0,
+              "surprisal": 0.7110006093280415
+            },
+            "false_alarms": {
+              "count": 1.0,
+              "flagged": 1.0,
+              "largest_effect": 0.09910255706181108,
+              "lists_contaminated": 0.0,
+              "own_events": 4.0,
+              "surprisal": 3.3551528447653314
+            },
+            "flagged": {
+              "flagged": 1.0,
+              "largest_effect": 0.04101432909948474,
+              "lists_contaminated": 0.26666666666666666,
+              "own_events": 5.6,
+              "surprisal": 11.020828545757388
+            }
+          },
+          "trees:evidence_5": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:similarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole_rarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          }
+        },
+        "contaminated_trees_by_template": {
+          "phishing_dropper": 0,
+          "webshell_exfil": 0
+        },
+        "seed": 105,
+        "targets": 24,
+        "units": 155
+      },
+      {
+        "conditions": {
+          "events:classifier_part": {
+            "all": {
+              "average_precision": 0.28762464387464387,
+              "necessity": 4.32375466695992,
+              "prevalence": 0.7567218660968661
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 6.249130595930821,
+              "prevalence": 1.0
+            }
+          },
+          "events:combination": {
+            "all": {
+              "average_precision": 0.5019599613349613,
+              "necessity": 4.460562278721878,
+              "prevalence": 0.7567218660968661
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 6.359370324270696,
+              "prevalence": 1.0
+            }
+          },
+          "events:random": {
+            "all": {
+              "average_precision": 0.3900717338217338,
+              "necessity": 1.99670190358476,
+              "prevalence": 0.7567218660968661
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 3.034202168417538,
+              "prevalence": 1.0
+            }
+          },
+          "events:rarity_part": {
+            "all": {
+              "average_precision": 0.5034480565730566,
+              "necessity": 1.5132028092600665,
+              "prevalence": 0.7567218660968661
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 1.972793805422782,
+              "prevalence": 1.0
+            }
+          },
+          "events:token_rarity": {
+            "all": {
+              "average_precision": 0.4733974358974359,
+              "necessity": 1.8319994775817576,
+              "prevalence": 0.7567218660968661
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 2.358368902653636,
+              "prevalence": 1.0
+            }
+          },
+          "ledger": {
+            "cost": {
+              "largest_difference": 6.839147304038562e-16,
+              "ledger_seconds": 0.04561391705647111,
+              "refit_seconds": 0.9735492080217227
+            }
+          },
+          "report": {
+            "all": {
+              "flagged": 0.6666666666666666,
+              "largest_effect": 0.03400995434856389,
+              "lists_contaminated": 0.375,
+              "own_events": 7.041666666666667,
+              "surprisal": 6.276455509938711
+            },
+            "benign": {
+              "count": 78.0,
+              "flagged": 0.0,
+              "largest_effect": 0.04286990586115025,
+              "lists_contaminated": 0.10256410256410256,
+              "own_events": 6.397435897435898,
+              "surprisal": 0.6352089732291732
+            },
+            "false_alarms": {
+              "count": 0.0,
+              "flagged": null,
+              "largest_effect": null,
+              "lists_contaminated": null,
+              "own_events": null,
+              "surprisal": null
+            },
+            "flagged": {
+              "flagged": 1.0,
+              "largest_effect": 0.030237154945815053,
+              "lists_contaminated": 0.5,
+              "own_events": 5.75,
+              "surprisal": 8.836842894823022
+            }
+          },
+          "trees:evidence_5": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:similarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole_rarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          }
+        },
+        "contaminated_trees_by_template": {
+          "phishing_dropper": 0,
+          "webshell_exfil": 0
+        },
+        "seed": 106,
+        "targets": 24,
+        "units": 155
+      },
+      {
+        "conditions": {
+          "events:classifier_part": {
+            "all": {
+              "average_precision": 0.2348100973100973,
+              "necessity": 2.4981833547196843,
+              "prevalence": 0.7523223304473304
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 3.5174525422249987,
+              "prevalence": 1.0
+            }
+          },
+          "events:combination": {
+            "all": {
+              "average_precision": 0.5167087542087542,
+              "necessity": 2.9885607126939964,
+              "prevalence": 0.7523223304473304
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 4.29810903086916,
+              "prevalence": 1.0
+            }
+          },
+          "events:random": {
+            "all": {
+              "average_precision": 0.43179563492063494,
+              "necessity": 1.2583481200344666,
+              "prevalence": 0.7523223304473304
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 1.782145743207012,
+              "prevalence": 1.0
+            }
+          },
+          "events:rarity_part": {
+            "all": {
+              "average_precision": 0.49587542087542086,
+              "necessity": 0.8736346318392192,
+              "prevalence": 0.7523223304473304
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 1.181454332721923,
+              "prevalence": 1.0
+            }
+          },
+          "events:token_rarity": {
+            "all": {
+              "average_precision": 0.5301722582972582,
+              "necessity": 1.2347164604302547,
+              "prevalence": 0.7523223304473304
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 1.5903317923140128,
+              "prevalence": 1.0
+            }
+          },
+          "ledger": {
+            "cost": {
+              "largest_difference": 5.507747036226363e-16,
+              "ledger_seconds": 0.04743733303621411,
+              "refit_seconds": 0.9528115829452872
+            }
+          },
+          "report": {
+            "all": {
+              "flagged": 0.6666666666666666,
+              "largest_effect": 0.0382065764424766,
+              "lists_contaminated": 0.16666666666666666,
+              "own_events": 7.208333333333333,
+              "surprisal": 4.578467705411554
+            },
+            "benign": {
+              "count": 74.0,
+              "flagged": 0.0,
+              "largest_effect": 0.05172861604756618,
+              "lists_contaminated": 0.02702702702702703,
+              "own_events": 6.175675675675675,
+              "surprisal": 0.7088345157484288
+            },
+            "false_alarms": {
+              "count": 0.0,
+              "flagged": null,
+              "largest_effect": null,
+              "lists_contaminated": null,
+              "own_events": null,
+              "surprisal": null
+            },
+            "flagged": {
+              "flagged": 1.0,
+              "largest_effect": 0.025967770972180382,
+              "lists_contaminated": 0.25,
+              "own_events": 5.75,
+              "surprisal": 6.246374520892436
+            }
+          },
+          "trees:evidence_5": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:similarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole_rarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          }
+        },
+        "contaminated_trees_by_template": {
+          "phishing_dropper": 0,
+          "webshell_exfil": 0
+        },
+        "seed": 107,
+        "targets": 24,
+        "units": 155
+      },
+      {
+        "conditions": {
+          "events:classifier_part": {
+            "all": {
+              "average_precision": 0.33174603174603173,
+              "necessity": 3.9968804676199814,
+              "prevalence": 0.7674107142857144
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 7.260972156160818,
+              "prevalence": 1.0
+            }
+          },
+          "events:combination": {
+            "all": {
+              "average_precision": 0.5570271164021163,
+              "necessity": 4.08392878861659,
+              "prevalence": 0.7674107142857144
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 7.4206498833103005,
+              "prevalence": 1.0
+            }
+          },
+          "events:random": {
+            "all": {
+              "average_precision": 0.528720238095238,
+              "necessity": 1.5540183455014833,
+              "prevalence": 0.7674107142857144
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 3.4274904777995197,
+              "prevalence": 1.0
+            }
+          },
+          "events:rarity_part": {
+            "all": {
+              "average_precision": 0.5570271164021163,
+              "necessity": 0.2806934276841305,
+              "prevalence": 0.7674107142857144
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 0.1811767711358656,
+              "prevalence": 1.0
+            }
+          },
+          "events:token_rarity": {
+            "all": {
+              "average_precision": 0.5302579365079365,
+              "necessity": 1.1808898422553034,
+              "prevalence": 0.7674107142857144
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 1.3385631436494576,
+              "prevalence": 1.0
+            }
+          },
+          "ledger": {
+            "cost": {
+              "largest_difference": 6.314393452555578e-16,
+              "ledger_seconds": 0.04636783292517066,
+              "refit_seconds": 0.9293510840507224
+            }
+          },
+          "report": {
+            "all": {
+              "flagged": 0.5,
+              "largest_effect": 0.03202025378126326,
+              "lists_contaminated": 0.125,
+              "own_events": 6.708333333333333,
+              "surprisal": 5.783935396599129
+            },
+            "benign": {
+              "count": 75.0,
+              "flagged": 0.013333333333333334,
+              "largest_effect": 0.048197213529650534,
+              "lists_contaminated": 0.013333333333333334,
+              "own_events": 6.24,
+              "surprisal": 0.8386266530288382
+            },
+            "false_alarms": {
+              "count": 1.0,
+              "flagged": 1.0,
+              "largest_effect": 0.07090275845022646,
+              "lists_contaminated": 0.0,
+              "own_events": 9.0,
+              "surprisal": 4.886317126615586
+            },
+            "flagged": {
+              "flagged": 1.0,
+              "largest_effect": 0.018524864298207707,
+              "lists_contaminated": 0.0,
+              "own_events": 5.666666666666667,
+              "surprisal": 9.766575100084934
+            }
+          },
+          "trees:evidence_5": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:similarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole_rarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          }
+        },
+        "contaminated_trees_by_template": {
+          "phishing_dropper": 0,
+          "webshell_exfil": 0
+        },
+        "seed": 108,
+        "targets": 24,
+        "units": 155
+      },
+      {
+        "conditions": {
+          "events:classifier_part": {
+            "all": {
+              "average_precision": 0.17047535797535796,
+              "necessity": 3.691669218829879,
+              "prevalence": 0.7368138805638805
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 5.355186503075085,
+              "prevalence": 1.0
+            }
+          },
+          "events:combination": {
+            "all": {
+              "average_precision": 0.5116820679320679,
+              "necessity": 4.024105428619122,
+              "prevalence": 0.7368138805638805
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 5.643399759609592,
+              "prevalence": 1.0
+            }
+          },
+          "events:random": {
+            "all": {
+              "average_precision": 0.33355117105117105,
+              "necessity": 2.3808133180260094,
+              "prevalence": 0.7368138805638805
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 3.4988135732998966,
+              "prevalence": 1.0
+            }
+          },
+          "events:rarity_part": {
+            "all": {
+              "average_precision": 0.5116820679320679,
+              "necessity": 0.2559453783348576,
+              "prevalence": 0.7368138805638805
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 0.03644850641070729,
+              "prevalence": 1.0
+            }
+          },
+          "events:token_rarity": {
+            "all": {
+              "average_precision": 0.4820297757797758,
+              "necessity": 0.773811101794363,
+              "prevalence": 0.7368138805638805
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": 0.7160200318268058,
+              "prevalence": 1.0
+            }
+          },
+          "ledger": {
+            "cost": {
+              "largest_difference": 7.103692634125025e-16,
+              "ledger_seconds": 0.03071962494868785,
+              "refit_seconds": 0.975827292073518
+            }
+          },
+          "report": {
+            "all": {
+              "flagged": 0.6666666666666666,
+              "largest_effect": 0.03585759604006828,
+              "lists_contaminated": 0.20833333333333334,
+              "own_events": 7.958333333333333,
+              "surprisal": 5.845295881844162
+            },
+            "benign": {
+              "count": 76.0,
+              "flagged": 0.039473684210526314,
+              "largest_effect": 0.056567124904421576,
+              "lists_contaminated": 0.013157894736842105,
+              "own_events": 7.0394736842105265,
+              "surprisal": 0.9046333929243499
+            },
+            "false_alarms": {
+              "count": 3.0,
+              "flagged": 1.0,
+              "largest_effect": 0.03982453794078168,
+              "lists_contaminated": 0.0,
+              "own_events": 5.666666666666667,
+              "surprisal": 5.0365650342258625
+            },
+            "flagged": {
+              "flagged": 1.0,
+              "largest_effect": 0.02891875161156624,
+              "lists_contaminated": 0.3125,
+              "own_events": 5.75,
+              "surprisal": 7.989827737675134
+            }
+          },
+          "trees:evidence_5": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:similarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole_rarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          }
+        },
+        "contaminated_trees_by_template": {
+          "phishing_dropper": 0,
+          "webshell_exfil": 0
+        },
+        "seed": 109,
+        "targets": 24,
+        "units": 155
+      }
+    ],
+    "unlike_last": [
+      {
+        "conditions": {
+          "events:classifier_part": {
+            "all": {
+              "average_precision": 0.41820211038961036,
+              "necessity": 0.1512908583325503,
+              "prevalence": 0.7069354256854257
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": -0.10520021108397049,
+              "prevalence": 1.0
+            }
+          },
+          "events:combination": {
+            "all": {
+              "average_precision": 0.46963074128252696,
+              "necessity": 0.2459194493886374,
+              "prevalence": 0.7069354256854257
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": -1.3826854002719418,
+              "prevalence": 1.0
+            }
+          },
+          "events:random": {
+            "all": {
+              "average_precision": 0.5984132435025292,
+              "necessity": -0.18366521865742805,
+              "prevalence": 0.7069354256854257
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": -0.6324410981158328,
+              "prevalence": 1.0
+            }
+          },
+          "events:rarity_part": {
+            "all": {
+              "average_precision": 0.42477747946497946,
+              "necessity": 0.20769482173847192,
+              "prevalence": 0.7069354256854257
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": -1.4605999051245815,
+              "prevalence": 1.0
+            }
+          },
+          "events:token_rarity": {
+            "all": {
+              "average_precision": 0.4580302386105957,
+              "necessity": -0.13406561718869042,
+              "prevalence": 0.7069354256854257
+            },
+            "flagged": {
+              "average_precision": null,
+              "necessity": -1.309479320771406,
+              "prevalence": 1.0
+            }
+          },
+          "ledger": {
+            "cost": {
+              "largest_difference": 7.615436059538183e-16,
+              "ledger_seconds": 0.02635095897130668,
+              "refit_seconds": 0.8908193330280483
+            }
+          },
+          "report": {
+            "all": {
+              "flagged": 0.25,
+              "largest_effect": 0.032330285800374135,
+              "lists_contaminated": 0.5,
+              "own_events": 7.875,
+              "surprisal": 1.8082587419828793
+            },
+            "benign": {
+              "count": 76.0,
+              "flagged": 0.0,
+              "largest_effect": 0.05289424929309892,
+              "lists_contaminated": 0.2236842105263158,
+              "own_events": 6.697368421052632,
+              "surprisal": 0.7281665143844954
+            },
+            "false_alarms": {
+              "count": 0.0,
+              "flagged": null,
+              "largest_effect": null,
+              "lists_contaminated": null,
+              "own_events": null,
+              "surprisal": null
+            },
+            "flagged": {
+              "flagged": 1.0,
+              "largest_effect": 0.022071151133456646,
+              "lists_contaminated": 0.0,
+              "own_events": 5.0,
+              "surprisal": 3.427727610042677
+            }
+          },
+          "trees:evidence_5": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:similarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole_rarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          }
+        },
+        "contaminated_trees_by_template": {
+          "credential_harvest": 0,
+          "privesc_tamper": 0
+        },
+        "seed": 100,
+        "targets": 16,
+        "units": 154
+      },
+      {
+        "conditions": {
+          "events:classifier_part": {
+            "all": {
+              "average_precision": 0.44169340084518655,
+              "necessity": 0.7466629361025431,
+              "prevalence": 0.703020156926407
+            },
+            "flagged": {
+              "average_precision": 0.61411951144094,
+              "necessity": 1.0481196898173426,
+              "prevalence": 0.8456439393939394
+            }
+          },
+          "events:combination": {
+            "all": {
+              "average_precision": 0.4395706723831724,
+              "necessity": 1.343218217678231,
+              "prevalence": 0.703020156926407
+            },
+            "flagged": {
+              "average_precision": 0.5820741758241759,
+              "necessity": 2.330000351833552,
+              "prevalence": 0.8456439393939394
+            }
+          },
+          "events:random": {
+            "all": {
+              "average_precision": 0.5687893951286808,
+              "necessity": -0.25804556251507305,
+              "prevalence": 0.703020156926407
+            },
+            "flagged": {
+              "average_precision": 0.6457946815089672,
+              "necessity": -0.035225246014123655,
+              "prevalence": 0.8456439393939394
+            }
+          },
+          "events:rarity_part": {
+            "all": {
+              "average_precision": 0.411118222055722,
+              "necessity": 0.5378930100348598,
+              "prevalence": 0.703020156926407
+            },
+            "flagged": {
+              "average_precision": 0.5061045105687962,
+              "necessity": 0.3678310218085247,
+              "prevalence": 0.8456439393939394
+            }
+          },
+          "events:token_rarity": {
+            "all": {
+              "average_precision": 0.4574776414062128,
+              "necessity": 0.7045049973281869,
+              "prevalence": 0.703020156926407
+            },
+            "flagged": {
+              "average_precision": 0.5710361067503924,
+              "necessity": 0.9954503747273139,
+              "prevalence": 0.8456439393939394
+            }
+          },
+          "ledger": {
+            "cost": {
+              "largest_difference": 6.140921104957897e-16,
+              "ledger_seconds": 0.025540833943523467,
+              "refit_seconds": 0.8495779579970986
+            }
+          },
+          "report": {
+            "all": {
+              "flagged": 0.375,
+              "largest_effect": 0.037161549737663634,
+              "lists_contaminated": 0.625,
+              "own_events": 7.9375,
+              "surprisal": 2.347741243348194
+            },
+            "benign": {
+              "count": 74.0,
+              "flagged": 0.013513513513513514,
+              "largest_effect": 0.06219325382256169,
+              "lists_contaminated": 0.24324324324324326,
+              "own_events": 6.297297297297297,
+              "surprisal": 0.8291466767026943
+            },
+            "false_alarms": {
+              "count": 1.0,
+              "flagged": 1.0,
+              "largest_effect": 0.03013737601646124,
+              "lists_contaminated": 1.0,
+              "own_events": 10.0,
+              "surprisal": 3.7632085595086124
+            },
+            "flagged": {
+              "flagged": 1.0,
+              "largest_effect": 0.03473300973730515,
+              "lists_contaminated": 1.0,
+              "own_events": 7.833333333333333,
+              "surprisal": 4.191314094208229
+            }
+          },
+          "trees:evidence_5": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:similarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole_rarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          }
+        },
+        "contaminated_trees_by_template": {
+          "credential_harvest": 0,
+          "privesc_tamper": 0
+        },
+        "seed": 101,
+        "targets": 16,
+        "units": 154
+      },
+      {
+        "conditions": {
+          "events:classifier_part": {
+            "all": {
+              "average_precision": 0.5119301085818942,
+              "necessity": 0.8483621540021531,
+              "prevalence": 0.6928571428571428
+            },
+            "flagged": {
+              "average_precision": 0.4641875981161695,
+              "necessity": 1.2865103186675553,
+              "prevalence": 0.7416666666666667
+            }
+          },
+          "events:combination": {
+            "all": {
+              "average_precision": 0.4468253968253968,
+              "necessity": 1.4948491896071188,
+              "prevalence": 0.6928571428571428
+            },
+            "flagged": {
+              "average_precision": 0.6648809523809522,
+              "necessity": 2.415324135468124,
+              "prevalence": 0.7416666666666667
+            }
+          },
+          "events:random": {
+            "all": {
+              "average_precision": 0.42469519567733854,
+              "necessity": 0.2827116917359166,
+              "prevalence": 0.6928571428571428
+            },
+            "flagged": {
+              "average_precision": 0.4973070580213437,
+              "necessity": 0.4546243960871217,
+              "prevalence": 0.7416666666666667
+            }
+          },
+          "events:rarity_part": {
+            "all": {
+              "average_precision": 0.428906807478236,
+              "necessity": 0.7618201677337973,
+              "prevalence": 0.6928571428571428
+            },
+            "flagged": {
+              "average_precision": 0.5863850435279006,
+              "necessity": 0.9542525078498938,
+              "prevalence": 0.7416666666666667
+            }
+          },
+          "events:token_rarity": {
+            "all": {
+              "average_precision": 0.43944379033664743,
+              "necessity": 0.5511230973795486,
+              "prevalence": 0.6928571428571428
+            },
+            "flagged": {
+              "average_precision": 0.6501177394034536,
+              "necessity": 0.777475913546525,
+              "prevalence": 0.7416666666666667
+            }
+          },
+          "ledger": {
+            "cost": {
+              "largest_difference": 4.877825574012284e-16,
+              "ledger_seconds": 0.027938582934439182,
+              "refit_seconds": 0.9880119590088725
+            }
+          },
+          "report": {
+            "all": {
+              "flagged": 0.5,
+              "largest_effect": 0.03293212630411491,
+              "lists_contaminated": 0.25,
+              "own_events": 8.1875,
+              "surprisal": 2.7048990108413586
+            },
+            "benign": {
+              "count": 80.0,
+              "flagged": 0.0,
+              "largest_effect": 0.06318847438102178,
+              "lists_contaminated": 0.1125,
+              "own_events": 6.5125,
+              "surprisal": 0.6750998870606149
+            },
+            "false_alarms": {
+              "count": 0.0,
+              "flagged": null,
+              "largest_effect": null,
+              "lists_contaminated": null,
+              "own_events": null,
+              "surprisal": null
+            },
+            "flagged": {
+              "flagged": 1.0,
+              "largest_effect": 0.025428583650164233,
+              "lists_contaminated": 0.5,
+              "own_events": 9.75,
+              "surprisal": 4.557430938336175
+            }
+          },
+          "trees:evidence_5": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:similarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole_rarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          }
+        },
+        "contaminated_trees_by_template": {
+          "credential_harvest": 0,
+          "privesc_tamper": 0
+        },
+        "seed": 102,
+        "targets": 16,
+        "units": 154
+      },
+      {
+        "conditions": {
+          "events:classifier_part": {
+            "all": {
+              "average_precision": 0.3609240957455243,
+              "necessity": 1.305740534024793,
+              "prevalence": 0.6864316239316239
+            },
+            "flagged": {
+              "average_precision": 0.5401021597450169,
+              "necessity": 1.3633095812586373,
+              "prevalence": 0.7610576923076923
+            }
+          },
+          "events:combination": {
+            "all": {
+              "average_precision": 0.3748522806558521,
+              "necessity": 1.8191429990770875,
+              "prevalence": 0.6864316239316239
+            },
+            "flagged": {
+              "average_precision": 0.5749029740101168,
+              "necessity": 2.386683138913323,
+              "prevalence": 0.7610576923076923
+            }
+          },
+          "events:random": {
+            "all": {
+              "average_precision": 0.4547514985014985,
+              "necessity": -0.1985125094584905,
+              "prevalence": 0.6864316239316239
+            },
+            "flagged": {
+              "average_precision": 0.48519744144744137,
+              "necessity": -0.31241630603452913,
+              "prevalence": 0.7610576923076923
+            }
+          },
+          "events:rarity_part": {
+            "all": {
+              "average_precision": 0.33537038358466925,
+              "necessity": -0.08549328759280703,
+              "prevalence": 0.6864316239316239
+            },
+            "flagged": {
+              "average_precision": 0.4959391798677512,
+              "necessity": -1.3332995247858952,
+              "prevalence": 0.7610576923076923
+            }
+          },
+          "events:token_rarity": {
+            "all": {
+              "average_precision": 0.357852663209806,
+              "necessity": -0.13509920588121943,
+              "prevalence": 0.6864316239316239
+            },
+            "flagged": {
+              "average_precision": 0.5409037391180248,
+              "necessity": -0.7048660230142249,
+              "prevalence": 0.7610576923076923
+            }
+          },
+          "ledger": {
+            "cost": {
+              "largest_difference": 7.962380754733545e-16,
+              "ledger_seconds": 0.04006912501063198,
+              "refit_seconds": 0.897914708009921
+            }
+          },
+          "report": {
+            "all": {
+              "flagged": 0.5,
+              "largest_effect": 0.03792554197228353,
+              "lists_contaminated": 0.375,
+              "own_events": 8.375,
+              "surprisal": 3.0159062136117045
+            },
+            "benign": {
+              "count": 71.0,
+              "flagged": 0.014084507042253521,
+              "largest_effect": 0.04411176227206234,
+              "lists_contaminated": 0.14084507042253522,
+              "own_events": 5.985915492957746,
+              "surprisal": 0.6735950590724776
+            },
+            "false_alarms": {
+              "count": 1.0,
+              "flagged": 1.0,
+              "largest_effect": 0.07223188298989211,
+              "lists_contaminated": 0.0,
+              "own_events": 6.0,
+              "surprisal": 3.796114706592096
+            },
+            "flagged": {
+              "flagged": 1.0,
+              "largest_effect": 0.012638997559631613,
+              "lists_contaminated": 0.375,
+              "own_events": 9.25,
+              "surprisal": 4.402728015511686
+            }
+          },
+          "trees:evidence_5": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:similarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole_rarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          }
+        },
+        "contaminated_trees_by_template": {
+          "credential_harvest": 0,
+          "privesc_tamper": 0
+        },
+        "seed": 103,
+        "targets": 16,
+        "units": 154
+      },
+      {
+        "conditions": {
+          "events:classifier_part": {
+            "all": {
+              "average_precision": 0.4049245645227788,
+              "necessity": 0.684473038358891,
+              "prevalence": 0.7061135912698413
+            },
+            "flagged": {
+              "average_precision": 0.5283511131725417,
+              "necessity": 0.7787008981600311,
+              "prevalence": 0.7630208333333334
+            }
+          },
+          "events:combination": {
+            "all": {
+              "average_precision": 0.44565608003108,
+              "necessity": 1.534374058372824,
+              "prevalence": 0.7061135912698413
+            },
+            "flagged": {
+              "average_precision": 0.6535641441891441,
+              "necessity": 2.544522680886369,
+              "prevalence": 0.7630208333333334
+            }
+          },
+          "events:random": {
+            "all": {
+              "average_precision": 0.6427113313274028,
+              "necessity": 0.4557779438370266,
+              "prevalence": 0.7061135912698413
+            },
+            "flagged": {
+              "average_precision": 0.6729226626548055,
+              "necessity": 1.3102721956479035,
+              "prevalence": 0.7630208333333334
+            }
+          },
+          "events:rarity_part": {
+            "all": {
+              "average_precision": 0.3974364425257282,
+              "necessity": 1.421180485884303,
+              "prevalence": 0.7061135912698413
+            },
+            "flagged": {
+              "average_precision": 0.5571248691784405,
+              "necessity": 2.313522466292395,
+              "prevalence": 0.7630208333333334
+            }
+          },
+          "events:token_rarity": {
+            "all": {
+              "average_precision": 0.4325644841269841,
+              "necessity": 1.4004731707388043,
+              "prevalence": 0.7061135912698413
+            },
+            "flagged": {
+              "average_precision": 0.6273809523809524,
+              "necessity": 2.7033348342835093,
+              "prevalence": 0.7630208333333334
+            }
+          },
+          "ledger": {
+            "cost": {
+              "largest_difference": 3.8163916471489756e-16,
+              "ledger_seconds": 0.026507082977332175,
+              "refit_seconds": 0.9078301669796929
+            }
+          },
+          "report": {
+            "all": {
+              "flagged": 0.5,
+              "largest_effect": 0.04597634854185519,
+              "lists_contaminated": 0.5,
+              "own_events": 7.9375,
+              "surprisal": 3.1144333985829387
+            },
+            "benign": {
+              "count": 72.0,
+              "flagged": 0.05555555555555555,
+              "largest_effect": 0.0519230320853284,
+              "lists_contaminated": 0.25,
+              "own_events": 6.805555555555555,
+              "surprisal": 0.9643690181625563
+            },
+            "false_alarms": {
+              "count": 4.0,
+              "flagged": 1.0,
+              "largest_effect": 0.029826040981053303,
+              "lists_contaminated": 0.75,
+              "own_events": 7.25,
+              "surprisal": 3.8364752037607426
+            },
+            "flagged": {
+              "flagged": 1.0,
+              "largest_effect": 0.036576699965204934,
+              "lists_contaminated": 1.0,
+              "own_events": 9.375,
+              "surprisal": 5.375855180940851
+            }
+          },
+          "trees:evidence_5": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:similarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole_rarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          }
+        },
+        "contaminated_trees_by_template": {
+          "credential_harvest": 0,
+          "privesc_tamper": 0
+        },
+        "seed": 104,
+        "targets": 16,
+        "units": 154
+      },
+      {
+        "conditions": {
+          "events:classifier_part": {
+            "all": {
+              "average_precision": 0.5752078278863993,
+              "necessity": 1.695325825450864,
+              "prevalence": 0.7078497023809524
+            },
+            "flagged": {
+              "average_precision": 0.6355347033918463,
+              "necessity": 2.6198062047977944,
+              "prevalence": 0.7526041666666666
+            }
+          },
+          "events:combination": {
+            "all": {
+              "average_precision": 0.4308436355311355,
+              "necessity": 2.1547725453650006,
+              "prevalence": 0.7078497023809524
+            },
+            "flagged": {
+              "average_precision": 0.6006753663003663,
+              "necessity": 3.559765394156008,
+              "prevalence": 0.7526041666666666
+            }
+          },
+          "events:random": {
+            "all": {
+              "average_precision": 0.3798048677512963,
+              "necessity": 0.45764165914954286,
+              "prevalence": 0.7078497023809524
+            },
+            "flagged": {
+              "average_precision": 0.4471097355025926,
+              "necessity": 1.6749907915431352,
+              "prevalence": 0.7526041666666666
+            }
+          },
+          "events:rarity_part": {
+            "all": {
+              "average_precision": 0.3964570399838257,
+              "necessity": 1.278994067766038,
+              "prevalence": 0.7078497023809524
+            },
+            "flagged": {
+              "average_precision": 0.5319021752057467,
+              "necessity": 2.021041286472218,
+              "prevalence": 0.7526041666666666
+            }
+          },
+          "events:token_rarity": {
+            "all": {
+              "average_precision": 0.44311031230674086,
+              "necessity": 1.0368983199529442,
+              "prevalence": 0.7078497023809524
+            },
+            "flagged": {
+              "average_precision": 0.625208719851577,
+              "necessity": 1.9793118155447387,
+              "prevalence": 0.7526041666666666
+            }
+          },
+          "ledger": {
+            "cost": {
+              "largest_difference": 7.164407955784213e-16,
+              "ledger_seconds": 0.022934500011615455,
+              "refit_seconds": 0.9084872499806806
+            }
+          },
+          "report": {
+            "all": {
+              "flagged": 0.5,
+              "largest_effect": 0.027163579419941963,
+              "lists_contaminated": 0.5,
+              "own_events": 7.8125,
+              "surprisal": 3.410035584154838
+            },
+            "benign": {
+              "count": 67.0,
+              "flagged": 0.0,
+              "largest_effect": 0.04690520539273873,
+              "lists_contaminated": 0.14925373134328357,
+              "own_events": 7.0,
+              "surprisal": 0.6732717000126621
+            },
+            "false_alarms": {
+              "count": 0.0,
+              "flagged": null,
+              "largest_effect": null,
+              "lists_contaminated": null,
+              "own_events": null,
+              "surprisal": null
+            },
+            "flagged": {
+              "flagged": 1.0,
+              "largest_effect": 0.020606087576388016,
+              "lists_contaminated": 0.5,
+              "own_events": 9.5,
+              "surprisal": 5.847549962053703
+            }
+          },
+          "trees:evidence_5": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:similarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole_rarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          }
+        },
+        "contaminated_trees_by_template": {
+          "credential_harvest": 0,
+          "privesc_tamper": 0
+        },
+        "seed": 105,
+        "targets": 16,
+        "units": 154
+      },
+      {
+        "conditions": {
+          "events:classifier_part": {
+            "all": {
+              "average_precision": 0.746226392654964,
+              "necessity": 0.4363332481707333,
+              "prevalence": 0.7214920496170496
+            },
+            "flagged": {
+              "average_precision": 0.6656565656565656,
+              "necessity": 0.44634352807365507,
+              "prevalence": 0.829004329004329
+            }
+          },
+          "events:combination": {
+            "all": {
+              "average_precision": 0.443012493458922,
+              "necessity": 1.4084325729632032,
+              "prevalence": 0.7214920496170496
+            },
+            "flagged": {
+              "average_precision": 0.6384456813028242,
+              "necessity": 2.1260561573109635,
+              "prevalence": 0.829004329004329
+            }
+          },
+          "events:random": {
+            "all": {
+              "average_precision": 0.6300994640280354,
+              "necessity": 0.43855860773752886,
+              "prevalence": 0.7214920496170496
+            },
+            "flagged": {
+              "average_precision": 0.6652526045383188,
+              "necessity": 0.6641554890643453,
+              "prevalence": 0.829004329004329
+            }
+          },
+          "events:rarity_part": {
+            "all": {
+              "average_precision": 0.40728467960610815,
+              "necessity": 0.9554796071634863,
+              "prevalence": 0.7214920496170496
+            },
+            "flagged": {
+              "average_precision": 0.5733302411873841,
+              "necessity": 1.1720279125801765,
+              "prevalence": 0.829004329004329
+            }
+          },
+          "events:token_rarity": {
+            "all": {
+              "average_precision": 0.42457170805385086,
+              "necessity": 0.6042423891984305,
+              "prevalence": 0.7214920496170496
+            },
+            "flagged": {
+              "average_precision": 0.5950422593279735,
+              "necessity": 1.2646793647619041,
+              "prevalence": 0.829004329004329
+            }
+          },
+          "ledger": {
+            "cost": {
+              "largest_difference": 6.453171330633722e-16,
+              "ledger_seconds": 0.02693099994212389,
+              "refit_seconds": 0.9216225420823321
+            }
+          },
+          "report": {
+            "all": {
+              "flagged": 0.4375,
+              "largest_effect": 0.021789824815531395,
+              "lists_contaminated": 0.5,
+              "own_events": 7.5,
+              "surprisal": 2.5664845536527308
+            },
+            "benign": {
+              "count": 78.0,
+              "flagged": 0.0,
+              "largest_effect": 0.04654785371007028,
+              "lists_contaminated": 0.1282051282051282,
+              "own_events": 6.397435897435898,
+              "surprisal": 0.5718732236677603
+            },
+            "false_alarms": {
+              "count": 0.0,
+              "flagged": null,
+              "largest_effect": null,
+              "lists_contaminated": null,
+              "own_events": null,
+              "surprisal": null
+            },
+            "flagged": {
+              "flagged": 1.0,
+              "largest_effect": 0.019488756132146408,
+              "lists_contaminated": 0.42857142857142855,
+              "own_events": 8.0,
+              "surprisal": 4.6071748068911464
+            }
+          },
+          "trees:evidence_5": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:similarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole_rarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          }
+        },
+        "contaminated_trees_by_template": {
+          "credential_harvest": 0,
+          "privesc_tamper": 0
+        },
+        "seed": 106,
+        "targets": 16,
+        "units": 154
+      },
+      {
+        "conditions": {
+          "events:classifier_part": {
+            "all": {
+              "average_precision": 0.6477338138052424,
+              "necessity": -0.09754746420421496,
+              "prevalence": 0.7130099067599067
+            },
+            "flagged": {
+              "average_precision": 0.5952140452140452,
+              "necessity": -0.05194995460627881,
+              "prevalence": 0.8123376623376624
+            }
+          },
+          "events:combination": {
+            "all": {
+              "average_precision": 0.42482358910930335,
+              "necessity": 0.5723327208416528,
+              "prevalence": 0.7130099067599067
+            },
+            "flagged": {
+              "average_precision": 0.5623325087610801,
+              "necessity": 0.33151421202109704,
+              "prevalence": 0.8123376623376624
+            }
+          },
+          "events:random": {
+            "all": {
+              "average_precision": 0.5252918212739641,
+              "necessity": -0.07537356283943551,
+              "prevalence": 0.7130099067599067
+            },
+            "flagged": {
+              "average_precision": 0.6511750154607298,
+              "necessity": 0.12796988166129422,
+              "prevalence": 0.8123376623376624
+            }
+          },
+          "events:rarity_part": {
+            "all": {
+              "average_precision": 0.3726117632367632,
+              "necessity": 0.36195172943495374,
+              "prevalence": 0.7130099067599067
+            },
+            "flagged": {
+              "average_precision": 0.47631165131165126,
+              "necessity": -0.1308898259434861,
+              "prevalence": 0.8123376623376624
+            }
+          },
+          "events:token_rarity": {
+            "all": {
+              "average_precision": 0.3943804707197564,
+              "necessity": 0.3022614063028879,
+              "prevalence": 0.7130099067599067
+            },
+            "flagged": {
+              "average_precision": 0.5121670657384942,
+              "necessity": 1.1567771709904673,
+              "prevalence": 0.8123376623376624
+            }
+          },
+          "ledger": {
+            "cost": {
+              "largest_difference": 4.562322741819003e-16,
+              "ledger_seconds": 0.02675133408047259,
+              "refit_seconds": 0.9202797499019653
+            }
+          },
+          "report": {
+            "all": {
+              "flagged": 0.4375,
+              "largest_effect": 0.04321667852532049,
+              "lists_contaminated": 0.375,
+              "own_events": 7.75,
+              "surprisal": 2.589706743119369
+            },
+            "benign": {
+              "count": 74.0,
+              "flagged": 0.0,
+              "largest_effect": 0.0487387159003381,
+              "lists_contaminated": 0.17567567567567569,
+              "own_events": 6.175675675675675,
+              "surprisal": 0.7498806628496372
+            },
+            "false_alarms": {
+              "count": 0.0,
+              "flagged": null,
+              "largest_effect": null,
+              "lists_contaminated": null,
+              "own_events": null,
+              "surprisal": null
+            },
+            "flagged": {
+              "flagged": 1.0,
+              "largest_effect": 0.029243124233850965,
+              "lists_contaminated": 0.42857142857142855,
+              "own_events": 8.285714285714286,
+              "surprisal": 4.247336761003345
+            }
+          },
+          "trees:evidence_5": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:similarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole_rarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          }
+        },
+        "contaminated_trees_by_template": {
+          "credential_harvest": 0,
+          "privesc_tamper": 0
+        },
+        "seed": 107,
+        "targets": 16,
+        "units": 154
+      },
+      {
+        "conditions": {
+          "events:classifier_part": {
+            "all": {
+              "average_precision": 0.43877090171733024,
+              "necessity": 0.38985314985056585,
+              "prevalence": 0.7174741924741924
+            },
+            "flagged": {
+              "average_precision": 0.6404191047048189,
+              "necessity": 0.4378447341510852,
+              "prevalence": 0.8560606060606061
+            }
+          },
+          "events:combination": {
+            "all": {
+              "average_precision": 0.4566584209441352,
+              "necessity": 1.0095754576391467,
+              "prevalence": 0.7174741924741924
+            },
+            "flagged": {
+              "average_precision": 0.6294552669552669,
+              "necessity": 1.581325959588069,
+              "prevalence": 0.8560606060606061
+            }
+          },
+          "events:random": {
+            "all": {
+              "average_precision": 0.6024757484578912,
+              "necessity": 0.3721657936388022,
+              "prevalence": 0.7174741924741924
+            },
+            "flagged": {
+              "average_precision": 0.5594409558695272,
+              "necessity": 1.1302396467644862,
+              "prevalence": 0.8560606060606061
+            }
+          },
+          "events:rarity_part": {
+            "all": {
+              "average_precision": 0.43793740981240975,
+              "necessity": 0.9113222158487857,
+              "prevalence": 0.7174741924741924
+            },
+            "flagged": {
+              "average_precision": 0.5913059163059162,
+              "necessity": 1.4353892869848164,
+              "prevalence": 0.8560606060606061
+            }
+          },
+          "events:token_rarity": {
+            "all": {
+              "average_precision": 0.49605429292929293,
+              "necessity": 0.8913842251613916,
+              "prevalence": 0.7174741924741924
+            },
+            "flagged": {
+              "average_precision": 0.6763347763347763,
+              "necessity": 1.6473220577858798,
+              "prevalence": 0.8560606060606061
+            }
+          },
+          "ledger": {
+            "cost": {
+              "largest_difference": 5.828670879282072e-16,
+              "ledger_seconds": 0.030179916066117585,
+              "refit_seconds": 0.9876692089019343
+            }
+          },
+          "report": {
+            "all": {
+              "flagged": 0.375,
+              "largest_effect": 0.039926339852205894,
+              "lists_contaminated": 0.6875,
+              "own_events": 7.5625,
+              "surprisal": 2.0452908152963203
+            },
+            "benign": {
+              "count": 75.0,
+              "flagged": 0.02666666666666667,
+              "largest_effect": 0.05023246081339387,
+              "lists_contaminated": 0.28,
+              "own_events": 6.24,
+              "surprisal": 0.7320988760663378
+            },
+            "false_alarms": {
+              "count": 2.0,
+              "flagged": 1.0,
+              "largest_effect": 0.062024599686507725,
+              "lists_contaminated": 0.0,
+              "own_events": 9.0,
+              "surprisal": 3.402252486641032
+            },
+            "flagged": {
+              "flagged": 1.0,
+              "largest_effect": 0.04008355795324396,
+              "lists_contaminated": 0.8333333333333334,
+              "own_events": 7.5,
+              "surprisal": 3.624687578737707
+            }
+          },
+          "trees:evidence_5": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:similarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole_rarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          }
+        },
+        "contaminated_trees_by_template": {
+          "credential_harvest": 0,
+          "privesc_tamper": 0
+        },
+        "seed": 108,
+        "targets": 16,
+        "units": 154
+      },
+      {
+        "conditions": {
+          "events:classifier_part": {
+            "all": {
+              "average_precision": 0.609302651713366,
+              "necessity": 0.9992695826790532,
+              "prevalence": 0.6970643939393939
+            },
+            "flagged": {
+              "average_precision": 0.5855622552051123,
+              "necessity": 1.5805878135650557,
+              "prevalence": 0.8505050505050505
+            }
+          },
+          "events:combination": {
+            "all": {
+              "average_precision": 0.4467666757845329,
+              "necessity": 1.0636069406574133,
+              "prevalence": 0.6970643939393939
+            },
+            "flagged": {
+              "average_precision": 0.6111596736596736,
+              "necessity": 1.2791934797170605,
+              "prevalence": 0.8505050505050505
+            }
+          },
+          "events:random": {
+            "all": {
+              "average_precision": 0.4429646246610532,
+              "necessity": -0.12292782533546223,
+              "prevalence": 0.6970643939393939
+            },
+            "flagged": {
+              "average_precision": 0.6472991294419865,
+              "necessity": 0.15626316492496425,
+              "prevalence": 0.8505050505050505
+            }
+          },
+          "events:rarity_part": {
+            "all": {
+              "average_precision": 0.4218811446490018,
+              "necessity": 0.9567172584351534,
+              "prevalence": 0.6970643939393939
+            },
+            "flagged": {
+              "average_precision": 0.5693556443556443,
+              "necessity": 1.2803849889288779,
+              "prevalence": 0.8505050505050505
+            }
+          },
+          "events:token_rarity": {
+            "all": {
+              "average_precision": 0.4867198773448773,
+              "necessity": 0.8050012230420455,
+              "prevalence": 0.6970643939393939
+            },
+            "flagged": {
+              "average_precision": 0.6563852813852813,
+              "necessity": 1.9012616409722625,
+              "prevalence": 0.8505050505050505
+            }
+          },
+          "ledger": {
+            "cost": {
+              "largest_difference": 7.303185833862358e-16,
+              "ledger_seconds": 0.02658750000409782,
+              "refit_seconds": 0.9534711670130491
+            }
+          },
+          "report": {
+            "all": {
+              "flagged": 0.375,
+              "largest_effect": 0.03861585604971957,
+              "lists_contaminated": 0.75,
+              "own_events": 8.125,
+              "surprisal": 2.243230384388972
+            },
+            "benign": {
+              "count": 76.0,
+              "flagged": 0.013157894736842105,
+              "largest_effect": 0.053157026508368066,
+              "lists_contaminated": 0.2236842105263158,
+              "own_events": 7.0394736842105265,
+              "surprisal": 0.7357228012653565
+            },
+            "false_alarms": {
+              "count": 1.0,
+              "flagged": 1.0,
+              "largest_effect": 0.02297022213096282,
+              "lists_contaminated": 0.0,
+              "own_events": 6.0,
+              "surprisal": 3.060893866487975
+            },
+            "flagged": {
+              "flagged": 1.0,
+              "largest_effect": 0.04713304778969365,
+              "lists_contaminated": 1.0,
+              "own_events": 7.666666666666667,
+              "surprisal": 3.904848745896413
+            }
+          },
+          "trees:evidence_5": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:similarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          },
+          "trees:whole_rarity": {
+            "all": {
+              "average_precision": null,
+              "listed": null
+            },
+            "flagged": {
+              "average_precision": null,
+              "listed": null
+            }
+          }
+        },
+        "contaminated_trees_by_template": {
+          "credential_harvest": 0,
+          "privesc_tamper": 0
+        },
+        "seed": 109,
+        "targets": 16,
+        "units": 154
+      }
+    ]
+  },
+  "summary": {
+    "unlike_first": {
+      "events:classifier_part": {
+        "all": {
+          "average_precision": {
+            "mean": 0.29322076072076075,
+            "n": 10,
+            "std": 0.05376133897275092
+          },
+          "necessity": {
+            "mean": 3.7324996199385287,
+            "n": 10,
+            "std": 0.7777262173797577
+          },
+          "prevalence": {
+            "mean": 0.7597453703703703,
+            "n": 10,
+            "std": 0.012080345517789304
+          }
+        },
+        "flagged": {
+          "average_precision": {
+            "mean": null,
+            "n": 0,
+            "std": null
+          },
+          "necessity": {
+            "mean": 5.616467553807446,
+            "n": 10,
+            "std": 1.3916927553581013
+          },
+          "prevalence": {
+            "mean": 1.0,
+            "n": 10,
+            "std": 0.0
+          }
+        }
+      },
+      "events:combination": {
+        "all": {
+          "average_precision": {
+            "mean": 0.5267564958189958,
+            "n": 10,
+            "std": 0.023958205136582353
+          },
+          "necessity": {
+            "mean": 4.003633413048922,
+            "n": 10,
+            "std": 0.7137961051445002
+          },
+          "prevalence": {
+            "mean": 0.7597453703703703,
+            "n": 10,
+            "std": 0.012080345517789304
+          }
+        },
+        "flagged": {
+          "average_precision": {
+            "mean": null,
+            "n": 0,
+            "std": null
+          },
+          "necessity": {
+            "mean": 5.909260063268609,
+            "n": 10,
+            "std": 1.272009576500477
+          },
+          "prevalence": {
+            "mean": 1.0,
+            "n": 10,
+            "std": 0.0
+          }
+        }
+      },
+      "events:random": {
+        "all": {
+          "average_precision": {
+            "mean": 0.43624244967994963,
+            "n": 10,
+            "std": 0.0773320148235558
+          },
+          "necessity": {
+            "mean": 1.8365275799881953,
+            "n": 10,
+            "std": 0.6414248540877586
+          },
+          "prevalence": {
+            "mean": 0.7597453703703703,
+            "n": 10,
+            "std": 0.012080345517789304
+          }
+        },
+        "flagged": {
+          "average_precision": {
+            "mean": null,
+            "n": 0,
+            "std": null
+          },
+          "necessity": {
+            "mean": 2.9220703805876793,
+            "n": 10,
+            "std": 1.0531384756868916
+          },
+          "prevalence": {
+            "mean": 1.0,
+            "n": 10,
+            "std": 0.0
+          }
+        }
+      },
+      "events:rarity_part": {
+        "all": {
+          "average_precision": {
+            "mean": 0.5279117988492988,
+            "n": 10,
+            "std": 0.029868737365770757
+          },
+          "necessity": {
+            "mean": 1.3366637314192311,
+            "n": 10,
+            "std": 0.85374597891744
+          },
+          "prevalence": {
+            "mean": 0.7597453703703703,
+            "n": 10,
+            "std": 0.012080345517789304
+          }
+        },
+        "flagged": {
+          "average_precision": {
+            "mean": null,
+            "n": 0,
+            "std": null
+          },
+          "necessity": {
+            "mean": 1.813621877210221,
+            "n": 10,
+            "std": 1.345904977374121
+          },
+          "prevalence": {
+            "mean": 1.0,
+            "n": 10,
+            "std": 0.0
+          }
+        }
+      },
+      "events:token_rarity": {
+        "all": {
+          "average_precision": {
+            "mean": 0.5240374555999555,
+            "n": 10,
+            "std": 0.03314725839562568
+          },
+          "necessity": {
+            "mean": 1.6868070148301466,
+            "n": 10,
+            "std": 0.8060564756237825
+          },
+          "prevalence": {
+            "mean": 0.7597453703703703,
+            "n": 10,
+            "std": 0.012080345517789304
+          }
+        },
+        "flagged": {
+          "average_precision": {
+            "mean": null,
+            "n": 0,
+            "std": null
+          },
+          "necessity": {
+            "mean": 2.20381646831108,
+            "n": 10,
+            "std": 1.3553266618934507
+          },
+          "prevalence": {
+            "mean": 1.0,
+            "n": 10,
+            "std": 0.0
+          }
+        }
+      },
+      "ledger": {
+        "cost": {
+          "largest_difference": {
+            "mean": 6.750351146112e-16,
+            "n": 10,
+            "std": 7.261990234016246e-17
+          },
+          "ledger_seconds": {
+            "mean": 0.03512860827613622,
+            "n": 10,
+            "std": 0.008339936053832599
+          },
+          "refit_seconds": {
+            "mean": 0.9741809418075718,
+            "n": 10,
+            "std": 0.10199646345910078
+          }
+        }
+      },
+      "report": {
+        "all": {
+          "flagged": {
+            "mean": 0.6458333333333333,
+            "n": 10,
+            "std": 0.05288731323516602
+          },
+          "largest_effect": {
+            "mean": 0.03980906833703356,
+            "n": 10,
+            "std": 0.007036232258929232
+          },
+          "lists_contaminated": {
+            "mean": 0.2125,
+            "n": 10,
+            "std": 0.11858541225631422
+          },
+          "own_events": {
+            "mean": 7.045833333333334,
+            "n": 10,
+            "std": 0.42738528169831214
+          },
+          "surprisal": {
+            "mean": 5.851691232049218,
+            "n": 10,
+            "std": 0.8204402381814317
+          }
+        },
+        "benign": {
+          "count": {
+            "mean": 74.3,
+            "n": 10,
+            "std": 3.683295625749672
+          },
+          "flagged": {
+            "mean": 0.02036577897614818,
+            "n": 10,
+            "std": 0.022390097120190723
+          },
+          "largest_effect": {
+            "mean": 0.052810587385855756,
+            "n": 10,
+            "std": 0.006665230588070642
+          },
+          "lists_contaminated": {
+            "mean": 0.06468175989213962,
+            "n": 10,
+            "std": 0.04656040852161124
+          },
+          "own_events": {
+            "mean": 6.515122202418533,
+            "n": 10,
+            "std": 0.3589950039272518
+          },
+          "surprisal": {
+            "mean": 0.7888444255972429,
+            "n": 10,
+            "std": 0.113407510258987
+          }
+        },
+        "false_alarms": {
+          "count": {
+            "mean": 1.5,
+            "n": 10,
+            "std": 1.6499158227686108
+          },
+          "flagged": {
+            "mean": 1.0,
+            "n": 6,
+            "std": 0.0
+          },
+          "largest_effect": {
+            "mean": 0.09178739199245195,
+            "n": 6,
+            "std": 0.04813469539619385
+          },
+          "lists_contaminated": {
+            "mean": 0.08333333333333333,
+            "n": 6,
+            "std": 0.12909944487358058
+          },
+          "own_events": {
+            "mean": 6.819444444444444,
+            "n": 6,
+            "std": 2.1514960342015934
+          },
+          "surprisal": {
+            "mean": 3.981982727178966,
+            "n": 6,
+            "std": 0.772112967260279
+          }
+        },
+        "flagged": {
+          "flagged": {
+            "mean": 1.0,
+            "n": 10,
+            "std": 0.0
+          },
+          "largest_effect": {
+            "mean": 0.03232828888583321,
+            "n": 10,
+            "std": 0.008817026386840895
+          },
+          "lists_contaminated": {
+            "mean": 0.2891666666666667,
+            "n": 10,
+            "std": 0.19336206683030902
+          },
+          "own_events": {
+            "mean": 5.726666666666667,
+            "n": 10,
+            "std": 0.05163977794943228
+          },
+          "surprisal": {
+            "mean": 8.334576586311549,
+            "n": 10,
+            "std": 1.495269313839197
+          }
+        }
+      },
+      "trees:evidence_5": {
+        "all": {
+          "average_precision": {
+            "mean": null,
+            "n": 0,
+            "std": null
+          },
+          "listed": {
+            "mean": null,
+            "n": 0,
+            "std": null
+          }
+        },
+        "flagged": {
+          "average_precision": {
+            "mean": null,
+            "n": 0,
+            "std": null
+          },
+          "listed": {
+            "mean": null,
+            "n": 0,
+            "std": null
+          }
+        }
+      },
+      "trees:similarity": {
+        "all": {
+          "average_precision": {
+            "mean": null,
+            "n": 0,
+            "std": null
+          },
+          "listed": {
+            "mean": null,
+            "n": 0,
+            "std": null
+          }
+        },
+        "flagged": {
+          "average_precision": {
+            "mean": null,
+            "n": 0,
+            "std": null
+          },
+          "listed": {
+            "mean": null,
+            "n": 0,
+            "std": null
+          }
+        }
+      },
+      "trees:whole": {
+        "all": {
+          "average_precision": {
+            "mean": null,
+            "n": 0,
+            "std": null
+          },
+          "listed": {
+            "mean": null,
+            "n": 0,
+            "std": null
+          }
+        },
+        "flagged": {
+          "average_precision": {
+            "mean": null,
+            "n": 0,
+            "std": null
+          },
+          "listed": {
+            "mean": null,
+            "n": 0,
+            "std": null
+          }
+        }
+      },
+      "trees:whole_rarity": {
+        "all": {
+          "average_precision": {
+            "mean": null,
+            "n": 0,
+            "std": null
+          },
+          "listed": {
+            "mean": null,
+            "n": 0,
+            "std": null
+          }
+        },
+        "flagged": {
+          "average_precision": {
+            "mean": null,
+            "n": 0,
+            "std": null
+          },
+          "listed": {
+            "mean": null,
+            "n": 0,
+            "std": null
+          }
+        }
+      }
+    },
+    "unlike_last": {
+      "events:classifier_part": {
+        "all": {
+          "average_precision": {
+            "mean": 0.5154915867862296,
+            "n": 10,
+            "std": 0.1247305720383432
+          },
+          "necessity": {
+            "mean": 0.7159763862767933,
+            "n": 10,
+            "std": 0.5345724851247246
+          },
+          "prevalence": {
+            "mean": 0.7052248185841936,
+            "n": 10,
+            "std": 0.010870348579265087
+          }
+        },
+        "flagged": {
+          "average_precision": {
+            "mean": 0.5854607840718952,
+            "n": 9,
+            "std": 0.06413047421414686
+          },
+          "necessity": {
+            "mean": 0.9404072602800907,
+            "n": 10,
+            "std": 0.826057064282072
+          },
+          "prevalence": {
+            "mean": 0.8211900946275946,
+            "n": 10,
+            "std": 0.07660381023478716
+          }
+        }
+      },
+      "events:combination": {
+        "all": {
+          "average_precision": {
+            "mean": 0.4378639986006057,
+            "n": 10,
+            "std": 0.02539000506418363
+          },
+          "necessity": {
+            "mean": 1.2646224151590315,
+            "n": 10,
+            "std": 0.56519084638159
+          },
+          "prevalence": {
+            "mean": 0.7052248185841936,
+            "n": 10,
+            "std": 0.010870348579265087
+          }
+        },
+        "flagged": {
+          "average_precision": {
+            "mean": 0.6130545270426222,
+            "n": 9,
+            "std": 0.0360305127947893
+          },
+          "necessity": {
+            "mean": 1.7171700109622623,
+            "n": 10,
+            "std": 1.3863424587317568
+          },
+          "prevalence": {
+            "mean": 0.8211900946275946,
+            "n": 10,
+            "std": 0.07660381023478716
+          }
+        }
+      },
+      "events:random": {
+        "all": {
+          "average_precision": {
+            "mean": 0.526999719030969,
+            "n": 10,
+            "std": 0.09485591018580543
+          },
+          "necessity": {
+            "mean": 0.11683310172929276,
+            "n": 10,
+            "std": 0.3076716652188335
+          },
+          "prevalence": {
+            "mean": 0.7052248185841936,
+            "n": 10,
+            "std": 0.010870348579265087
+          }
+        },
+        "flagged": {
+          "average_precision": {
+            "mean": 0.5857221427161902,
+            "n": 9,
+            "std": 0.08905060484026966
+          },
+          "necessity": {
+            "mean": 0.4538432915528765,
+            "n": 10,
+            "std": 0.7399338210648544
+          },
+          "prevalence": {
+            "mean": 0.8211900946275946,
+            "n": 10,
+            "std": 0.07660381023478716
+          }
+        }
+      },
+      "events:rarity_part": {
+        "all": {
+          "average_precision": {
+            "mean": 0.40337813723974436,
+            "n": 10,
+            "std": 0.03050746555585856
+          },
+          "necessity": {
+            "mean": 0.7307560076447043,
+            "n": 10,
+            "std": 0.47439410467984977
+          },
+          "prevalence": {
+            "mean": 0.7052248185841936,
+            "n": 10,
+            "std": 0.010870348579265087
+          }
+        },
+        "flagged": {
+          "average_precision": {
+            "mean": 0.5430843590565811,
+            "n": 9,
+            "std": 0.042095442822001214
+          },
+          "necessity": {
+            "mean": 0.6619660215062939,
+            "n": 10,
+            "std": 1.2953957294043266
+          },
+          "prevalence": {
+            "mean": 0.8211900946275946,
+            "n": 10,
+            "std": 0.07660381023478716
+          }
+        }
+      },
+      "events:token_rarity": {
+        "all": {
+          "average_precision": {
+            "mean": 0.4390205479044765,
+            "n": 10,
+            "std": 0.04093141116321492
+          },
+          "necessity": {
+            "mean": 0.6026724006034329,
+            "n": 10,
+            "std": 0.48758998905810164
+          },
+          "prevalence": {
+            "mean": 0.7052248185841936,
+            "n": 10,
+            "std": 0.010870348579265087
+          }
+        },
+        "flagged": {
+          "average_precision": {
+            "mean": 0.6060640711434362,
+            "n": 9,
+            "std": 0.055500905414013
+          },
+          "necessity": {
+            "mean": 1.0411267828826969,
+            "n": 10,
+            "std": 1.222893665957294
+          },
+          "prevalence": {
+            "mean": 0.8211900946275946,
+            "n": 10,
+            "std": 0.07660381023478716
+          }
+        }
+      },
+      "ledger": {
+        "cost": {
+          "largest_difference": {
+            "mean": 6.172471388177226e-16,
+            "n": 10,
+            "std": 1.3970667985576653e-16
+          },
+          "ledger_seconds": {
+            "mean": 0.027979083394166084,
+            "n": 10,
+            "std": 0.004616001382952968
+          },
+          "refit_seconds": {
+            "mean": 0.9225684042903595,
+            "n": 10,
+            "std": 0.04325761977258488
+          }
+        }
+      },
+      "report": {
+        "all": {
+          "flagged": {
+            "mean": 0.425,
+            "n": 10,
+            "std": 0.08228507357554792
+          },
+          "largest_effect": {
+            "mean": 0.03570381310190107,
+            "n": 10,
+            "std": 0.007310088374067642
+          },
+          "lists_contaminated": {
+            "mean": 0.50625,
+            "n": 10,
+            "std": 0.15152580454973483
+          },
+          "own_events": {
+            "mean": 7.90625,
+            "n": 10,
+            "std": 0.27203260119167905
+          },
+          "surprisal": {
+            "mean": 2.58459866889793,
+            "n": 10,
+            "std": 0.49767391316747017
+          }
+        },
+        "benign": {
+          "count": {
+            "mean": 74.3,
+            "n": 10,
+            "std": 3.683295625749672
+          },
+          "flagged": {
+            "mean": 0.012297813751483137,
+            "n": 10,
+            "std": 0.01776165411949409
+          },
+          "largest_effect": {
+            "mean": 0.051989203417898214,
+            "n": 10,
+            "std": 0.006349932873377389
+          },
+          "lists_contaminated": {
+            "mean": 0.19270912699424975,
+            "n": 10,
+            "std": 0.058535088524002875
+          },
+          "own_events": {
+            "mean": 6.515122202418533,
+            "n": 10,
+            "std": 0.3589950039272518
+          },
+          "surprisal": {
+            "mean": 0.7333224419244592,
+            "n": 10,
+            "std": 0.10514645305299815
+          }
+        },
+        "false_alarms": {
+          "count": {
+            "mean": 0.9,
+            "n": 10,
+            "std": 1.286683937707919
+          },
+          "flagged": {
+            "mean": 1.0,
+            "n": 5,
+            "std": 0.0
+          },
+          "largest_effect": {
+            "mean": 0.043438024360975436,
+            "n": 5,
+            "std": 0.02211148651221995
+          },
+          "lists_contaminated": {
+            "mean": 0.35,
+            "n": 5,
+            "std": 0.48733971724044817
+          },
+          "own_events": {
+            "mean": 7.65,
+            "n": 5,
+            "std": 1.799305421544658
+          },
+          "surprisal": {
+            "mean": 3.571788964598092,
+            "n": 5,
+            "std": 0.33420754168254757
+          }
+        },
+        "flagged": {
+          "flagged": {
+            "mean": 1.0,
+            "n": 10,
+            "std": 0.0
+          },
+          "largest_effect": {
+            "mean": 0.028800301573108554,
+            "n": 10,
+            "std": 0.010702827584517216
+          },
+          "lists_contaminated": {
+            "mean": 0.6065476190476191,
+            "n": 10,
+            "std": 0.3372134572075146
+          },
+          "own_events": {
+            "mean": 8.216071428571428,
+            "n": 10,
+            "std": 1.4051207112835193
+          },
+          "surprisal": {
+            "mean": 4.418665369362193,
+            "n": 10,
+            "std": 0.7431447590996352
+          }
+        }
+      },
+      "trees:evidence_5": {
+        "all": {
+          "average_precision": {
+            "mean": null,
+            "n": 0,
+            "std": null
+          },
+          "listed": {
+            "mean": null,
+            "n": 0,
+            "std": null
+          }
+        },
+        "flagged": {
+          "average_precision": {
+            "mean": null,
+            "n": 0,
+            "std": null
+          },
+          "listed": {
+            "mean": null,
+            "n": 0,
+            "std": null
+          }
+        }
+      },
+      "trees:similarity": {
+        "all": {
+          "average_precision": {
+            "mean": null,
+            "n": 0,
+            "std": null
+          },
+          "listed": {
+            "mean": null,
+            "n": 0,
+            "std": null
+          }
+        },
+        "flagged": {
+          "average_precision": {
+            "mean": null,
+            "n": 0,
+            "std": null
+          },
+          "listed": {
+            "mean": null,
+            "n": 0,
+            "std": null
+          }
+        }
+      },
+      "trees:whole": {
+        "all": {
+          "average_precision": {
+            "mean": null,
+            "n": 0,
+            "std": null
+          },
+          "listed": {
+            "mean": null,
+            "n": 0,
+            "std": null
+          }
+        },
+        "flagged": {
+          "average_precision": {
+            "mean": null,
+            "n": 0,
+            "std": null
+          },
+          "listed": {
+            "mean": null,
+            "n": 0,
+            "std": null
+          }
+        }
+      },
+      "trees:whole_rarity": {
+        "all": {
+          "average_precision": {
+            "mean": null,
+            "n": 0,
+            "std": null
+          },
+          "listed": {
+            "mean": null,
+            "n": 0,
+            "std": null
+          }
+        },
+        "flagged": {
+          "average_precision": {
+            "mean": null,
+            "n": 0,
+            "std": null
+          },
+          "listed": {
+            "mean": null,
+            "n": 0,
+            "std": null
+          }
+        }
+      }
+    }
+  }
+}
